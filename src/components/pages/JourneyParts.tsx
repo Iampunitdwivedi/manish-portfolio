@@ -2,51 +2,17 @@
 
 import { ArrowDown, Briefcase, Building2, Flag, Globe2, Plane, Settings2, Trophy, UserPlus, Users, Wrench, type LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { journey, journeyPage as jp, journeyPreview, work, type JourneyKind } from "@/content";
-import { CompanyLogo } from "../ui/CompanyLogo";
+import { journeyPage as jp, journeyPreview, work, type JourneyKind } from "@/content";
+import { ExperienceList } from "../ui/ExperienceList";
 import { ToneTile } from "../ui/ToneTile";
 
 const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
 
 const HOME_ORG = "Fireflies.ai";
 
-/** Every company on one calm list, newest first. Fireflies.ai shows the climb as a small ladder. */
+/** Every company on one even list, newest first. Fireflies.ai folds its roles into a dropdown. */
 export function Experience() {
-  const ladder = journey.roles.filter((r) => r.org === HOME_ORG);
-  return (
-    <ol className="reveal card divide-y divide-hairline overflow-hidden p-0!">
-      {work.map((w) => {
-        const home = w.org === HOME_ORG;
-        return (
-          <li key={w.org + w.years} className="company-row flex gap-4 px-5 py-5 md:px-6" style={tone(w.color)}>
-            <CompanyLogo name={w.org} tint={w.color} mark={w.mark} className="h-10 w-10 shrink-0 text-[13px]" />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-text">{w.org}</h3>
-                <span className="tone-pill tnum">{w.years}</span>
-              </div>
-              {home ? (
-                <ol className="ladder mt-4" aria-label={jp.rolesLabel}>
-                  {ladder.map((r) => (
-                    <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
-                      <p className="flex items-center gap-2 t-label tnum">
-                        {/* the current role shows its start year and a Now tag, not "2025 – now Now" */}
-                        {r.current ? r.years.replace(/\s*–\s*now$/i, "") : r.years}
-                        {r.current && <span className="now-pill">{jp.nowLabel}</span>}
-                      </p>
-                      <p className="mt-0.5 text-[15px] text-text">{r.title}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="mt-0.5 text-[15px] text-muted">{w.role}</p>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
+  return <ExperienceList className="reveal" />;
 }
 
 /** Each kind of changelog entry has one colour and one icon, shown on every entry and in the legend. */

@@ -1,9 +1,17 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Building2, Globe2, Mail, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
+import { ToneTile } from "../ui/ToneTile";
 import { CompanyWall } from "./CompanyWall";
+
+/** One colour and icon per quick fact under the headline. */
+const FACTS: Record<string, { icon: LucideIcon; c: string }> = {
+  home: { icon: Building2, c: "#8b5cf6" },
+  teams: { icon: Users, c: "#2f6fec" },
+  reach: { icon: Globe2, c: "#16a34a" },
+};
 
 /** Centred hero: one status line, one headline, one sentence, two buttons, then the companies. Search lives in the top bar. */
 export function Hero() {
@@ -28,6 +36,18 @@ export function Hero() {
           ))}
         </h1>
         <p className="measure mx-auto mt-6 text-[17px] text-muted md:text-[19px]">{homeHero.sub}</p>
+
+        <ul aria-label={homeHero.factsLabel} className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2">
+          {homeHero.facts.map((f) => {
+            const m = FACTS[f.key];
+            return (
+              <li key={f.key} className="fact-chip" style={{ "--c": m.c } as React.CSSProperties}>
+                <ToneTile icon={m.icon} c={m.c} size="xs" />
+                {f.text}
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <a href={mailto} className="btn-gloss h-11 px-5 text-[15px]">

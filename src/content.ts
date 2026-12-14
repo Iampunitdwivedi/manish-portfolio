@@ -294,6 +294,18 @@ export const homeHero = {
   sub: "Head of Recruiting & Culture at Fireflies.ai. 10+ years building lean, global teams from the first hire.",
   primary: { label: "Email me" },
   secondary: { label: "See the journey", href: "/journey" },
+  factsLabel: "Quick facts",
+  facts: [
+    { key: "home", text: "At Fireflies.ai since 2020" },
+    { key: "teams", text: "11 teams built from scratch" },
+    { key: "reach", text: "30+ countries hired in" },
+  ],
+};
+
+/** The shared company list on Home and Journey. */
+export const experience = {
+  rolesCount: "{n} roles",
+  toggleLabel: "Show or hide the roles",
 };
 
 /** Three numbers, each with where it comes from. */
@@ -310,15 +322,8 @@ export const proof = {
 
 export const journeyPreview = {
   label: "Journey",
-  title: "Six years, one people function.",
-  lead: "From first recruiter to head of recruiting and culture at Fireflies.ai.",
-  rows: [
-    { year: "2025", title: "Head of Recruiting & Culture", org: "Fireflies.ai" },
-    { year: "2023", title: "Global Lead, Talent, People Ops & Culture", org: "Fireflies.ai" },
-    { year: "2022", title: "Recruiting & HR Manager", org: "Fireflies.ai" },
-    { year: "2021", title: "Lead Talent, Engineering & GTM", org: "Fireflies.ai" },
-    { year: "2020", title: "Founding Recruiter, first people hire", org: "Fireflies.ai" },
-  ],
+  title: "Ten years, six companies.",
+  lead: "Newest first. Open Fireflies.ai to see every role.",
   link: { label: "See the full journey", href: "/journey" },
   caption: "Hired across 30+ countries in LATAM, Southeast Asia, South Asia, Africa and beyond.",
   reachLabel: "Hiring reach",

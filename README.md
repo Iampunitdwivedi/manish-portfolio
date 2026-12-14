@@ -27,7 +27,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 
 | Page | What's on it |
 |---|---|
-| Home | Hero (headline, one line, two buttons) and a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
+| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company logos, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
 | `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
@@ -70,12 +70,18 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 
 Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral. The `.mood-wash` pool is drawn at 50% opacity in dark and 70% in light. For more colour, raise the `--glow-*` tokens rather than the pools. Cards use `backdrop-filter: blur(16px)` with no saturate, so they don't pick up the glow.
 
+## Home page
+
+- **Hero.** The headline and one line, then three colour-coded quick facts (`homeHero.facts`): at Fireflies.ai since 2020 (violet), 11 teams built from scratch (blue) and 30+ countries hired in (green). Then the two buttons and the moving logo row.
+- **Proof.** Three numbers, each with its own icon and colour: offer acceptance (coral handshake), candidate rating (amber star) and time-to-hire (blue timer). The label takes the colour; the source stays muted.
+- **Ten years, six companies.** The shared company list, with Fireflies.ai's roles in a dropdown, beside a green hiring-reach card.
+
 ## Journey page
 
 Built to be skimmed in seconds, newest first, and colour-coded like Built and Praise.
 
 - **At a glance.** Five colour-coded tiles with counts taken from the content: companies, milestones, off-sites, teams built and countries hired in (30+). Each jumps to its section.
-- **Where I've worked.** One list with every company, role and date (no tabs to click through). Each row has a thin bar and a date pill in the company's own colour. Fireflies.ai shows the climb as a small ladder, with the current role lit.
+- **Where I've worked.** One list with every company, role and date (no tabs to click through). Each row has a thin bar and a date pill in the company's own colour. Fireflies.ai folds its five roles into a dropdown, so every row is the same height until you open it; inside, the climb shows as a small ladder with the current role lit. The same list sits on the home page (`src/components/ui/ExperienceList.tsx`). It uses native details and summary, so it works with a keyboard and without JavaScript.
 - **Changelog.** Roles, wins, tools, hires and ops, grouped by year. Each type has its own colour and icon, shown on every entry and in a legend with counts above the list:
 
   | Type | Colour | Icon |
@@ -94,7 +100,7 @@ Built to be skimmed in seconds, newest first, and colour-coded like Built and Pr
 
 ### Change it
 
-- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill. The ladder uses the Fireflies.ai rows in `journey.roles`; mark the current one with `current: true`.
+- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill. Any company with more than one row in `journey.roles` gets the dropdown; mark the current one with `current: true`.
 - **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Each type's colour and icon are `KINDS` in `src/components/pages/JourneyParts.tsx`.
 - **Off-sites:** `journeyPage.offsites`, each with a `note`.
 - **Team icons and colours:** `TEAM_ICONS` in `src/app/journey/page.tsx`. A team not listed there gets a neutral people icon.
