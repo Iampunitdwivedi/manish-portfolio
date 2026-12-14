@@ -489,6 +489,17 @@ export const builtPage = {
   lead: "Built with Claude and AI agents, so we add tools before headcount.",
   filterLabel: "Filter tools",
   all: "All",
+  allTools: "All tools",
+  toolsWord: "tools",
+  /** One line under each category's name, on its filter tile and its group card. */
+  categoryNotes: {
+    Recruiting: "Roles, candidates and next steps",
+    Sourcing: "Finding people and reaching out",
+    "People Ops": "Trials, payroll, time off and onboarding",
+    Automation: "Agents, reports and handovers",
+  } as Record<BuiltCategory, string>,
+  freeBadge: "Free",
+  noSignIn: "No sign-in",
   categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],
   featuredTitle: "Featured",
   moreTitle: "Everything else",
