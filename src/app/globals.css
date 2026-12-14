@@ -997,8 +997,9 @@ main h2[id] {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  min-height: 40px;
-  padding: 6px 16px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 16px 6px 8px;
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: var(--card-bg);
@@ -1006,6 +1007,20 @@ main h2[id] {
   font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
+}
+/* A company logo on a white tile with a hairline edge, so every logo reads in both themes. */
+.logo-tile {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 26%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+}
+/* padding on the image: a % padding on the tile would be measured against its parent */
+.logo-tile-pad > img {
+  padding: 16%;
 }
 /* Experience list: a quiet link to a company's site, in the row's colour */
 .site-link {

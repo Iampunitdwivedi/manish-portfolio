@@ -16,18 +16,18 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button at the top right. It opens a small sheet with Journey, Built, Approach, Praise and Say hello, each an easy 48px tap. It closes with Esc, a tap outside, or when you pick a page, and works with a keyboard and screen readers. On laptops and desktops the links sit in the top bar as before.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Company names, not logos.** The companies I've hired for glide past as plain name pills on a slow loop that pauses under your pointer, on the home page. No logo images, so the strip matches the quiet pills used everywhere else.
+- **Company logos on a slow loop.** On the home page, the companies I've hired for glide past continuously as pills, each with the company's real logo on a small white tile and its name. The loop pauses under your pointer.
 - **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, colour-coded icon tiles and faint background light.
 - **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still (the at-a-glance tiles on Journey and Approach are links, so they lift). Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
-- **Motion.** Content fades up once, pages fade in, and the company names move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the names then sit in one still, wrapped row.
+- **Motion.** Content fades up once, pages fade in, and the company logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
-| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company names, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
+| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company logos, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
 | `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
@@ -140,7 +140,7 @@ All mascot motion stops when "reduce motion" is on.
 
 ## Companies
 
-No logo images anywhere. Every company is an icon tile in its own colour, the same style as the icons on every other page, so nothing looks pasted in.
+**Company list** ("Ten years, six companies", Home and Journey): every company is an icon tile in its own colour, the same style as the icons on every other page.
 
 | Company | Icon | Colour | Link |
 |---|---|---|---|
@@ -148,12 +148,12 @@ No logo images anywhere. Every company is an icon tile in its own colour, the sa
 | Pesto Tech | rocket | teal | pesto.tech |
 | OYO | hotel | rose | oyorooms.com |
 | EdTech (stealth) | graduation cap | amber | none |
-| Anzy Careers | person search | blue | none |
+| Anzy Careers | person search | blue | anzyglobal.com (the firm now trades as Anzy Global) |
 | Astra HR Services | briefcase | teal | none |
 
-Links are added only where the company's site is known. The home strip ("Hired for and alongside teams at") lists `journey.companies` as plain name pills.
+Links are added only where the company's site is known.
 
-The old files in `public/logos/` are no longer used by the site.
+**Home strip** ("Hired for and alongside teams at"): `journey.companies`, each shown with its official logo from `public/logos/` (taken from the company's own site or brand assets; Amazon from Wikimedia Commons, Swiggy and Visa from Simple Icons). To add one, put a square PNG (112×112) or SVG in `public/logos/` and add a line to `companyLogos` in `src/content.ts`, keyed by the name exactly as written; add `full: true` if the logo is already a full app icon.
 
 ## Built page
 
