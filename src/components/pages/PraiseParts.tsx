@@ -1,5 +1,17 @@
 import {
   ArrowDown,
+  CheckCheck,
+  ClipboardCheck,
+  Crown,
+  HeartHandshake,
+  MessageCircleHeart,
+  MessagesSquare,
+  Mountain,
+  Send,
+  ShieldCheck,
+  Smile,
+  Sparkles,
+  Target,
   BadgeCheck,
   BarChart3,
   BatteryCharging,
@@ -47,13 +59,62 @@ const ICONS = {
   compass: Compass,
   book: BookOpen,
   quote: Quote,
+  // recommendation themes
+  shield: ShieldCheck,
+  crown: Crown,
+  sparkles: Sparkles,
+  clipboard: ClipboardCheck,
+  heart: HeartHandshake,
+  target: Target,
+  messages: MessagesSquare,
+  mountain: Mountain,
+  checks: CheckCheck,
+  smile: Smile,
+  send: Send,
+  care: MessageCircleHeart,
 } as const;
 
-export function IconTile({ name, i, size = "md", className = "" }: { name: string; i: number; size?: "sm" | "md" | "lg"; className?: string }) {
+/** Each icon has its own colour, so an award, a certificate or a quote can be told apart at a glance. */
+export const TONES: Record<string, string> = {
+  flame: "#f0642e",
+  zap: "#e0a100",
+  rocket: "#8b5cf6",
+  trending: "#16a34a",
+  battery: "#0d9f9a",
+  handshake: "#2f6fec",
+  bulb: "#d99a00",
+  star: "#e8a317",
+  run: "#e0457b",
+  medal: "#c8691c",
+  trophy: "#df8a12",
+  cap: "#6366f1",
+  book: "#0d9488",
+  quote: "#ff6a55",
+};
+
+/** Recommendation themes: the icon and colour for each tag. The tag's words are in src/content.ts. */
+export const THEMES: Record<string, { icon: string; c: string }> = {
+  trust: { icon: "shield", c: "#2f6fec" },
+  leadership: { icon: "crown", c: "#8b5cf6" },
+  beyond: { icon: "sparkles", c: "#db2777" },
+  prep: { icon: "clipboard", c: "#0891b2" },
+  empathy: { icon: "heart", c: "#e11d48" },
+  fit: { icon: "target", c: "#16a34a" },
+  communication: { icon: "messages", c: "#0284c7" },
+  grit: { icon: "mountain", c: "#ea580c" },
+  followThrough: { icon: "checks", c: "#ca8a04" },
+  humble: { icon: "smile", c: "#d97706" },
+  easy: { icon: "send", c: "#6366f1" },
+  care: { icon: "care", c: "#0d9488" },
+};
+
+/** A tinted icon tile. The colour comes from `color`, else from the icon's own tone. */
+export function IconTile({ name, color, size = "md", className = "" }: { name: string; color?: string; i?: number; size?: "sm" | "md" | "lg"; className?: string }) {
   const Icon = ICONS[name as keyof typeof ICONS] ?? Medal;
   const box = size === "lg" ? "h-11 w-11" : size === "sm" ? "h-8 w-8" : "h-9 w-9";
+  const c = color ?? TONES[name];
   return (
-    <span className={`praise-icon ${box} ${className}`} aria-hidden="true">
+    <span className={`praise-icon ${box} ${className}`} style={c ? ({ "--c": c } as React.CSSProperties) : undefined} aria-hidden="true">
       <Icon className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
     </span>
   );
@@ -79,7 +140,7 @@ export function PraiseStats() {
         <li key={s.href} className="reveal" style={{ "--i": i } as React.CSSProperties}>
           {/* phones: icon above the number; wider screens: icon beside it, with a down arrow */}
           <a href={s.href} className="card lift press group flex h-full flex-col items-start gap-3 p-4! sm:flex-row sm:items-center">
-            <IconTile name={s.icon} i={i} size="lg" />
+            <IconTile name={s.icon} size="lg" />
             <span className="min-w-0 flex-1">
               <span className="block text-[26px] font-semibold leading-none tracking-[-0.03em] text-text tnum">{s.n}</span>
               <span className="mt-1 block t-small leading-snug text-muted">{s.label}</span>
@@ -103,26 +164,26 @@ export function Awards() {
     <>
       <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((a, i) => (
-          <li key={a.title + a.date} className="reveal card award-card group flex flex-col" style={{ "--i": i } as React.CSSProperties}>
+          <li key={a.title + a.date} className="reveal card award-card tone-top group flex flex-col" style={{ "--i": i, "--c": TONES[a.icon] } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
-              <IconTile name={a.icon} i={i} size="lg" />
+              <IconTile name={a.icon} size="lg" />
               <span className="chip tnum">{a.date}</span>
             </div>
             <p className="t-label mt-5">{a.org}</p>
-            <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.015em] text-text">{a.title}</h3>
+            <h3 className="mt-1 text-[19px] font-semibold tracking-[-0.02em] text-text">{a.title}</h3>
             <p className={`mt-2 t-small ${isQuote(a.text) ? "text-text" : "text-muted"}`}>{a.text}</p>
           </li>
         ))}
         <li className="reveal card award-stat flex flex-col justify-between" style={{ "--i": featured.length } as React.CSSProperties}>
           <div className="flex items-center gap-2">
-            <IconTile name="trophy" i={0} size="sm" />
+            <IconTile name="trophy" size="sm" />
             <p className="t-label">{pp.awardsTitle}</p>
           </div>
           {/* the five awards in order, 2021 to 2025: each icon pops in once */}
           <ol className="mt-5 flex gap-2" aria-label={pp.shelfRowLabel}>
             {[...featured].reverse().map((a, k) => (
               <li key={a.date} className="shelf-mini flex flex-col items-center gap-1" style={{ "--k": k } as React.CSSProperties}>
-                <IconTile name={a.icon} i={featured.length - 1 - k} size="sm" />
+                <IconTile name={a.icon} size="sm" />
                 <span className="font-mono text-[11px] text-muted tnum">{a.date.slice(-4)}</span>
                 <span className="sr-only">{a.title}</span>
               </li>
@@ -146,7 +207,7 @@ export function Awards() {
             <ul className="mt-3 divide-y divide-hairline rounded-2xl border border-hairline bg-surface/60">
               {g.list.map((a, i) => (
                 <li key={a.title} className="reveal group flex items-start gap-3 p-4">
-                  <IconTile name={a.icon} i={i + gi * 2 + 1} />
+                  <IconTile name={a.icon} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="font-medium text-text">{a.title}</p>
@@ -171,22 +232,25 @@ export function Certifications() {
     <>
       <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {recognition.certifications.map((c, i) => (
-          <li key={c.title} className="reveal card group flex flex-col p-4!" style={{ "--i": i % 4 } as React.CSSProperties}>
+          <li key={c.title} className="reveal card tone-top group flex flex-col p-4!" style={{ "--i": i % 4, "--c": c.color } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
-              <IconTile name={c.icon} i={i} />
+              <IconTile name={c.icon} color={c.color} />
               <span className="chip tnum">{c.date}</span>
             </div>
-            <p className="mt-4 text-[15px] font-medium leading-snug text-text">{c.title}</p>
+            <p className="mt-4 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-text">{c.title}</p>
             <p className="mt-auto flex items-center gap-1.5 pt-1 t-small text-muted">
-              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1fae6a]" strokeWidth={1.75} aria-hidden="true" />
+              <span className="issuer-mark" aria-hidden="true">
+                {c.mark}
+              </span>
               <span className="sr-only">{pp.verified} </span>
               {c.issuer}
+              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1fae6a]" strokeWidth={1.75} aria-hidden="true" />
             </p>
           </li>
         ))}
       </ul>
       <div className="reveal card group mt-3 flex items-center gap-4 p-4!">
-        <IconTile name="book" i={4} />
+        <IconTile name="book" />
         <div className="min-w-0">
           <p className="t-label">{pp.publicationLabel}</p>
           <p className="text-text">{recognition.publication.title}</p>
