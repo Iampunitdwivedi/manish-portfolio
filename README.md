@@ -20,7 +20,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, the real company logos and faint background light. Every icon tile is one quiet neutral.
 - **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still. Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
+- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still (the at-a-glance tiles on Journey and Approach are links, so they lift). Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
@@ -30,7 +30,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 | Home | Hero (headline, one line, two buttons) and a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
 | `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
-| `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
+| `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
 | `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
 | 404 | A short note, a button home, and links to every page |
@@ -98,6 +98,20 @@ Built to be skimmed in seconds, newest first, and colour-coded like Built and Pr
 - **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Each type's colour and icon are `KINDS` in `src/components/pages/JourneyParts.tsx`.
 - **Off-sites:** `journeyPage.offsites`, each with a `note`.
 - **Team icons and colours:** `TEAM_ICONS` in `src/app/journey/page.tsx`. A team not listed there gets a neutral people icon.
+
+## Approach page
+
+Colour-coded like Journey, Built and Praise, so each idea is easy to pick out.
+
+- **At a glance.** Three tiles with counts taken from the content: rules I hire by, automations in daily use and ways I work with my team. Each jumps to its section.
+- **Rules.** One card per rule, each with its own icon and colour, a large faint number and the rule as a bold headline: search (teal), handshake (blue), bot (amber), message with a heart (coral) and target (violet).
+- **Automation in practice.** One card per automation, with an icon and a category pill in the same colours as the Built page: amber Automation, blue Recruiting, violet People Ops.
+- **How I work.** Nine habits in a three-column grid, each with its own icon and colour, such as an alarm clock for Flag early and an open door for Open door.
+
+### Change it
+
+- **Rules, automations and habits:** `approachPage` in `src/content.ts`. Each automation has a `category` (one of the Built categories).
+- **Icons and colours:** `RULES`, `BOTS` and `HOW` in `src/app/approach/page.tsx`, in the same order as the content. Anything past the end of a list gets a neutral icon.
 
 ## Mascots
 
