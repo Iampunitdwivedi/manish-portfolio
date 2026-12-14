@@ -17,12 +17,12 @@ export default function PraisePage() {
       </section>
 
       <section aria-labelledby="awards" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
-        <BlockTitle id="awards" title={pp.awardsTitle} lead={pp.awardsLead} icon={<IconTile name="trophy" i={0} size="sm" />} />
+        <BlockTitle id="awards" title={pp.awardsTitle} lead={pp.awardsLead} icon={<IconTile name="trophy" size="sm" />} />
         <Awards />
       </section>
 
       <section aria-labelledby="quotes" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
-        <BlockTitle id="quotes" title={pp.quotesTitle} lead={pp.quotesLead} icon={<IconTile name="quote" i={1} size="sm" />} />
+        <BlockTitle id="quotes" title={pp.quotesTitle} lead={pp.quotesLead} icon={<IconTile name="quote" size="sm" />} />
         <QuoteWall />
         <a href={recommendations.linkedin} target="_blank" rel="noopener noreferrer" className="group mt-4 inline-flex sm:ml-6 min-h-11 items-center gap-1 align-middle text-ember">
           {pp.readAll}
@@ -32,7 +32,7 @@ export default function PraisePage() {
       </section>
 
       <section aria-labelledby="certs" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
-        <BlockTitle id="certs" title={pp.certsTitle} lead={pp.certsLead} icon={<IconTile name="cap" i={2} size="sm" />} />
+        <BlockTitle id="certs" title={pp.certsTitle} lead={pp.certsLead} icon={<IconTile name="cap" size="sm" />} />
         <Certifications />
       </section>
 

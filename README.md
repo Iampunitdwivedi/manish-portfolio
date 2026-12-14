@@ -136,12 +136,12 @@ Each company is shown as an app-style tile with its official logo. If a company 
 
 Three sections, each with its own shape, under an at-a-glance row:
 
-- **At a glance.** Four icon tiles with counts taken from the content: Fireflies.ai awards, recommendations, certifications and earlier wins. Each jumps to its section.
-- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon (a flame for No Chill, a bolt, a rocket, a trend line, a battery) and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own icon too.
-- **Recommendations.** One spotlight quote in large type, then cards with initials avatars, the year beside each name and the role below. Quote marks are a quiet grey. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
-- **Certifications.** Tiles with a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course, the issuer with a small green tick, and a year pill. The publication has its own card below.
+- **At a glance.** Four colour-coded icon tiles with counts taken from the content: Fireflies.ai awards (amber trophy), recommendations (coral quote), certifications (indigo cap) and earlier wins (bronze medal). Each jumps to its section.
+- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon and colour (an orange flame for No Chill, a gold bolt, a violet rocket, a green trend line, a teal battery), a thin line of that colour along the top, a faint glow in the corner and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five coloured award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own coloured icon too.
+- **Recommendations.** Each one has a theme tag with its own icon and colour (Trust, Leadership hiring, Beyond the basics, Interview prep, Empathy, Right fit, Communication, Grit, Follow-through, Humble, Easy process, Candidate care). Then the key sentence in bold, the full quote in grey, and the person with initials in the same colour, the year beside the name and the role below. The first is a spotlight in large type. Six cards show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
+- **Certifications.** Tiles in the issuer's brand colour: a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course in bold, the issuer with a small brand mark and a green tick, and a year pill. The publication has its own card below.
 
-Icons sit on quiet neutral tiles that work in both themes. Each section heading has one too.
+Praise is the one page with lots of colour, so each item is easy to find again. Every icon sits on a soft tile of its own colour, readable in both themes. Elsewhere icons stay a quiet neutral.
 
 **Motion:** cards fade up once as they scroll in, and the awards shelf fills in one icon at a time. Nothing shimmers or wiggles. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
 
@@ -149,9 +149,9 @@ Icons sit on quiet neutral tiles that work in both themes. Each section heading 
 
 - **Awards:** `recognition.awards`. An award with `featured: true` becomes a card; the others go into the two panels. `icon` picks its icon.
 - **School and college:** an award goes in this panel when its `org` is listed in `praisePage.schoolOrgs`.
-- **Recommendations:** `recommendations.items`. The first one is the spotlight, with its `short` line in large type over the full quote.
-- **Certifications:** `recognition.certifications`. `icon` picks its icon.
-- **Icons available:** flame, zap, rocket, trending, battery, handshake, bulb, star, run, medal, trophy, cap, users, megaphone, chart, code, badge, search, compass and book. The list is in `src/components/pages/PraiseParts.tsx`.
+- **Recommendations:** `recommendations.items`. The first one is the spotlight. `short` is the bold key line and `theme` picks the tag; the tag words are in `praisePage.quoteThemes`, and each theme's icon and colour are in `THEMES` in `src/components/pages/PraiseParts.tsx`.
+- **Certifications:** `recognition.certifications`. `icon` picks its icon, `color` the issuer's brand colour and `mark` the letter in its brand mark.
+- **Icons available:** flame, zap, rocket, trending, battery, handshake, bulb, star, run, medal, trophy, cap, users, megaphone, chart, code, badge, search, compass and book. Each award icon's colour is in `TONES` in `src/components/pages/PraiseParts.tsx`.
 - **Summary tile, headings and buttons:** `praisePage` (`shelfStat`, `shelfStatLabel`, `shelfStatText`).
 
 ## Change the words

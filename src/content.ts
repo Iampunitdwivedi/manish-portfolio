@@ -160,62 +160,62 @@ export const recommendations = {
   linkedin: "https://www.linkedin.com/in/manishshekhawatradar/details/recommendations/",
   items: [
     {
-      name: "Rakshit Garg", role: "Analytics Leader, Blinkit", year: "2019",
+      theme: "trust", name: "Rakshit Garg", role: "Analytics Leader, Blinkit", year: "2019",
       quote: "The way he handled the entire hiring process end to end was excellent to say the least. Rest assured, if your profile is being handled by Manish you know that you're in good hands.",
       short: "If your profile is being handled by Manish, you know you're in good hands.",
     },
     {
-      name: "Nagendra Prasad K S", role: "VP of Engineering, American Express", year: "2018",
+      theme: "leadership", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express", year: "2018",
       quote: "Thanks to Manish, I was able to make my career move from Amazon seamlessly. Manish has a matured head on young shoulders and that is needed when dealing with senior leadership hiring.",
       short: "A matured head on young shoulders: exactly what senior leadership hiring needs.",
     },
     {
-      name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight", year: "2019",
+      theme: "beyond", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight", year: "2019",
       quote: "Manish is one of those rare HR professionals who go beyond the basics to make your employment shift a comfortable and informed one. He is approachable and diligent.",
       short: "One of those rare HR professionals who go beyond the basics.",
     },
     {
-      name: "Harsh Gandhi", role: "Full-Stack Engineer, ex-Hashnode, Gameskraft", year: "2018",
+      theme: "prep", name: "Harsh Gandhi", role: "Full-Stack Engineer, ex-Hashnode, Gameskraft", year: "2018",
       quote: "He is very organized and prompt and provided me with many useful tips on interviewing. He is a true professional and an extremely talented recruiter.",
       short: "A true professional and an extremely talented recruiter.",
     },
     {
-      name: "Raunak Kumar Agarwal", role: "Senior Engineering Manager, Microsoft", year: "2018",
+      theme: "empathy", name: "Raunak Kumar Agarwal", role: "Senior Engineering Manager, Microsoft", year: "2018",
       quote: "He took extra effort to understand what an individual needs and that is what makes the difference. Manish helped in my recruitment and the experience was very well handled.",
       short: "He took extra effort to understand what an individual needs.",
     },
     {
-      name: "Yaswanth Tavva", role: "Principal Software Engineer, Microsoft", year: "2018",
+      theme: "fit", name: "Yaswanth Tavva", role: "Principal Software Engineer, Microsoft", year: "2018",
       quote: "Very much concerned to get the candidate the right job he/she deserves. Follow ups during the interview process are very well handled. Kudos to Manish!",
       short: "Very much concerned to get the candidate the right job they deserve.",
     },
     {
-      name: "Ekul Chugh", role: "Project Lead, QA, Metacube", year: "2019",
+      theme: "communication", name: "Ekul Chugh", role: "Project Lead, QA, Metacube", year: "2019",
       quote: "Throughout my recruitment process there was never any communication gap. He always kept me updated about my profile status, which is a must quality for a recruiter to have.",
       short: "There was never any communication gap.",
     },
     {
-      name: "Debargho Chatterjee", role: "Engineering Leader", year: "2018",
+      theme: "grit", name: "Debargho Chatterjee", role: "Engineering Leader", year: "2018",
       quote: "Manish is a highly professional, diligent and disciplined person. He has a never say die attitude. It's worth mentioning the awesome human being he is!",
       short: "A never-say-die attitude, and an awesome human being.",
     },
     {
-      name: "Abhay Kumar", role: "Staff Engineer, Walmart", year: "2018",
+      theme: "followThrough", name: "Abhay Kumar", role: "Staff Engineer, Walmart", year: "2018",
       quote: "He is the kind of person who will not rest till the task at hand is finished, always looking for challenges at work and a very fun loving person to work with.",
       short: "He will not rest till the task at hand is finished.",
     },
     {
-      name: "Ankit Jaiswal", role: "Lead Platform Engineer, Lowe's", year: "2018",
+      theme: "humble", name: "Ankit Jaiswal", role: "Lead Platform Engineer, Lowe's", year: "2018",
       quote: "He is a very humble and friendly person to coordinate with. It was a great experience working with Manish and getting to the right place in accordance with the skill set I carry.",
       short: "A very humble and friendly person to coordinate with.",
     },
     {
-      name: "Baidyanath Prasad", role: "Senior Engineering Manager", year: "2018",
+      theme: "easy", name: "Baidyanath Prasad", role: "Senior Engineering Manager", year: "2018",
       quote: "If you're looking for such opportunity then please send him your resume and sit back at home and start preparing for the interview. Best wishes!",
       short: "Send him your resume, sit back and start preparing for the interview.",
     },
     {
-      name: "Jeevan Jyoti Sahoo", role: "Senior Software Engineer", year: "2018",
+      theme: "care", name: "Jeevan Jyoti Sahoo", role: "Senior Software Engineer", year: "2018",
       quote: "I really liked the way he interacts with the candidate and does follow-ups.",
       short: "I really liked the way he interacts with candidates.",
     },
@@ -632,6 +632,21 @@ export const praisePage = {
   statWins: "Earlier wins",
   shelfRowLabel: "One a year",
   verified: "Issued by",
+  /** The one quality each recommendation is about, shown as a coloured tag on its card. */
+  quoteThemes: {
+    trust: "Trust",
+    leadership: "Leadership hiring",
+    beyond: "Beyond the basics",
+    prep: "Interview prep",
+    empathy: "Empathy",
+    fit: "Right fit",
+    communication: "Communication",
+    grit: "Grit",
+    followThrough: "Follow-through",
+    humble: "Humble",
+    easy: "Easy process",
+    care: "Candidate care",
+  } as Record<string, string>,
 };
 
 export const helloPage = {
