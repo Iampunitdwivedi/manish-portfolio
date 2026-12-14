@@ -138,7 +138,7 @@ export const recognition = {
     { icon: "cap", title: "Student of the Year", date: "School", org: "Kendriya Vidyalaya", text: "Science topper, and best in extracurricular activities." },
   ],
   certifications: [
-    { icon: "users", title: "Data-Driven Diversity Recruiting", issuer: "SeekOut", date: "2021", mark: "S", color: "#4b1e6e" },
+    { icon: "users", title: "Data-Driven Diversity Recruiting", issuer: "SeekOut", date: "2021", mark: "S", color: "#7a3fd1" },
     { icon: "megaphone", title: "Employer Branding Certification", issuer: "hirist", date: "2021", mark: "h", color: "#f05a28" },
     { icon: "handshake", title: "Frictionless Sales Certified", issuer: "HubSpot", date: "2020", mark: "H", color: "#ff5c35" },
     { icon: "chart", title: "Google Analytics for Beginners", issuer: "Google", date: "2020", mark: "G", color: "#4285f4" },
