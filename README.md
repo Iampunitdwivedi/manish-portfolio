@@ -75,6 +75,7 @@ Home sections carry a `data-mood` attribute that picks their soft background lig
 - **Hero.** The headline and one line, then three colour-coded quick facts (`homeHero.facts`): at Fireflies.ai since 2020 (violet), 11 teams built from scratch (blue) and 30+ countries hired in (green). Then the two buttons and the moving logo row.
 - **Proof.** Three numbers, each with its own icon and colour: offer acceptance (coral handshake), candidate rating (amber star) and time-to-hire (blue timer). The label takes the colour; the source stays muted.
 - **Ten years, six companies.** The shared company list, with Fireflies.ai's roles in a dropdown, beside a green hiring-reach card.
+- **Tools my team runs on.** The candidate board tints each stage (sourced teal, screened blue, interview violet, offer amber, joined green), and its initials take their stage's colour. The three tool cards use the Built category colours (search teal, payroll violet, bot amber), and the two free tools are teal and blue.
 
 ## Journey page
 

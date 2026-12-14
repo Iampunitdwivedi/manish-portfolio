@@ -21,8 +21,12 @@ export function Window({ title, children, className = "" }: { title: string; chi
 }
 
 /** 1. Candidate board: five columns of initials only. */
+/** One colour per hiring stage, left to right: sourced, screened, interview, offer, joined. */
+const STAGES = ["#0d9488", "#2f6fec", "#8b5cf6", "#e0901a", "#16a34a"];
+
 export function CandidateBoard() {
   const b = builtPreview.board;
+  const stageOf = (who: string) => STAGES[b.cards.findIndex((col) => col.includes(who))] ?? STAGES[0];
   return (
     <Window title={b.title} className="h-full">
       <div className="flex items-center justify-between gap-4 border-b border-hairline px-4 py-3">
@@ -32,15 +36,14 @@ export function CandidateBoard() {
       <div className="grid flex-1 grid-cols-5 gap-2 p-3 sm:gap-3 sm:p-4" aria-hidden="true">
         {b.columns.map((col, i) => (
           <div key={col} className="min-w-0">
-            <p className="truncate pb-2 text-[11px] font-medium text-muted sm:text-[12px]">{col}</p>
+            <p className="flex items-center gap-1.5 truncate pb-2 text-[11px] font-medium text-muted sm:text-[12px]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: STAGES[i] }} />
+              {col}
+            </p>
             <div className="space-y-2">
               {b.cards[i].map((c) => (
                 <div key={c} className="flex items-center gap-2 rounded-lg border border-hairline bg-surface p-2">
-                  <span
-                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[10px] ${
-                      i === b.columns.length - 1 ? "bg-ember text-on-ember" : "bg-sunk text-muted"
-                    }`}
-                  >
+                  <span className="stage-avatar h-6 w-6 text-[10px]" style={{ "--c": STAGES[i] } as React.CSSProperties}>
                     {c}
                   </span>
                   <span className="hidden h-1.5 flex-1 rounded-full bg-hairline-strong md:block" />
@@ -55,7 +58,9 @@ export function CandidateBoard() {
         <ul className="space-y-2">
           {b.activity.map((a) => (
             <li key={a.who + a.when} className="flex items-center gap-3 text-[13px] text-muted">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[9px] text-text">{a.who}</span>
+              <span className="stage-avatar h-5 w-5 text-[9px]" style={{ "--c": stageOf(a.who) } as React.CSSProperties}>
+                {a.who}
+              </span>
               <span className="flex-1 truncate">{a.text}</span>
               <span className="font-mono tnum">{a.when}</span>
             </li>

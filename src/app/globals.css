@@ -695,6 +695,19 @@ p {
   outline: 2px solid var(--c);
   outline-offset: 2px;
 }
+/* Candidate board: initials tinted by their hiring stage */
+.stage-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  background: color-mix(in srgb, var(--c) 16%, var(--surface));
+  color: color-mix(in srgb, var(--c) 78%, var(--text));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent);
+}
+
 /* Home: the quick facts under the hero headline */
 .fact-chip {
   display: inline-flex;
