@@ -522,7 +522,7 @@ export const builtPage = {
   all: "All",
   allTools: "All tools",
   toolsWord: "tools",
-  /** One line under each category's name, on its filter tile and its group card. */
+  /** One line under each category's name, on its filter tile. */
   categoryNotes: {
     Recruiting: "Roles, candidates and next steps",
     Sourcing: "Finding people and reaching out",
@@ -535,7 +535,7 @@ export const builtPage = {
   featuredTitle: "Featured",
   moreTitle: "Everything else",
   liveTitle: "Free to try",
-  liveLead: "Two of my sourcing tools are open to everyone. No sign-in, and nothing leaves your browser. Built with React and TypeScript.",
+  liveLead: "Two of my sourcing tools are open to everyone, and nothing leaves your browser. Built with React and TypeScript.",
   tryIt: "Try it",
   code: "Code",
   live: [
@@ -549,17 +549,15 @@ export const builtPage = {
     { panel: "payroll", category: "People Ops", title: "Live payroll tracker", text: "One view of pay, contracts and invoices that flags issues before payday." },
   ] as { panel: PanelKey; category: BuiltCategory; title: string; text: string }[],
   more: [
-    { category: "Recruiting", title: "Hiring pipeline tracker", text: "Every role, every candidate and the next step, in one place.", icon: "kanban" },
+    { category: "Recruiting", title: "Hiring pipeline tracker", text: "Every open role ranked by priority, refreshed each morning by a Claude agent.", icon: "kanban" },
     { category: "People Ops", title: "Manish People Ops Bot", text: "A private Slack bot, built with Devin, that answers the team's people-ops questions.", icon: "bot" },
     { category: "People Ops", title: "Team performance tracker", text: "Private and encrypted, with a Slack sign-in for leadership.", icon: "chart" },
-    { category: "People Ops", title: "New-hire live tracker", text: "Follows every new hire through their trial, live.", icon: "flame" },
     { category: "Automation", title: "Daily screening report", text: "Built each weekday from Gem, Wellfound and the calendar, then saved as a Slack draft for review.", icon: "file" },
     { category: "Automation", title: "Gem screening agent", text: "Scores new applicants against each role's rubric every morning and drafts intro or decline emails. Rejects wait for my approval.", icon: "filter" },
     { category: "Automation", title: "Inbox priority bot", text: "Sorts new mail into P1, P2 and P3 every two hours, drafts replies and pings me only for P1. It never sends on its own.", icon: "inbox" },
     { category: "Recruiting", title: "Referrals screening bot", text: "Replies to each new application or referral in its Slack thread with fit, reason and next step.", icon: "message" },
     { category: "Recruiting", title: "Candidate assignment tracker", text: "Every take-home assignment, its due date and reminders, refreshed each weekday.", icon: "clipboard" },
-    { category: "People Ops", title: "Time off in Slack", text: "Rolled out Calamari so people request leave, managers approve and everyone sees balances without leaving Slack.", icon: "calendar" },
-    { category: "People Ops", title: "PTO bot replacement", text: "Compared Slack-first time-off tools on requests, approvals, balances and reporting to replace the old PTO bot.", icon: "scale" },
+    { category: "People Ops", title: "Time off in Slack", text: "Compared Slack-first time-off tools to replace the old PTO bot, then rolled out Calamari: people request leave, managers approve and everyone sees balances without leaving Slack.", icon: "calendar" },
     { category: "Recruiting", title: "Playbooks in minutes", text: "Role kits and hiring guides generated with Claude.", icon: "book" },
     { category: "Sourcing", title: "Sourcing hub and calculator", text: "A sourcing hub, plus a compensation calculator anyone can use, no tech skills needed.", icon: "compass" },
     { category: "Sourcing", title: "Personal outreach at scale", text: "Notes written from each person's own work, with automatic reminders on quiet threads.", icon: "send" },

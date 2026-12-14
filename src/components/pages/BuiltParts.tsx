@@ -252,12 +252,10 @@ export function BuiltBrowser() {
                       >
                         <header className="tone-head flex items-center gap-3 border-b border-hairline px-5 py-4">
                           <Tile icon={icon} c={c} />
-                          <div className="min-w-0 flex-1">
-                            <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="text-[16px] font-semibold tracking-[-0.015em] text-text">
-                              {g.cat}
-                            </h3>
-                            <p className="text-[13px] text-muted">{bp.categoryNotes[g.cat]}</p>
-                          </div>
+                          {/* the category's one-line note is on its filter tile, so the header is just the name */}
+                          <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="min-w-0 flex-1 text-[16px] font-semibold tracking-[-0.015em] text-text">
+                            {g.cat}
+                          </h3>
                           <span className="tone-pill tnum">
                             {g.tools.length} {bp.toolsWord}
                           </span>
