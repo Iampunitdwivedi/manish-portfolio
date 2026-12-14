@@ -54,12 +54,15 @@ const KIND_DOT: Record<JourneyKind, string> = {
   event: "var(--muted)",
 };
 
-/** Changelog by year, with a floating year switcher. Off-sites live in their own section, so they're left out here. */
+/** Changelog by year, with a floating year switcher. "All" opens on the latest three years, so the page stays short;
+    the rest is one click away. Off-sites live in their own section, so they're left out here. */
 export function Changelog() {
   const entries = jp.entries.filter((e) => e.kind !== "event");
   const years = Array.from(new Set(entries.map((e) => e.year)));
   const [year, setYear] = useState<string | null>(null);
-  const shown = years.filter((y) => !year || y === year);
+  const [all, setAll] = useState(false);
+  const matching = years.filter((y) => !year || y === year);
+  const shown = year || all ? matching : matching.slice(0, 3);
   const root = useRef<HTMLDivElement>(null);
 
   const pick = (y: string | null) => {
@@ -106,6 +109,11 @@ export function Changelog() {
             </ol>
           </section>
         ))}
+        {shown.length < matching.length && (
+          <button type="button" onClick={() => setAll(true)} className="btn-ghost press mt-10 h-11 px-5 text-[15px]">
+            {jp.showEarlier}
+          </button>
+        )}
       </div>
     </div>
   );

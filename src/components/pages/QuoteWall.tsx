@@ -40,7 +40,7 @@ export function QuoteWall() {
 
   return (
     <>
-      <figure className="reveal card quote-spot sheen group mt-6 p-6! md:p-10!">
+      <figure className="reveal card quote-spot group mt-6 p-6! md:p-10!">
         <Quote className="quote-mark h-8 w-8 text-ember" strokeWidth={1.5} aria-hidden="true" />
         <blockquote className="mt-4 max-w-[30ch] text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text md:text-[32px]">{lead.short}</blockquote>
         <p className="measure mt-4 t-small text-muted">“{lead.quote}”</p>
@@ -51,10 +51,10 @@ export function QuoteWall() {
 
       <ul id="quote-list" className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((q, i) => (
-          <li key={q.name} className="card sheen group flex h-full min-w-0 flex-col p-5!" style={{ "--c": TINTS[(i + 1) % TINTS.length] } as React.CSSProperties}>
+          <li key={q.name} className="card group flex h-full min-w-0 flex-col p-5!" style={{ "--c": TINTS[(i + 1) % TINTS.length] } as React.CSSProperties}>
             <figure className="flex h-full flex-col">
               {/* the quote mark takes the same colour as the person's initials */}
-              <Quote className="quote-mark h-4 w-4 text-(--c)" strokeWidth={1.75} aria-hidden="true" />
+              <Quote className="quote-mark h-4 w-4 text-muted" strokeWidth={1.75} aria-hidden="true" />
               <blockquote className="mt-3 t-small text-text">“{q.quote}”</blockquote>
               <div className="mt-auto pt-5">
                 <Person name={q.name} role={q.role} year={q.year} i={i + 1} />

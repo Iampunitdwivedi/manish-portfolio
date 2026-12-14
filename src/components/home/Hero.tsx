@@ -1,13 +1,11 @@
 import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { heroWindow, homeHero, ollie } from "@/content";
+import { homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
-import { OllieSpot } from "../ui/OllieSpot";
 import { CompanyWall } from "./CompanyWall";
-import { HeroWindow } from "./HeroWindow";
 
-/** Centred hero: one status line, one headline, one sentence, two buttons, then the command window. */
+/** Centred hero: one status line, one headline, one sentence, two buttons, then the companies. Search lives in the top bar. */
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative -mt-16 overflow-hidden">
@@ -41,17 +39,6 @@ export function Hero() {
             <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
-        <p className="mt-5 hidden items-center justify-center gap-1.5 t-small text-muted sm:flex" aria-hidden="true">
-          {heroWindow.caption} <kbd className="keycap">⌘</kbd>
-          <kbd className="keycap">K</kbd> {heroWindow.captionAfter}
-        </p>
-
-        <div className="reveal relative mx-auto mt-20 max-w-[720px]">
-          {/* Ollie perches on the window's top edge and follows your cursor */}
-          <OllieSpot mood={ollie.spots.hero} follow className="!absolute -top-[68px] right-6 z-10 w-[80px] md:right-10" />
-          <HeroWindow />
-        </div>
-
         <CompanyWall />
       </div>
     </section>

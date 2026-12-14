@@ -37,9 +37,9 @@
   --ember-ring: rgb(255 106 85 / 0.5);
   --grad-accent: linear-gradient(120deg, #ff5f6d 0%, #ff7a4d 45%, #ffb347 100%);
   /* glow colours, only ever blurred light behind things */
-  --glow-coral: rgb(255 90 90 / 0.22);
-  --glow-violet: rgb(124 92 255 / 0.2);
-  --glow-orange: rgb(255 150 60 / 0.14);
+  --glow-coral: rgb(255 90 90 / 0.12);
+  --glow-violet: rgb(124 92 255 / 0.1);
+  --glow-orange: rgb(255 150 60 / 0.07);
   --ambient: 0.75; /* strength of the page-long colour wash */
   /* illustration-only colours (never UI chrome) */
   --ill-ember: #ff6a55;
@@ -83,9 +83,9 @@
     --ember-soft: rgb(230 70 50 / 0.08);
     --ember-ring: rgb(210 54 31 / 0.4);
     --grad-accent: linear-gradient(120deg, #d42a45 0%, #d2401f 50%, #b4520a 100%);
-    --glow-coral: rgb(255 110 95 / 0.17);
-    --glow-violet: rgb(130 100 255 / 0.16);
-    --glow-orange: rgb(255 170 70 / 0.15);
+    --glow-coral: rgb(255 110 95 / 0.09);
+    --glow-violet: rgb(130 100 255 / 0.08);
+    --glow-orange: rgb(255 170 70 / 0.07);
     --ambient: 1;
     --ill-ember: #e8552a;
     --ill-teal: #8a8a92;
@@ -119,9 +119,9 @@
   --ember-soft: rgb(230 70 50 / 0.08);
   --ember-ring: rgb(210 54 31 / 0.4);
   --grad-accent: linear-gradient(120deg, #d42a45 0%, #d2401f 50%, #b4520a 100%);
-  --glow-coral: rgb(255 110 95 / 0.17);
-  --glow-violet: rgb(130 100 255 / 0.16);
-  --glow-orange: rgb(255 170 70 / 0.15);
+  --glow-coral: rgb(255 110 95 / 0.09);
+  --glow-violet: rgb(130 100 255 / 0.08);
+  --glow-orange: rgb(255 170 70 / 0.07);
     --ambient: 1;
   --ill-ember: #e8552a;
   --ill-teal: #8a8a92;
@@ -353,7 +353,7 @@ p {
 /* Card icons: the same soft tint as the page icons. Cards in a list take the five page
    colours in turn (blue, green, pink, amber, violet); a lone chip is violet. */
 .icon-chip {
-  --c: #7a5cff;
+  --c: #8b919c; /* one quiet neutral: the accent and the real logos carry the colour */
   display: inline-flex;
   height: 32px;
   width: 32px;
@@ -366,11 +366,6 @@ p {
   color: var(--c);
   transition: background-color var(--dur-fast) var(--ease);
 }
-li:nth-child(5n + 1) .icon-chip { --c: #3b7bff; }
-li:nth-child(5n + 2) .icon-chip { --c: #1fae6a; }
-li:nth-child(5n + 3) .icon-chip { --c: #d6428a; }
-li:nth-child(5n + 4) .icon-chip { --c: #e0901a; }
-li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
 .group:hover .icon-chip,
 .icon-chip:hover {
   background: color-mix(in srgb, var(--c) 20%, var(--surface));
@@ -644,6 +639,7 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
 }
 /* Praise icon tile: a soft tint of its colour, a lit top edge and a coloured glyph */
 .praise-icon {
+  --c: #8b919c;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -651,55 +647,18 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   border-radius: 28%;
   border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, var(--surface)), color-mix(in srgb, var(--c) 10%, var(--surface)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 6px 16px -8px color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
   color: color-mix(in srgb, var(--c) 80%, #fff);
 }
 :root.light .praise-icon {
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, #fff), color-mix(in srgb, var(--c) 8%, #fff));
-  box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: inset 0 1px 0 #fff;
   color: color-mix(in srgb, var(--c) 70%, #000);
 }
 
 /* Section headings that are jump targets stop below the sticky top bar. */
 main h2[id] {
   scroll-margin-top: 96px;
-}
-
-/* Reflective sheen: a soft band of light that crosses a card once as it scrolls in (::after)
-   and again on hover (::before). Pure decoration: no layout, no pointer events. */
-.sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.sheen::before,
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    110deg,
-    transparent 36%,
-    rgb(255 255 255 / 0.05) 44%,
-    rgb(255 255 255 / 0.11) 50%,
-    rgb(255 255 255 / 0.05) 56%,
-    transparent 64%
-  );
-  transform: translateX(-120%);
-}
-:root.light .sheen::before,
-:root.light .sheen::after {
-  background: linear-gradient(
-    110deg,
-    transparent 36%,
-    rgb(255 255 255 / 0.4) 44%,
-    rgb(255 255 255 / 0.75) 50%,
-    rgb(255 255 255 / 0.4) 56%,
-    transparent 64%
-  );
 }
 
 /* Product-panel window frame. */
@@ -721,7 +680,6 @@ main h2[id] {
     radial-gradient(36% 46% at 50% 0%, var(--glow-coral), transparent 72%),
     radial-gradient(30% 40% at 22% 18%, var(--glow-violet), transparent 70%),
     radial-gradient(26% 34% at 80% 22%, var(--glow-orange), transparent 70%);
-  filter: saturate(130%);
 }
 /* Faint grid behind the hero, fading out. */
 .hero-grid {
@@ -762,36 +720,6 @@ main h2[id] {
     to {
       opacity: 1;
     }
-  }
-
-  /* Sheen: once as the card scrolls in (staggered like the cards), and again on hover. */
-  html.js .sheen.in::after,
-  html.js .reveal.in > .sheen::after {
-    animation: sheen-pass 1.5s var(--ease) calc(var(--i, 0) * 110ms + 350ms) 1 both;
-  }
-  @keyframes sheen-pass {
-    from {
-      transform: translateX(-120%);
-    }
-    to {
-      transform: translateX(120%);
-    }
-  }
-  .sheen:hover::before {
-    transform: translateX(120%);
-    transition: transform 1s var(--ease);
-  }
-
-  /* Praise icons tilt up with a small spring when their card is hovered. */
-  .praise-icon,
-  .quote-mark {
-    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .group:hover .praise-icon {
-    transform: translateY(-2px) rotate(-8deg) scale(1.06);
-  }
-  .group:hover .quote-mark {
-    transform: translateY(-1px) scale(1.12);
   }
 
   /* The awards shelf: the five icons pop in one by one, 2021 to 2025. */

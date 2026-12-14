@@ -9,7 +9,7 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 The site is product-like and uncluttered, in the spirit of tools such as Superhuman, Grok and Raycast: a deep near-black canvas lit by soft colour glows, crisp white type, glassy cards and one vivid accent.
 
 - **Dark first, light theme too.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
-- **Deep canvas, soft glows.** A near-black page (a soft lavender white in light mode) lit by blurred violet, coral and orange light. A gentle wash stays behind the whole page as you scroll, and each home section gets one soft pool of colour on alternating sides. The pools are kept faint (50% in dark, 70% in light), so the cards on top stay neutral instead of turning brown or red.
+- **Deep canvas, faint glows.** A near-black page (a soft lavender white in light mode) lit by faint violet, coral and orange light, kept at about half the strength it once had so a busy reader sees the words first. A gentle wash stays behind the whole page as you scroll, and each home section gets one faint pool of colour on alternating sides.
 - **Glass cards.** Cards, windows and buttons are frosted glass with a hairline edge and a lit top rim. They lift slightly and glow on hover. The glass only blurs what is behind it and never boosts its colour.
 - **One vivid accent.** Coral running into orange, used for the hero's second line, the status dot, links, focus rings, hover glows and the site mark.
 - **One spacing system.** A 1080px page width, calm section spacing and soft 12–16px corners everywhere.
@@ -17,8 +17,8 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button at the top right. It opens a small sheet with Journey, Built, Approach, Praise and Say hello, each an easy 48px tap. It closes with Esc, a tap outside, or when you pick a page, and works with a keyboard and screen readers. On laptops and desktops the links sit in the top bar as before.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page.
-- **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft colour tint on page and card icons.
-- **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. The corner owl hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
+- **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, the real company logos and faint background light. Every icon tile is one quiet neutral.
+- **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool list, stay still. Journey and Built share one filter style: a floating segmented control that scrolls in one row on phones, with a soft edge fade.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
@@ -27,8 +27,8 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 
 | Page | What's on it |
 |---|---|
-| Home | Hero, a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, an Ask chat, kind words, and a closing call to action |
-| `/journey` | Every company on one list, a changelog by year with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
+| Home | Hero (headline, one line, two buttons) and a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
+| `/journey` | Every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | A segmented filter, the free tools, four featured tools with product previews, then every other tool in one quiet two-column list (title, category and one line each) |
 | `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
 | `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
@@ -65,10 +65,10 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 | `--muted` | `#a3a3ad` | `#55555f` | Secondary text (passes AA) |
 | `--ember` | `#ff6a55` | `#d2361f` | The one accent (light mode is deeper so it passes AA) |
 | `--grad-accent` | coral to orange | deeper coral to amber | The hero's gradient line |
-| `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | a gentle 15–17% tint, so white stays clean | Background glows only, never text |
+| `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | a faint 7–9% tint, so white stays clean | Background glows only, never text |
 | `--ambient` | 0.75 | 1 | Strength of the page-long colour wash |
 
-Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral. The `.mood-wash` pool is drawn at 50% opacity in dark and 70% in light; raise it there if you want more colour. Cards use `backdrop-filter: blur(16px)` with no saturate, so they don't pick up the glow.
+Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral. The `.mood-wash` pool is drawn at 50% opacity in dark and 70% in light. For more colour, raise the `--glow-*` tokens rather than the pools. Cards use `backdrop-filter: blur(16px)` with no saturate, so they don't pick up the glow.
 
 ## Journey page
 
@@ -76,7 +76,7 @@ Built to be skimmed in seconds, newest first.
 
 - **Where I've worked.** One list with every company, role and date (no tabs to click through). Fireflies.ai shows the climb as a small ladder, with the current role lit.
 - **Changelog.** Roles, wins, tools, hires and ops, grouped by year. Each entry has a small coloured dot for its type (violet role, coral win, blue tool, green hire, amber ops). The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
-- **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view.
+- **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view. With **All**, the list opens on the latest three years and a **Show earlier years** button adds the rest.
 - **Off-sites.** One card per off-site, with the year, the place and a short note.
 - **Teams and countries.** The teams built from scratch as chips, and the countries hired in as one line.
 
@@ -92,8 +92,6 @@ The site has one mascot, **Ollie the owl**. It only appears where it does a job,
 
 | Where | What Ollie does |
 |---|---|
-| Home hero | Sits on top of the command window. Its eyes follow your cursor |
-| Home Ask chat | Shown in the chat header. Its mood changes with each question: happy, shocked, cool, thinking, wink |
 | Corner companion | Appears once the hero scrolls away. Its mood changes with the section in view or the page you're on. Its speech bubble only appears when you click or tap it, so it never covers the page, and each click gives a new reaction |
 
 Ollie has 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Each changes the drawing, not an emoji badge.
@@ -102,9 +100,7 @@ All mascot motion stops when "reduce motion" is on.
 
 **To change it:**
 
-- **Hero mood:** `ollie.spots` in `src/content.ts`.
-- **Mood for each Ask question:** `mood` on each question in `ask.threads`.
-- **Lines and click reactions:** `ollie`.
+- **Lines, moods and click reactions:** `ollie` in `src/content.ts`.
 - **The drawing:** `src/components/ui/Owl.tsx`.
 
 ## Company logos
@@ -142,12 +138,12 @@ Three sections, each with its own shape, under an at-a-glance row:
 
 - **At a glance.** Four icon tiles with counts taken from the content: Fireflies.ai awards, recommendations, certifications and earlier wins. Each jumps to its section.
 - **Awards.** The five Fireflies.ai awards are even cards, each with its own icon (a flame for No Chill, a bolt, a rocket, a trend line, a battery) and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own icon too.
-- **Recommendations.** One spotlight quote in large type, then cards with initials avatars, the year beside each name and the role below. Each quote mark takes the person's colour. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
+- **Recommendations.** One spotlight quote in large type, then cards with initials avatars, the year beside each name and the role below. Quote marks are a quiet grey. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
 - **Certifications.** Tiles with a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course, the issuer with a small green tick, and a year pill. The publication has its own card below.
 
-Icons sit on softly tinted tiles that cycle through five calm colours and work in both themes. Each section heading has one too.
+Icons sit on quiet neutral tiles that work in both themes. Each section heading has one too.
 
-**Motion:** a soft reflective sheen crosses each card once as it scrolls in and again on hover, and icons tilt up with a small spring. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
+**Motion:** cards fade up once as they scroll in, and the awards shelf fills in one icon at a time. Nothing shimmers or wiggles. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
 
 **To change it** (all in `src/content.ts`):
 
