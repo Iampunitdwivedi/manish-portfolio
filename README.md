@@ -20,18 +20,18 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, colour-coded icon tiles and faint background light.
 - **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still (the at-a-glance tiles on Journey and Approach are links, so they lift). Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
+- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards stay still.
 - **Motion.** Content fades up once, pages fade in, and the company logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
-| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company logos, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
-| `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
-| `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
-| `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
-| `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
+| Home | Hero with the moving logo row, proof numbers, the company list, tools, kind words and a closing call to action. More in [Home page](#home-page) below |
+| `/journey` | Counts at a glance, the company list, a changelog, off-sites, teams, countries and education. More in [Journey page](#journey-page) below |
+| `/built` | Category tiles that filter the page, the free tools, four product previews and every other tool by category. More in [Built page](#built-page) below |
+| `/approach` | Counts at a glance, five rules I hire by, the automations behind rule three and how I work. More in [Approach page](#approach-page) below |
+| `/praise` | Counts at a glance, awards, earlier wins, recommendations and certifications. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big coral copy button (press C; the icon turns green when copied), LinkedIn (blue) and GitHub (slate) as cards with a one-line note, and Off the clock: each interest with its own icon and colour, plus languages |
 | 404 | A short note, a button home, and links to every page |
 
@@ -178,11 +178,11 @@ Each category has one colour and one icon, and every tool's icon takes its categ
 Three sections, each with its own shape, under an at-a-glance row:
 
 - **At a glance.** Four colour-coded icon tiles with counts taken from the content: Fireflies.ai awards (amber trophy), recommendations (coral quote), certifications (indigo cap) and earlier wins (bronze medal). Each jumps to its section.
-- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon and colour (an orange flame for No Chill, a gold bolt, a violet rocket, a green trend line, a teal battery), a thin line of that colour along the top, a faint glow in the corner and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five coloured award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own coloured icon too.
+- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon and colour (an orange flame for No Chill, a gold bolt, a violet rocket, a green trend line, a teal battery), a thin line of that colour along the top, a faint glow in the corner and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five coloured award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** (blue) and **School and college** (indigo), each with a coloured header, an icon and a count.
 - **Recommendations.** Each one has a theme tag with its own icon and colour (Trust, Leadership hiring, Beyond the basics, Interview prep, Empathy, Right fit, Communication, Grit, Follow-through, Humble, Easy process, Candidate care). Then the key sentence in bold, the full quote in grey, and the person with initials in the same colour, the year beside the name and the role below. The first is a spotlight in large type. Six cards show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
 - **Certifications.** Tiles in the issuer's brand colour: a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course in bold, the issuer with a small brand mark and a green tick, and a year pill. The publication has its own card below.
 
-Every icon sits on a soft tile of its own colour, readable in both themes, matching Home, Journey, Built and Approach. Dates are coloured pills in each card's colour. The earlier wins sit in two cards, More wins at work (blue) and School and college (indigo), each with a coloured header, an icon and a count. The awards summary has an amber top line and glow, and the publication card is teal.
+Every icon sits on a soft tile of its own colour, readable in both themes, and dates are coloured pills in each card's colour. The awards summary has an amber top line and glow, and the publication card is teal.
 
 **Motion:** cards fade up once as they scroll in, and the awards shelf fills in one icon at a time. Nothing shimmers or wiggles. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
 
