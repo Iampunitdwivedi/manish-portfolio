@@ -26,7 +26,7 @@ export const work = [
   { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", color: "#0f766e", icon: "rocket", url: "https://pesto.tech" },
   { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", color: "#e11d48", icon: "hotel", url: "https://www.oyorooms.com" },
   { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "cap" },
-  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", color: "#3b7bff", icon: "search" },
+  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", color: "#3b7bff", icon: "search", url: "https://anzyglobal.com" },
   { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", color: "#0d9488", icon: "briefcase" },
 ] as { org: string; role: string; years: string; color: string; /** a key in the experience list's icon map */ icon: string; /** the company's site, only where it is known */ url?: string }[];
 
@@ -116,6 +116,23 @@ export const journey = {
   ],
   logoRowTitle: "Hired for and alongside teams at",
   companies: ["Fireflies.ai", "OYO", "Pesto Tech", "Amazon", "Flipkart", "Uber", "Swiggy", "Walmart Labs", "Myntra", "Visa"],
+};
+
+/**
+ * Official logos for the home strip ("Hired for and alongside teams at"), taken from each company's own website or
+ * brand assets. `full`: the logo is already an app icon, so it fills the tile edge to edge.
+ */
+export const companyLogos: Record<string, { src: string; full?: boolean }> = {
+  "Fireflies.ai": { src: "/logos/fireflies.png" },
+  "Pesto Tech": { src: "/logos/pesto.png", full: true },
+  OYO: { src: "/logos/oyo.png", full: true },
+  Amazon: { src: "/logos/amazon.svg" },
+  Flipkart: { src: "/logos/flipkart.png", full: true },
+  Uber: { src: "/logos/uber.png", full: true },
+  Swiggy: { src: "/logos/swiggy.svg" },
+  "Walmart Labs": { src: "/logos/walmart.png" },
+  Myntra: { src: "/logos/myntra.png", full: true },
+  Visa: { src: "/logos/visa.svg" },
 };
 
 /** Honours & awards from LinkedIn, newest first. `featured` ones sit on the trophy shelf. */
