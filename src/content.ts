@@ -443,6 +443,13 @@ export const journeyPage = {
   filterLabel: "Filter by year",
   allYears: "All",
   showEarlier: "Show earlier years",
+  statsLabel: "At a glance",
+  statCompanies: "Companies",
+  statMilestones: "Milestones",
+  statOffsites: "Off-sites",
+  statTeams: "Teams built",
+  statCountries: "Countries hired in",
+  legendLabel: "What the colours mean",
   kindLabels: { role: "Role", win: "Win", hire: "Hire", tool: "Tool", ops: "Ops", event: "Event" } as Record<JourneyKind, string>,
   entries: [
     { year: "2026", kind: "win", title: "94% offer acceptance, year to date", org: "Fireflies.ai", text: "Up from 66% in 2021, then 83% in 2022, 83% in 2024 and 87% in 2025." },

@@ -28,7 +28,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 | Page | What's on it |
 |---|---|
 | Home | Hero (headline, one line, two buttons) and a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
-| `/journey` | Every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
+| `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
 | `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
@@ -72,19 +72,32 @@ Home sections carry a `data-mood` attribute that picks their soft background lig
 
 ## Journey page
 
-Built to be skimmed in seconds, newest first.
+Built to be skimmed in seconds, newest first, and colour-coded like Built and Praise.
 
-- **Where I've worked.** One list with every company, role and date (no tabs to click through). Fireflies.ai shows the climb as a small ladder, with the current role lit.
-- **Changelog.** Roles, wins, tools, hires and ops, grouped by year. Each entry has a small coloured dot for its type (violet role, coral win, blue tool, green hire, amber ops). The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
+- **At a glance.** Five colour-coded tiles with counts taken from the content: companies, milestones, off-sites, teams built and countries hired in (30+). Each jumps to its section.
+- **Where I've worked.** One list with every company, role and date (no tabs to click through). Each row has a thin bar and a date pill in the company's own colour. Fireflies.ai shows the climb as a small ladder, with the current role lit.
+- **Changelog.** Roles, wins, tools, hires and ops, grouped by year. Each type has its own colour and icon, shown on every entry and in a legend with counts above the list:
+
+  | Type | Colour | Icon |
+  |---|---|---|
+  | Role | violet | briefcase |
+  | Win | coral | trophy |
+  | Tool | blue | wrench |
+  | Hire | green | person with a plus |
+  | Ops | amber | sliders |
+
+  Titles are bold. The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
 - **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view. With **All**, the list opens on the latest three years and a **Show earlier years** button adds the rest.
-- **Off-sites.** One card per off-site, with the year, the place and a short note.
-- **Teams and countries.** The teams built from scratch as chips, and the countries hired in as one line.
+- **Off-sites.** One card per off-site in its own colour, with a map-pin icon, the place in bold, the country, a year pill and a short note.
+- **Teams and countries.** Each team built from scratch has its own icon and colour (code for Engineering, a wallet for Finance, a palette for Design, and so on). The countries hired in sit in one green card as small pills.
+- **Education.** One card per school, with a cap or school icon, a year pill and the details.
 
 ### Change it
 
-- **Companies:** `work` in `src/content.ts`. The ladder uses the Fireflies.ai rows in `journey.roles`; mark the current one with `current: true`.
-- **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Dot colours are in `src/components/pages/JourneyParts.tsx`.
+- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill. The ladder uses the Fireflies.ai rows in `journey.roles`; mark the current one with `current: true`.
+- **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Each type's colour and icon are `KINDS` in `src/components/pages/JourneyParts.tsx`.
 - **Off-sites:** `journeyPage.offsites`, each with a `note`.
+- **Team icons and colours:** `TEAM_ICONS` in `src/app/journey/page.tsx`. A team not listed there gets a neutral people icon.
 
 ## Mascots
 
