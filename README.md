@@ -16,18 +16,18 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button at the top right. It opens a small sheet with Journey, Built, Approach, Praise and Say hello, each an easy 48px tap. It closes with Esc, a tap outside, or when you pick a page, and works with a keyboard and screen readers. On laptops and desktops the links sit in the top bar as before.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page.
-- **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, the real company logos and faint background light. Every icon tile is one quiet neutral.
+- **Company names, not logos.** The companies I've hired for glide past as plain name pills on a slow loop that pauses under your pointer, on the home page. No logo images, so the strip matches the quiet pills used everywhere else.
+- **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, colour-coded icon tiles and faint background light.
 - **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still (the at-a-glance tiles on Journey and Approach are links, so they lift). Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
-- **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
+- **Motion.** Content fades up once, pages fade in, and the company names move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the names then sit in one still, wrapped row.
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
-| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company logos, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
+| Home | Hero (headline, one line, three colour-coded quick facts, two buttons) and a moving row of company names, three proof numbers each with its own icon and colour, every company on one even list (Fireflies.ai's five roles fold into a dropdown) with a green hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
 | `/journey` | Colour-coded counts at a glance, every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
@@ -59,7 +59,7 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 | Token | Dark | Light | Used for |
 |---|---|---|---|
 | `--canvas` | `#060608` | `#f7f6fb` | Page background |
-| `--card-bg` | white 5.5% to 1.8% glass | white glass | Cards and logo chips |
+| `--card-bg` | white 5.5% to 1.8% glass | white glass | Cards and name pills |
 | `--hairline` | white 8% | ink 8% | Borders and dividers |
 | `--text` | `#fafafa` | `#0b0b10` | Body text |
 | `--muted` | `#a3a3ad` | `#55555f` | Secondary text (passes AA) |
@@ -96,12 +96,13 @@ Built to be skimmed in seconds, newest first, and colour-coded like Built and Pr
   Titles are bold. The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
 - **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view. With **All**, the list opens on the latest three years and a **Show earlier years** button adds the rest.
 - **Off-sites.** One card per off-site in its own colour, with a map-pin icon, the place in bold, the country, a year pill and a short note.
-- **Teams and countries.** Each team built from scratch has its own icon and colour (code for Engineering, a wallet for Finance, a palette for Design, and so on). The countries hired in sit in one green card as flag pills on two slow rows drifting in opposite directions (pure CSS). They pause under the pointer or keyboard focus, and with reduced motion they sit still as one wrapped list. Flags are emoji, so Windows shows the two-letter country code instead.
+- **Teams and countries.** Each team built from scratch has its own icon and colour (code for Engineering, a wallet for Finance, a palette for Design, and so on). The countries hired in sit in one green card as flag pills in four region groups, each with its own icon, colour and count: Asia-Pacific (coral, 10), Americas (blue, 5), Europe (violet, 7) and Middle East & Africa (amber, 4). Static, no motion. Flags are emoji, so Windows shows the two-letter country code instead.
 - **Education.** One card per school, with a cap or school icon, a year pill and the details.
 
 ### Change it
 
-- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill, and `icon` (`cap` or `briefcase`) shows an icon tile instead of initials for a company with no logo. Any company with more than one row in `journey.roles` gets the dropdown; mark the current one with `current: true`.
+- **Companies:** `work` in `src/content.ts`. `color` sets each row's bar, icon tile and date pill; `icon` picks the tile's icon (`mic`, `rocket`, `hotel`, `cap`, `search` or `briefcase`, mapped in `src/components/ui/ExperienceList.tsx`); `url` adds a small link to the company's site, only where it is known. Any company with more than one row in `journey.roles` gets the dropdown (its site link sits inside the opened panel); mark the current one with `current: true`.
+- **Countries:** `engine.countries`. Each one's flag code and region live in `src/components/ui/CountryFlags.tsx`; region names are `journeyPage.regionLabels`.
 - **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Each type's colour and icon are `KINDS` in `src/components/pages/JourneyParts.tsx`.
 - **Off-sites:** `journeyPage.offsites`, each with a `note`.
 - **Team icons and colours:** `TEAM_ICONS` in `src/app/journey/page.tsx`. A team not listed there gets a neutral people icon.
@@ -137,34 +138,22 @@ All mascot motion stops when "reduce motion" is on.
 - **Lines, moods and click reactions:** `ollie` in `src/content.ts`.
 - **The drawing:** `src/components/ui/Owl.tsx`.
 
-## Company logos
+## Companies
 
-Each company is shown as an app-style tile with its official logo. If a company has no logo file, it gets a tile with its first letter instead. Nothing is made up.
+No logo images anywhere. Every company is an icon tile in its own colour, the same style as the icons on every other page, so nothing looks pasted in.
 
-| Company | Where it shows | Logo source |
-|---|---|---|
-| Fireflies.ai | Home wall, Journey list | fireflies.ai |
-| Pesto Tech | Home wall, Journey list | pesto.tech |
-| OYO | Home wall, Journey list | oyorooms.com |
-| Amazon | Home wall | Wikimedia Commons |
-| Flipkart | Home wall | flipkart.com |
-| Uber | Home wall | uber.com |
-| Swiggy | Home wall | Simple Icons |
-| Walmart Labs | Home wall | Walmart Global Tech (tech.walmart.com) |
-| Myntra | Home wall | myntra.com |
-| Visa | Home wall | Simple Icons |
-| Anzy Careers | Journey list | anzyglobal.com (the firm now trades as Anzy Global; the "A" mark is cropped from its header logo) |
-| EdTech (stealth), Astra HR Services | Journey list | Letter tile (no official logo found) |
+| Company | Icon | Colour | Link |
+|---|---|---|---|
+| Fireflies.ai | sound wave | violet | fireflies.ai (inside the roles dropdown) |
+| Pesto Tech | rocket | teal | pesto.tech |
+| OYO | hotel | rose | oyorooms.com |
+| EdTech (stealth) | graduation cap | amber | none |
+| Anzy Careers | person search | blue | none |
+| Astra HR Services | briefcase | teal | none |
 
-**To add or change a logo:**
+Links are added only where the company's site is known. The home strip ("Hired for and alongside teams at") lists `journey.companies` as plain name pills.
 
-1. Put the file in `public/logos/`: a square PNG at 112×112, or an SVG.
-2. Add a line to `companyLogos` in `src/content.ts`, keyed by the company name exactly as the site writes it:
-   ```ts
-   Target: { src: "/logos/target.svg" },
-   ```
-   Add `full: true` if the logo is already a full app icon, so it fills the tile edge to edge. Leave it out for a plain mark, which gets white space around it.
-3. To show a new company on the home wall, add its name to `journey.companies` too.
+The old files in `public/logos/` are no longer used by the site.
 
 ## Built page
 

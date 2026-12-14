@@ -38,6 +38,9 @@ const BANNED = [
   // "offer" on its own is allowed for aggregate rates (offer-to-join). Block offer letters and amounts.
   { label: "Offer letter or amount", re: /offer[- ]letter|offer[^.\n]{0,30}[$₹€£]|[$₹€£][\d,.]+[^.\n]{0,30}offer/i },
   { label: "Currency amount", re: /[$₹€£]\s?\d/ },
+  { label: "Currency code amount", re: /\b(INR|USD|EUR|GBP|SGD|AED)\s?\d/i },
+  { label: "Indian pay unit (LPA, lakh, crore, CTC, stipend)", re: /\b\d[\d,.]*\s*(lpa|lakhs?|crores?)\b|\bCTC\b|\bstipends?\b/i },
+  { label: "Inbox count", re: /\b\d[\d,]*\+?\s*(unread|e-?mails?|messages)\b/i },
   { label: "Performance word: PIP", re: /\bPIPs?\b/ },
   { label: "Secret-looking token", re: /(sk|pk|ghp|xox[bpa])[-_][A-Za-z0-9]{16,}/ },
 ];
