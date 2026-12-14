@@ -166,12 +166,13 @@ Each category has one colour and one icon, and every tool's icon takes its categ
 | People Ops | violet `#8b5cf6` | people |
 | Automation | amber `#e0901a` | bolt |
 
+- **No repeats.** Each tool appears once: a tool shown as a free tool or a product preview isn't listed again under Everything else.
 - **Category tiles.** Five tiles at the top (All tools plus the four categories), each with its icon, how many tools it holds and one line about it. They are the filter: click one to show only that category. The chosen tile takes its colour's edge.
 - **Free to try.** The two public tools, with Free and No sign-in pills, the category in its colour, and Try it and Code buttons.
 - **Featured.** Four product previews, each captioned with its coloured category tag and a bold title.
-- **Everything else.** One card per category with a tinted header (icon, name, one line and a tool count), then its tools, each with its own icon in the category colour and a bold title. The cards sit in two balanced columns.
+- **Everything else.** One card per category with a tinted header (icon, name and a tool count; the one-line note sits only on the category tile), then its tools, each with its own icon in the category colour and a bold title. The cards sit in two balanced columns.
 
-**To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the line under each category is `builtPage.categoryNotes`. Category colours and icons are `CATS` in `src/components/pages/BuiltParts.tsx`. Counts come from the lists, so they update themselves.
+**To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the line on each category tile is `builtPage.categoryNotes`. Category colours and icons are `CATS` in `src/components/pages/BuiltParts.tsx`. Counts come from the lists, so they update themselves.
 
 ## Praise page
 
