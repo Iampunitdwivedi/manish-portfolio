@@ -283,7 +283,6 @@ export const homeSections = [
   { id: "proof", label: "Proof", key: "i", hint: "Three numbers, with sources" },
   { id: "journey-preview", label: "Journey", key: "e", hint: "2020 to 2026, newest first" },
   { id: "built-preview", label: "Built", key: "t", hint: "Tools my team runs on" },
-  { id: "ask", label: "Ask", key: "q", hint: "Questions about Manish, answered" },
   { id: "kind-words", label: "Kind words", key: "k", hint: "From people I've hired" },
   { id: "contact", label: "Say hello", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
@@ -443,6 +442,7 @@ export const journeyPage = {
   timelineLead: "Roles, wins and launches, year by year.",
   filterLabel: "Filter by year",
   allYears: "All",
+  showEarlier: "Show earlier years",
   kindLabels: { role: "Role", win: "Win", hire: "Hire", tool: "Tool", ops: "Ops", event: "Event" } as Record<JourneyKind, string>,
   entries: [
     { year: "2026", kind: "win", title: "94% offer acceptance, year to date", org: "Fireflies.ai", text: "Up from 66% in 2021, then 83% in 2022, 83% in 2024 and 87% in 2025." },
@@ -652,80 +652,6 @@ export const notFoundPage = {
   orLabel: "Or try one of these",
 };
 
-/** The command window under the hero: real links, laid out like a launcher. */
-export const heroWindow = {
-  search: "Search Manish's work…",
-  openHint: "Open the command menu",
-  group: "Suggestions",
-  items: [
-    { title: "Journey", sub: "2016 to now, newest first", type: "Page", href: "/journey", icon: "journey" },
-    { title: "Built", sub: "Tools my team runs on", type: "Page", href: "/built", icon: "built" },
-    { title: "Approach", sub: "Five rules I hire by", type: "Page", href: "/approach", icon: "approach" },
-    { title: "Praise", sub: "Awards and recommendations", type: "Page", href: "/praise", icon: "praise" },
-    { title: "Email Manish", sub: "shekhawatm57@gmail.com", type: "Action", href: "mailto:shekhawatm57@gmail.com", icon: "mail" },
-  ],
-  footerLeft: "Manish Shekhawat",
-  footerOpen: "Open",
-  footerActions: "Actions",
-  caption: "or press",
-  captionAfter: "to search",
-};
-
-/** The chat layer on the home page. Answers are written from facts on this site. */
-export const ask = {
-  label: "Ask",
-  title: "Ask about Manish.",
-  lead: "Pick a question. Every answer comes straight from this site.",
-  windowTitle: "Ask Ollie",
-  windowSub: "Answers from this site, nothing made up",
-  questionsLabel: "Questions",
-  backTitle: "Candidate board",
-  threads: [
-    {
-      q: "What does Manish do?",
-      mood: "happy",
-      steps: ["Reading Journey", "Checking current role"],
-      a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team across 30+ countries.",
-      link: { label: "Open Journey", href: "/journey" },
-    },
-    {
-      q: "What impact has he had?",
-      mood: "shocked",
-      steps: ["Reading Proof"],
-      a: "Offer acceptance reached 94% in 2026, up from 66% in 2021. 98% of candidates rate the experience 4.5 or higher out of 5, and time-to-hire is 33% faster after he rebuilt the process.",
-      link: { label: "See the numbers", href: "/#proof" },
-    },
-    {
-      q: "What has he built?",
-      mood: "cool",
-      steps: ["Opening Built", "Listing featured tools"],
-      a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus eighteen more, from a hiring pipeline tracker and a Gem screening agent to a people-ops Slack bot.",
-      link: { label: "Open Built", href: "/built" },
-    },
-    {
-      q: "What bots does he run?",
-      mood: "excited",
-      steps: ["Opening Built", "Checking automations"],
-      a: "A Gem screening agent that scores new applicants each morning, an inbox priority bot, a referrals screening bot for Slack, a daily screening report and a candidate assignment tracker. He also rolled out time off in Slack with Calamari. They draft and he approves, so nothing sends on its own.",
-      link: { label: "See the bots", href: "/built" },
-    },
-    {
-      q: "How does he hire?",
-      mood: "thinking",
-      steps: ["Reading Approach"],
-      a: "Five rules: source, don't outsource. Close without the founders. Automate before adding headcount. Feedback to every candidate, even the no. The process flexes, the bar doesn't.",
-      link: { label: "Open Approach", href: "/approach" },
-    },
-    {
-      q: "How do I reach him?",
-      mood: "wink",
-      steps: ["Finding contact details"],
-      a: "Email is best: shekhawatm57@gmail.com. He's also on LinkedIn and GitHub.",
-      link: { label: "Say hello", href: "/hello" },
-    },
-  ],
-};
-
 /** Ollie, the owl: what it says and how it feels in each part of the site. */
 export const ollie = {
   buttonLabel: "Ollie the owl. Click for a reaction",
@@ -733,7 +659,6 @@ export const ollie = {
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
     "journey-preview": { mood: "proud", line: "Six years, one people function." },
     "built-preview": { mood: "excited", line: "All built with Claude." },
-    ask: { mood: "thinking", line: "Go on, pick a question." },
     "kind-words": { mood: "love", line: "People like working with him." },
     contact: { mood: "wink", line: "Email is the quickest way." },
   } as Record<string, { mood: string; line: string }>,
@@ -744,10 +669,6 @@ export const ollie = {
     "/praise": { mood: "proud", line: "Quite the trophy shelf." },
     "/hello": { mood: "happy", line: "Press C and the email is yours." },
   } as Record<string, { mood: string; line: string }>,
-  /** Ollie's mood in each spot on the site. */
-  spots: {
-    hero: "happy",
-  } as const,
   reactions: [
     { mood: "happy", line: "Hoo-hoo!" },
     { mood: "excited", line: "Ooh, a click!" },

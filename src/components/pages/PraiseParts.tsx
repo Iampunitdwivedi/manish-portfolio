@@ -49,14 +49,11 @@ const ICONS = {
   quote: Quote,
 } as const;
 
-/** The icon tile's colour cycles through five calm tints. */
-const TINTS = ["#e0901a", "#3b7bff", "#d6428a", "#1fae6a", "#7a5cff"];
-
 export function IconTile({ name, i, size = "md", className = "" }: { name: string; i: number; size?: "sm" | "md" | "lg"; className?: string }) {
   const Icon = ICONS[name as keyof typeof ICONS] ?? Medal;
   const box = size === "lg" ? "h-11 w-11" : size === "sm" ? "h-8 w-8" : "h-9 w-9";
   return (
-    <span className={`praise-icon ${box} ${className}`} style={{ "--c": TINTS[i % TINTS.length] } as React.CSSProperties} aria-hidden="true">
+    <span className={`praise-icon ${box} ${className}`} aria-hidden="true">
       <Icon className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
     </span>
   );
@@ -81,7 +78,7 @@ export function PraiseStats() {
       {stats.map((s, i) => (
         <li key={s.href} className="reveal" style={{ "--i": i } as React.CSSProperties}>
           {/* phones: icon above the number; wider screens: icon beside it, with a down arrow */}
-          <a href={s.href} className="card lift press sheen group flex h-full flex-col items-start gap-3 p-4! sm:flex-row sm:items-center">
+          <a href={s.href} className="card lift press group flex h-full flex-col items-start gap-3 p-4! sm:flex-row sm:items-center">
             <IconTile name={s.icon} i={i} size="lg" />
             <span className="min-w-0 flex-1">
               <span className="block text-[26px] font-semibold leading-none tracking-[-0.03em] text-text tnum">{s.n}</span>
@@ -106,7 +103,7 @@ export function Awards() {
     <>
       <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((a, i) => (
-          <li key={a.title + a.date} className="reveal card award-card sheen group flex flex-col" style={{ "--i": i } as React.CSSProperties}>
+          <li key={a.title + a.date} className="reveal card award-card group flex flex-col" style={{ "--i": i } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
               <IconTile name={a.icon} i={i} size="lg" />
               <span className="chip tnum">{a.date}</span>
@@ -116,7 +113,7 @@ export function Awards() {
             <p className={`mt-2 t-small ${isQuote(a.text) ? "text-text" : "text-muted"}`}>{a.text}</p>
           </li>
         ))}
-        <li className="reveal card award-stat sheen flex flex-col justify-between" style={{ "--i": featured.length } as React.CSSProperties}>
+        <li className="reveal card award-stat flex flex-col justify-between" style={{ "--i": featured.length } as React.CSSProperties}>
           <div className="flex items-center gap-2">
             <IconTile name="trophy" i={0} size="sm" />
             <p className="t-label">{pp.awardsTitle}</p>
@@ -174,7 +171,7 @@ export function Certifications() {
     <>
       <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {recognition.certifications.map((c, i) => (
-          <li key={c.title} className="reveal card sheen group flex flex-col p-4!" style={{ "--i": i % 4 } as React.CSSProperties}>
+          <li key={c.title} className="reveal card group flex flex-col p-4!" style={{ "--i": i % 4 } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
               <IconTile name={c.icon} i={i} />
               <span className="chip tnum">{c.date}</span>
@@ -188,7 +185,7 @@ export function Certifications() {
           </li>
         ))}
       </ul>
-      <div className="reveal card sheen group mt-3 flex items-center gap-4 p-4!">
+      <div className="reveal card group mt-3 flex items-center gap-4 p-4!">
         <IconTile name="book" i={4} />
         <div className="min-w-0">
           <p className="t-label">{pp.publicationLabel}</p>
