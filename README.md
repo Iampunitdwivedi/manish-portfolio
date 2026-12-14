@@ -20,7 +20,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **Less decoration.** No light fans, streaks, emoji badges, shimmer or glossy icons. Colour comes from the one accent, the real company logos and faint background light. Every icon tile is one quiet neutral.
 - **One mascot: Ollie the owl, only where it helps.** As the corner companion, which hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool list, stay still. Journey and Built share one filter style: a floating segmented control that scrolls in one row on phones, with a soft edge fade.
+- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool groups, stay still. Journey's year filter is a floating segmented control that scrolls in one row on phones, with a soft edge fade; Built filters with colour-coded category tiles.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
@@ -29,7 +29,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 |---|---|
 | Home | Hero (headline, one line, two buttons) and a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, kind words, and a closing call to action. Search lives in the top bar (⌘K) |
 | `/journey` | Every company on one list, a changelog that opens on the latest three years (one button shows the rest) with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
-| `/built` | A segmented filter, the free tools, four featured tools with product previews, then every other tool in one quiet two-column list (title, category and one line each) |
+| `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
 | `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
@@ -131,6 +131,24 @@ Each company is shown as an app-style tile with its official logo. If a company 
    ```
    Add `full: true` if the logo is already a full app icon, so it fills the tile edge to edge. Leave it out for a plain mark, which gets white space around it.
 3. To show a new company on the home wall, add its name to `journey.companies` too.
+
+## Built page
+
+Each category has one colour and one icon, and every tool's icon takes its category's colour, so the page reads by colour:
+
+| Category | Colour | Icon |
+|---|---|---|
+| Recruiting | blue `#2f6fec` | briefcase |
+| Sourcing | teal `#0d9488` | magnifier |
+| People Ops | violet `#8b5cf6` | people |
+| Automation | amber `#e0901a` | bolt |
+
+- **Category tiles.** Five tiles at the top (All tools plus the four categories), each with its icon, how many tools it holds and one line about it. They are the filter: click one to show only that category. The chosen tile takes its colour's edge.
+- **Free to try.** The two public tools, with Free and No sign-in pills, the category in its colour, and Try it and Code buttons.
+- **Featured.** Four product previews, each captioned with its coloured category tag and a bold title.
+- **Everything else.** One card per category with a tinted header (icon, name, one line and a tool count), then its tools, each with its own icon in the category colour and a bold title. The cards sit in two balanced columns.
+
+**To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the line under each category is `builtPage.categoryNotes`. Category colours and icons are `CATS` in `src/components/pages/BuiltParts.tsx`. Counts come from the lists, so they update themselves.
 
 ## Praise page
 
