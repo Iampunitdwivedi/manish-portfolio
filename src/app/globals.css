@@ -695,6 +695,54 @@ p {
   outline: 2px solid var(--c);
   outline-offset: 2px;
 }
+/* Home: the quick facts under the hero headline */
+.fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 28%, var(--hairline));
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  font-size: 14px;
+  color: var(--text);
+}
+.fact-chip .tone-icon {
+  border-radius: 999px;
+}
+
+/* Experience list: the dropdown row for a company with several roles */
+.exp-details > summary::-webkit-details-marker {
+  display: none;
+}
+.exp-details > summary {
+  transition: background-color 150ms ease;
+}
+.exp-details > summary:hover {
+  background: color-mix(in srgb, var(--c) 5%, transparent);
+}
+.exp-details > summary:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: -2px;
+}
+.exp-chevron {
+  transition: transform 200ms ease, color 150ms ease, border-color 150ms ease;
+}
+.exp-details[open] .exp-chevron {
+  transform: rotate(180deg);
+  color: var(--c);
+  border-color: color-mix(in srgb, var(--c) 40%, var(--hairline));
+}
+.exp-details > summary:hover .exp-chevron {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-chevron {
+    transition: none;
+  }
+}
+
 /* Approach: the rule number, set large and faint in the card's colour */
 .tone-number {
   font-family: var(--font-mono, ui-monospace, monospace);
