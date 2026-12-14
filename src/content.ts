@@ -683,7 +683,10 @@ export const helloPage = {
   copyHint: "Press C to copy",
   copied: "Copied to your clipboard",
   elsewhere: "Elsewhere",
+  emailLabel: "Email",
+  linkNotes: { linkedin: "Recommendations and updates", github: "Code for the free sourcing tools" } as Record<string, string>,
   offTitle: "Off the clock",
+  languagesLabel: "Languages",
 };
 
 export const notFoundPage = {
@@ -699,7 +702,7 @@ export const ollie = {
   buttonLabel: "Ollie the owl. Click for a reaction",
   sections: {
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
-    "journey-preview": { mood: "proud", line: "Six years, one people function." },
+    "journey-preview": { mood: "proud", line: "Ten years, six companies." },
     "built-preview": { mood: "excited", line: "All built with Claude." },
     "kind-words": { mood: "love", line: "People like working with him." },
     contact: { mood: "wink", line: "Email is the quickest way." },
