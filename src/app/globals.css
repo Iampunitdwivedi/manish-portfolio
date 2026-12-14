@@ -1092,6 +1092,50 @@ main h2[id] {
   }
 }
 
+/* ---------- Journey: countries as drifting flag pills ---------- */
+.flag-rows {
+  margin-top: 6px;
+}
+.flag-marquee {
+  padding-block: 6px;
+}
+.flag-marquee .marquee-track {
+  gap: 8px;
+}
+.flag-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 14px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.flag-emoji {
+  font-size: 18px;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flag-marquee .marquee-track {
+    animation-duration: 60s;
+  }
+  .flag-reverse .marquee-track {
+    animation-direction: reverse;
+    animation-duration: 70s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag-marquee .marquee-track {
+    justify-content: flex-start;
+    padding-inline: 20px;
+  }
+}
+
 /* ---------- Click feel ----------
    No grey tap flash on phones. Buttons, chips and link cards press in slightly
    when clicked, so every tap gets a quiet answer. Off with reduced motion. */
