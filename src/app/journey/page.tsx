@@ -88,7 +88,7 @@ export default function JourneyPage() {
             );
           })}
         </ul>
-        <div id="countries" className="reveal card tone-top tone-glow mt-6 scroll-mt-24 overflow-hidden px-0! pb-3! pt-5!" style={tone("#16a34a")}>
+        <div id="countries" className="reveal card tone-top tone-glow mt-6 scroll-mt-24 px-0! pb-5! pt-5!" style={tone("#16a34a")}>
           <div className="flex items-center gap-4 px-5">
             <ToneTile icon={Globe2} c="#16a34a" size="lg" />
             <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-text">{jp.countriesTitle}</h3>

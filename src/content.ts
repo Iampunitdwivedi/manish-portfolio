@@ -22,13 +22,13 @@ export const site = {
 
 /** Compact "Work" list (newest first), shown above the detailed timeline. */
 export const work = [
-  { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", mark: "F", color: "#7c3aed" },
-  { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", mark: "P", color: "#0f766e" },
-  { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", mark: "O", color: "#e11d48" },
-  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", mark: "Ed", color: "#d97706", icon: "cap" },
-  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", mark: "AC", color: "#3b7bff" },
-  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "AH", color: "#0d9488", icon: "briefcase" },
-] as { org: string; role: string; years: string; mark: string; color: string; /** shown instead of initials when there is no logo */ icon?: string }[];
+  { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", color: "#7c3aed", icon: "mic", url: "https://fireflies.ai" },
+  { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", color: "#0f766e", icon: "rocket", url: "https://pesto.tech" },
+  { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", color: "#e11d48", icon: "hotel", url: "https://www.oyorooms.com" },
+  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "cap" },
+  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", color: "#3b7bff", icon: "search" },
+  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", color: "#0d9488", icon: "briefcase" },
+] as { org: string; role: string; years: string; color: string; /** a key in the experience list's icon map */ icon: string; /** the company's site, only where it is known */ url?: string }[];
 
 /** Countries I have hired in (shown on the journey page). */
 export const engine = {
@@ -240,7 +240,7 @@ export const life = {
 /** Items still to confirm. `npm run privacy` prints these as reminders. */
 export const needsConfirmation = [
   "Fireflies.ai percentages: confirm they can be public (most are already on LinkedIn)",
-  "Offer acceptance 66% → 94% is from LinkedIn; the internal report says 56% → 90% offer-to-join",
+  "Offer acceptance 66% → 94% is from LinkedIn; check it matches the internal report before quoting it elsewhere",
   "Recommendation quotes are trimmed excerpts; check you're happy with each",
 ];
 
@@ -305,6 +305,7 @@ export const homeHero = {
 /** The shared company list on Home and Journey. */
 export const experience = {
   rolesCount: "{n} roles",
+  visit: "Visit {site}",
   toggleLabel: "Show or hide the roles",
 };
 
@@ -489,6 +490,7 @@ export const journeyPage = {
   teamsLead: "Each one starting with its first hire.",
   teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
   countriesTitle: "Hired across 30+ countries, including",
+  regionLabels: { apac: "Asia-Pacific", americas: "Americas", europe: "Europe", mea: "Middle East & Africa" } as Record<string, string>,
   educationTitle: "Education",
 };
 
@@ -747,22 +749,3 @@ export const moodEmoji: Record<string, string> = {
   cool: "😎",
 };
 
-/**
- * Official logos, taken from each company's own website or brand assets.
- * `full`: the logo is already an app icon, so it fills the tile edge to edge.
- * Anzy Careers uses the "A" mark from anzyglobal.com (the firm now trades as Anzy Global).
- * Companies without an entry (EdTech, Astra HR) show a letter tile.
- */
-export const companyLogos: Record<string, { src: string; full?: boolean }> = {
-  "Fireflies.ai": { src: "/logos/fireflies.png" },
-  "Pesto Tech": { src: "/logos/pesto.png", full: true },
-  OYO: { src: "/logos/oyo.png", full: true },
-  Amazon: { src: "/logos/amazon.svg" },
-  Flipkart: { src: "/logos/flipkart.png", full: true },
-  Uber: { src: "/logos/uber.png", full: true },
-  Swiggy: { src: "/logos/swiggy.svg" },
-  "Walmart Labs": { src: "/logos/walmart.png" },
-  "Anzy Careers": { src: "/logos/anzy.png" },
-  Myntra: { src: "/logos/myntra.png", full: true },
-  Visa: { src: "/logos/visa.svg" },
-};
