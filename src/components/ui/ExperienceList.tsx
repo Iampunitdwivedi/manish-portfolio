@@ -1,8 +1,22 @@
-import { ChevronDown } from "lucide-react";
-import { experience as ex, journey, journeyPage as jp, work } from "@/content";
-import { CompanyLogo } from "./CompanyLogo";
+import { ArrowUpRight, AudioLines, Briefcase, ChevronDown, GraduationCap, Hotel, Rocket, UserSearch, type LucideIcon } from "lucide-react";
+import { experience as ex, journey, journeyPage as jp, ui, work } from "@/content";
 
 const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
+
+/** One icon per company, in the company's own colour, so every row matches the icon tiles on the other pages. */
+const ICONS: Record<string, LucideIcon> = { mic: AudioLines, rocket: Rocket, hotel: Hotel, cap: GraduationCap, search: UserSearch, briefcase: Briefcase };
+const site = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+
+/** A small link to the company's site, shown only where the site is known. */
+function SiteLink({ url }: { url: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="site-link">
+      {site(url)}
+      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+      <span className="sr-only">{ui.newTab}</span>
+    </a>
+  );
+}
 
 /** Every company on one even list, newest first. A company with several roles (Fireflies.ai) folds them into a
     dropdown, so its row is the same height as the rest until it is opened. Native details/summary: works without JS. */
@@ -11,48 +25,75 @@ export function ExperienceList({ className = "" }: { className?: string }) {
     <ul className={`card divide-y divide-hairline overflow-hidden p-0! ${className}`}>
       {work.map((w) => {
         const roles = journey.roles.filter((r) => r.org === w.org);
+        const Icon = ICONS[w.icon] ?? Briefcase;
+        const multi = roles.length > 1;
         const head = (
           <>
-            <CompanyLogo name={w.org} tint={w.color} mark={w.mark} icon={w.icon} className="h-10 w-10 shrink-0 text-[13px]" />
+            <span className="tone-icon h-10 w-10 shrink-0" style={tone(w.color)} aria-hidden="true">
+              <Icon className="h-5 w-5" strokeWidth={1.75} />
+            </span>
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-[16px] font-semibold tracking-[-0.015em] text-text">{w.org}</span>
-                {roles.length > 1 && <span className="tone-pill tnum">{ex.rolesCount.replace("{n}", String(roles.length))}</span>}
+                {multi && <span className="tone-pill tnum">{ex.rolesCount.replace("{n}", String(roles.length))}</span>}
               </span>
               <span className="mt-0.5 block t-small text-muted">{w.role}</span>
               <span className="mt-0.5 block t-small text-muted tnum sm:hidden">{w.years}</span>
-            </span>
-            <span className="shrink-0 max-sm:hidden">
-              <span className="tone-pill tnum">{w.years}</span>
+              {/* on phones the site link sits under the role (never inside a summary) */}
+              {!multi && w.url && (
+                <span className="mt-1 block md:hidden">
+                  <SiteLink url={w.url} />
+                </span>
+              )}
             </span>
           </>
         );
+        const years = (
+          <span className="shrink-0 max-sm:hidden">
+            <span className="tone-pill tnum">{w.years}</span>
+          </span>
+        );
         return (
           <li key={w.org + w.years} className="company-row" style={tone(w.color)}>
-            {roles.length > 1 ? (
+            {multi ? (
               <details className="exp-details group">
+                {/* a link can't sit inside a summary, so the site link lives in the opened panel */}
                 <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 px-5 py-4 md:px-6">
                   {head}
+                  {years}
                   <span className="exp-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-muted">
                     <ChevronDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <span className="sr-only">{ex.toggleLabel}</span>
                 </summary>
-                <ol className="ladder mb-5 ml-[60px] mr-5 sm:ml-[76px] md:ml-[80px]" aria-label={jp.rolesLabel}>
-                  {roles.map((r) => (
-                    <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
-                      <p className="flex items-center gap-2 t-label tnum">
-                        {r.current ? r.years.replace(/\s*–\s*now$/i, "") : r.years}
-                        {r.current && <span className="now-pill">{jp.nowLabel}</span>}
-                      </p>
-                      <p className="mt-0.5 text-[15px] text-text">{r.title}</p>
-                    </li>
-                  ))}
-                </ol>
+                <div className="mb-5 ml-[60px] mr-5 sm:ml-[76px] md:ml-[80px]">
+                  <ol className="ladder" aria-label={jp.rolesLabel}>
+                    {roles.map((r) => (
+                      <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
+                        <p className="flex items-center gap-2 t-label tnum">
+                          {r.current ? r.years.replace(/\s*–\s*now$/i, "") : r.years}
+                          {r.current && <span className="now-pill">{jp.nowLabel}</span>}
+                        </p>
+                        <p className="mt-0.5 text-[15px] text-text">{r.title}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  {w.url && (
+                    <p className="mt-4">
+                      <SiteLink url={w.url} />
+                    </p>
+                  )}
+                </div>
               </details>
             ) : (
               <div className="flex min-h-[72px] items-center gap-4 px-5 py-4 md:px-6">
                 {head}
+                {w.url && (
+                  <span className="shrink-0 max-md:hidden">
+                    <SiteLink url={w.url} />
+                  </span>
+                )}
+                {years}
                 <span className="h-8 w-8 shrink-0 max-sm:hidden" aria-hidden="true" />
               </div>
             )}
