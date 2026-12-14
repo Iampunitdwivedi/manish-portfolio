@@ -25,10 +25,10 @@ export const work = [
   { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", mark: "F", color: "#7c3aed" },
   { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", mark: "P", color: "#0f766e" },
   { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", mark: "O", color: "#e11d48" },
-  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", mark: "Ed", color: "#d97706" },
+  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", mark: "Ed", color: "#d97706", icon: "cap" },
   { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", mark: "AC", color: "#3b7bff" },
-  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "AH", color: "#0d9488" },
-];
+  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "AH", color: "#0d9488", icon: "briefcase" },
+] as { org: string; role: string; years: string; mark: string; color: string; /** shown instead of initials when there is no logo */ icon?: string }[];
 
 /** Countries I have hired in (shown on the journey page). */
 export const engine = {
