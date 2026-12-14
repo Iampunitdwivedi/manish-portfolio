@@ -193,7 +193,7 @@ Three sections, each with its own shape, under an at-a-glance row:
 - **Recommendations.** Each one has a theme tag with its own icon and colour (Trust, Leadership hiring, Beyond the basics, Interview prep, Empathy, Right fit, Communication, Grit, Follow-through, Humble, Easy process, Candidate care). Then the key sentence in bold, the full quote in grey, and the person with initials in the same colour, the year beside the name and the role below. The first is a spotlight in large type. Six cards show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
 - **Certifications.** Tiles in the issuer's brand colour: a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course in bold, the issuer with a small brand mark and a green tick, and a year pill. The publication has its own card below.
 
-Praise is the one page with lots of colour, so each item is easy to find again. Every icon sits on a soft tile of its own colour, readable in both themes. Elsewhere icons stay a quiet neutral.
+Every icon sits on a soft tile of its own colour, readable in both themes, matching Home, Journey, Built and Approach. Dates are coloured pills in each card's colour. The earlier wins sit in two cards, More wins at work (blue) and School and college (indigo), each with a coloured header, an icon and a count. The awards summary has an amber top line and glow, and the publication card is teal.
 
 **Motion:** cards fade up once as they scroll in, and the awards shelf fills in one icon at a time. Nothing shimmers or wiggles. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
 

@@ -167,17 +167,17 @@ export function Awards() {
           <li key={a.title + a.date} className="reveal card award-card tone-top group flex flex-col" style={{ "--i": i, "--c": TONES[a.icon] } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
               <IconTile name={a.icon} size="lg" />
-              <span className="chip tnum">{a.date}</span>
+              <span className="tone-pill tnum">{a.date}</span>
             </div>
-            <p className="t-label mt-5">{a.org}</p>
+            <p className="tone-label mt-5">{a.org}</p>
             <h3 className="mt-1 text-[19px] font-semibold tracking-[-0.02em] text-text">{a.title}</h3>
             <p className={`mt-2 t-small ${isQuote(a.text) ? "text-text" : "text-muted"}`}>{a.text}</p>
           </li>
         ))}
-        <li className="reveal card award-stat flex flex-col justify-between" style={{ "--i": featured.length } as React.CSSProperties}>
+        <li className="reveal card award-stat tone-top tone-glow flex flex-col justify-between" style={{ "--i": featured.length, "--c": TONES.trophy } as React.CSSProperties}>
           <div className="flex items-center gap-2">
             <IconTile name="trophy" size="sm" />
-            <p className="t-label">{pp.awardsTitle}</p>
+            <p className="tone-label">{pp.awardsTitle}</p>
           </div>
           {/* the five awards in order, 2021 to 2025: each icon pops in once */}
           <ol className="mt-5 flex gap-2" aria-label={pp.shelfRowLabel}>
@@ -199,19 +199,28 @@ export function Awards() {
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         {[
-          { title: pp.awardsWorkTitle, list: work },
-          { title: pp.awardsSchoolTitle, list: school },
+          { title: pp.awardsWorkTitle, list: work, icon: "trending", c: "#2f6fec" },
+          { title: pp.awardsSchoolTitle, list: school, icon: "cap", c: "#6366f1" },
         ].map((g, gi) => (
-          <div key={g.title} id={gi === 0 ? "more-wins" : undefined} className="scroll-mt-24">
-            <h3 className="t-label">{g.title}</h3>
-            <ul className="mt-3 divide-y divide-hairline rounded-2xl border border-hairline bg-surface/60">
-              {g.list.map((a, i) => (
-                <li key={a.title} className="reveal group flex items-start gap-3 p-4">
+          <div
+            key={g.title}
+            id={gi === 0 ? "more-wins" : undefined}
+            className="reveal card scroll-mt-24 self-start overflow-hidden p-0!"
+            style={{ "--c": g.c } as React.CSSProperties}
+          >
+            <div className="tone-head flex items-center gap-3 border-b border-hairline px-4 py-3">
+              <IconTile name={g.icon} color={g.c} size="sm" />
+              <h3 className="flex-1 text-[15px] font-semibold tracking-[-0.01em] text-text">{g.title}</h3>
+              <span className="tone-pill tnum">{g.list.length}</span>
+            </div>
+            <ul className="divide-y divide-hairline">
+              {g.list.map((a) => (
+                <li key={a.title} className="group flex items-start gap-3 p-4" style={{ "--c": TONES[a.icon] ?? g.c } as React.CSSProperties}>
                   <IconTile name={a.icon} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-medium text-text">{a.title}</p>
-                      <span className="chip shrink-0 tnum">{a.date}</span>
+                      <p className="font-semibold tracking-[-0.01em] text-text">{a.title}</p>
+                      <span className="tone-pill shrink-0 tnum">{a.date}</span>
                     </div>
                     <p className="t-small text-muted">{a.org}</p>
                     <p className="mt-1 t-small text-muted">{a.text}</p>
@@ -235,7 +244,7 @@ export function Certifications() {
           <li key={c.title} className="reveal card tone-top group flex flex-col p-4!" style={{ "--i": i % 4, "--c": c.color } as React.CSSProperties}>
             <div className="flex items-start justify-between gap-3">
               <IconTile name={c.icon} color={c.color} />
-              <span className="chip tnum">{c.date}</span>
+              <span className="tone-pill tnum">{c.date}</span>
             </div>
             <p className="mt-4 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-text">{c.title}</p>
             <p className="mt-auto flex items-center gap-1.5 pt-1 t-small text-muted">
@@ -249,11 +258,11 @@ export function Certifications() {
           </li>
         ))}
       </ul>
-      <div className="reveal card group mt-3 flex items-center gap-4 p-4!">
-        <IconTile name="book" />
+      <div className="reveal card tone-top group mt-3 flex items-center gap-4 p-4!" style={{ "--c": TONES.book } as React.CSSProperties}>
+        <IconTile name="book" size="lg" />
         <div className="min-w-0">
-          <p className="t-label">{pp.publicationLabel}</p>
-          <p className="text-text">{recognition.publication.title}</p>
+          <p className="tone-label">{pp.publicationLabel}</p>
+          <p className="mt-0.5 font-semibold tracking-[-0.01em] text-text">{recognition.publication.title}</p>
           <p className="t-small text-muted">{recognition.publication.text}</p>
         </div>
       </div>
