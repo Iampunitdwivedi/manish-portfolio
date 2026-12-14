@@ -2,8 +2,9 @@ import { Box, BriefcaseBusiness, Code2, Globe2, GraduationCap, Handshake, HeartH
 import type { Metadata } from "next";
 import { Changelog, Experience, JourneyStats } from "@/components/pages/JourneyParts";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
+import { CountryFlags } from "@/components/ui/CountryFlags";
 import { ToneTile } from "@/components/ui/ToneTile";
-import { engine, journey, journeyPage as jp } from "@/content";
+import { journey, journeyPage as jp } from "@/content";
 
 export const metadata: Metadata = { title: jp.crumb, description: jp.lead, alternates: { canonical: "/journey" } };
 
@@ -87,18 +88,12 @@ export default function JourneyPage() {
             );
           })}
         </ul>
-        <div id="countries" className="reveal card tone-top tone-glow mt-6 flex scroll-mt-24 gap-4 p-5!" style={tone("#16a34a")}>
-          <ToneTile icon={Globe2} c="#16a34a" size="lg" />
-          <div className="min-w-0">
+        <div id="countries" className="reveal card tone-top tone-glow mt-6 scroll-mt-24 overflow-hidden px-0! pb-3! pt-5!" style={tone("#16a34a")}>
+          <div className="flex items-center gap-4 px-5">
+            <ToneTile icon={Globe2} c="#16a34a" size="lg" />
             <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-text">{jp.countriesTitle}</h3>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {engine.countries.map((c) => (
-                <li key={c} className="rounded-full border border-hairline px-2.5 py-0.5 text-[13px] text-muted">
-                  {c}
-                </li>
-              ))}
-            </ul>
           </div>
+          <CountryFlags />
         </div>
       </section>
 

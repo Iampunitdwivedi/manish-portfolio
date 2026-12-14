@@ -13,7 +13,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
         const roles = journey.roles.filter((r) => r.org === w.org);
         const head = (
           <>
-            <CompanyLogo name={w.org} tint={w.color} mark={w.mark} className="h-10 w-10 shrink-0 text-[13px]" />
+            <CompanyLogo name={w.org} tint={w.color} mark={w.mark} icon={w.icon} className="h-10 w-10 shrink-0 text-[13px]" />
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-[16px] font-semibold tracking-[-0.015em] text-text">{w.org}</span>

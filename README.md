@@ -96,12 +96,12 @@ Built to be skimmed in seconds, newest first, and colour-coded like Built and Pr
   Titles are bold. The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
 - **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view. With **All**, the list opens on the latest three years and a **Show earlier years** button adds the rest.
 - **Off-sites.** One card per off-site in its own colour, with a map-pin icon, the place in bold, the country, a year pill and a short note.
-- **Teams and countries.** Each team built from scratch has its own icon and colour (code for Engineering, a wallet for Finance, a palette for Design, and so on). The countries hired in sit in one green card as small pills.
+- **Teams and countries.** Each team built from scratch has its own icon and colour (code for Engineering, a wallet for Finance, a palette for Design, and so on). The countries hired in sit in one green card as flag pills on two slow rows drifting in opposite directions (pure CSS). They pause under the pointer or keyboard focus, and with reduced motion they sit still as one wrapped list. Flags are emoji, so Windows shows the two-letter country code instead.
 - **Education.** One card per school, with a cap or school icon, a year pill and the details.
 
 ### Change it
 
-- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill. Any company with more than one row in `journey.roles` gets the dropdown; mark the current one with `current: true`.
+- **Companies:** `work` in `src/content.ts`; `color` sets each row's bar and date pill, and `icon` (`cap` or `briefcase`) shows an icon tile instead of initials for a company with no logo. Any company with more than one row in `journey.roles` gets the dropdown; mark the current one with `current: true`.
 - **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Each type's colour and icon are `KINDS` in `src/components/pages/JourneyParts.tsx`.
 - **Off-sites:** `journeyPage.offsites`, each with a `note`.
 - **Team icons and colours:** `TEAM_ICONS` in `src/app/journey/page.tsx`. A team not listed there gets a neutral people icon.
