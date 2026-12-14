@@ -32,7 +32,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 | `/built` | Colour-coded category tiles that filter the page (with a count each), the free tools, four featured tools with product previews, then every other tool grouped into one card per category. More in [Built page](#built-page) below |
 | `/approach` | Colour-coded counts at a glance, five rules I hire by (each with its own icon, colour and number), the automations behind rule three tagged by category, and how I work, each habit with its own icon |
 | `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
-| `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
+| `/hello` | Email as a big coral copy button (press C; the icon turns green when copied), LinkedIn (blue) and GitHub (slate) as cards with a one-line note, and Off the clock: each interest with its own icon and colour, plus languages |
 | 404 | A short note, a button home, and links to every page |
 
 `/impact` now redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
