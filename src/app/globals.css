@@ -695,6 +695,15 @@ p {
   outline: 2px solid var(--c);
   outline-offset: 2px;
 }
+/* Approach: the rule number, set large and faint in the card's colour */
+.tone-number {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--c) 45%, transparent);
+}
 /* Journey: each company row carries a thin bar of its own colour on the left */
 .company-row {
   position: relative;
