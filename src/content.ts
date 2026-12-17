@@ -683,6 +683,18 @@ export const builtPage = {
     "People Ops": "Trials, payroll, time off and onboarding",
     Automation: "Agents, reports and handovers",
   } as Record<BuiltCategory, string>,
+  /** The draggable board at the top of the page. */
+  board: {
+    label: "Tools board",
+    title: "The board",
+    hint: "All 22 tools on one table. Drag them around, tap one to read about it.",
+    keys: "Focus a card and use the arrow keys to move it.",
+    sticky: "drag me around!",
+    tidy: "Tidy up",
+    empty: "Tap a card to read about it.",
+    open: "Open",
+    readMore: "More below",
+  },
   freeBadge: "Free",
   noSignIn: "No sign-in",
   categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],

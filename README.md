@@ -131,7 +131,8 @@ Ollie has 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud
 
 ## Built page
 
-- **No repeats.** Each tool appears once.
+- **The board.** All 22 tools as tilted pastel cards on a dotted table. Drag them anywhere (or focus one and use the arrow keys; Shift moves further). Tap or press Enter to open a small card with what the tool does and, for the free tools, an Open link. Category tabs at the bottom dim the rest, a sticky note and a drawn pencil sit on the table, and **Tidy up** puts every card back. On phones the cards sit two across and drag sideways. Code: `src/components/pages/ToolBoard.tsx`; words: `builtPage.board`.
+- **No repeats.** Each tool appears once. The detailed list below the board has every tool once.
 - **Filter chips.** All tools plus Recruiting, Sourcing, People Ops and Automation, each with its count. Click one to show only that category.
 - **Free to try.** The two public tools, with Free and No sign-in tags and Try it and Code buttons.
 - **Featured.** Four product previews with made-up data, each captioned with its category and a bold title.

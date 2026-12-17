@@ -38,7 +38,7 @@ const panelFor: Record<PanelKey, () => React.ReactElement> = {
   trial: TrialPanel,
   payroll: PayrollPanel,
 };
-const iconFor: Record<string, typeof Kanban> = {
+export const iconFor: Record<string, typeof Kanban> = {
   kanban: Kanban,
   file: FileText,
   book: BookOpen,
