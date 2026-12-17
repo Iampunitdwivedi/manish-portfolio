@@ -15,9 +15,9 @@ White space, plain type, one accent and quiet motion, so an executive can skim a
 - **Icons.** One set (Lucide), one stroke width, the glyph always half its tile, in near-black (white in dark mode) on a white tile with a thin border.
 - **Footer.** Ollie with my name and role on the left (the name appears once; the top bar already has the avatar), the links in two labelled groups (Explore: Journey, Built, Approach, Praise; Connect: Say hello, LinkedIn, GitHub) so it never repeats the top bar, then a bottom line with the year and city, a ⌘K hint and Back to top.
 - **Site mark.** The "M" squircle is the favicon, home-screen icon and share-image mark, in the accent `#d2361f` with a white M. It no longer appears on the page itself.
-- **Dark and light.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
+- **Light first, dark too.** New visitors get the light theme (a near-white `#fcfcfc` page); the theme button or the ⌘K menu switches to dark, and the choice is remembered.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button. Each link is an easy 48px tap.
+- **A menu on phones.** Below 768px wide the four top-bar links move into a menu button. Each link is an easy 48px tap.
 - **Inner pages start with content.** The count tiles at the top of Journey, Built, Approach and Praise are now one row of slim chips, so the real content starts on the first screen.
 - **Motion.** One entrance: content fades up 8px once (350ms). Hovers take 150ms. The company logos glide past slowly and pause under your pointer. On the home page one card on the candidate board moves a stage every few seconds, and the board pauses while your pointer is on it or it's off screen. Content is hidden for its entrance only after the script has marked everything already on screen, so nothing can stay faded. All motion stops when "reduce motion" is on: the board stays still and the logos sit in one wrapped row.
 - **Tap targets** are at least 44px tall, and text passes WCAG AA in both themes.
@@ -26,7 +26,7 @@ White space, plain type, one accent and quiet motion, so an executive can skim a
 
 | Page | What's on it |
 |---|---|
-| Home | Hero (status and live clock, headline, one line, three facts in a single text row, two buttons, the moving logos, all inside the first laptop screen), three proof numbers with sources, the company timeline with hiring reach under it, the live candidate board and the tools, three quote cards and a closing call to action |
+| Home | One calm page: hero, six work cards, proof (numbers, quotes, logos), about, notes and contact. More in [Home page](#home-page) below |
 | `/journey` | Jump chips, the company timeline, a changelog with a year filter, off-sites, teams, countries and education |
 | `/built` | Filter chips with counts, the free tools, four product previews and every other tool by category |
 | `/approach` | Jump chips, five rules I hire by, the automations behind rule three and how I work |
@@ -57,24 +57,31 @@ All colours are tokens at the top of `src/app/globals.css`, one set for dark and
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|
-| `--canvas` | `#0b0b0c` | `#ffffff` | Page background |
+| `--canvas` | `#0b0b0c` | `#fcfcfc` | Page background |
 | `--surface` | `#111113` | `#ffffff` | Cards |
-| `--sunk` | `#161618` | `#f6f6f7` | The soft tile behind the candidate board, and icon tiles |
+| `--sunk` | `#161618` | `#f4f4f5` | The soft tile behind the candidate board, and icon tiles |
 | `--hairline` | white 9% | ink 9% | Borders |
 | `--text` | `#f4f4f5` | `#111113` | Body text |
 | `--muted` | `#a1a1aa` | `#5f5f68` | The one grey for secondary text (passes AA) |
-| `--ember` | `#ff6a55` | `#d2361f` | The one accent: the hero's second line, links and focus rings |
+| `--ember` | `#ff6a55` | `#d2361f` | The one accent: links, the Get in touch button and focus rings |
 | `--ok` | `#4ade80` | `#16a34a` | Status only |
 
 Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the stylesheet on purpose, so nothing turns colourful again by accident.
 
 ## Home page
 
-- **Hero.** Status line with the live India clock, the headline (second line in the accent), one sentence, the three facts as one line of text split by small dots, then Email me and See the journey, then the logo strip.
-- **Proof.** Three numbers in one row, each with its label and source.
-- **Ten years, six companies.** The shared company timeline, full width, with each company's real logo where we have one (Fireflies.ai, Pesto Tech, OYO) and a neutral icon otherwise. Hiring reach sits under it as one slim row.
-- **Tools my team runs on.** The live candidate board as the one large visual on a soft tile, then three equal tool cards and the two free tools.
-- **From people I've hired.** Three even quote cards with the names lined up along the bottom.
+One calm, fast page in a 680px reading column, built so a visitor knows who I am in five seconds. Three type sizes (40/56px, 16px, 14px) and two weights. Each section has a small label and one idea, and none is longer than a screen.
+
+- **Top bar.** My name on the left; Work, Notes, About and Contact on the right (they jump to the sections below), then search (⌘K) and the theme switch. The deeper pages are in the ⌘K menu (`g j`, `g b`, `g a`, `g p`, `g s`) and the footer.
+- **Hero.** My name, one line on what I do, one line on what I'm doing now, and one button: **Get in touch**, the only accent-coloured button on the page.
+- **Work.** Six image-led cards: the live candidate board (one card moves a stage every few seconds and pauses on hover), the search-string builder, the trial and payroll trackers, and the two free tools. Each preview is drawn at 600px and scaled to fit its card. A link goes to all 22 tools. On phones the cards swipe sideways.
+- **Proof.** The three numbers with their sources, three short quotes and the moving logo strip, with a link to the Praise page.
+- **About.** Two short paragraphs, the three quick facts, one personal line, and links to the full journey and how I work.
+- **Notes.** The five latest things I built or shipped, with dates, from the Journey changelog. Wins and roles are left out because Proof and the hero already show them.
+- **Contact.** One line, my email, a copy button and LinkedIn and GitHub. Press **C** anywhere on the page to copy the email; a small toast says "Email copied".
+- **Footer.** Ollie with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
+
+**To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections are in `src/components/one/Sections.tsx`.
 
 ## Journey page
 
