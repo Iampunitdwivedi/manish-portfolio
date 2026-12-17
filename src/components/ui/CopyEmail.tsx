@@ -3,13 +3,16 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { closing, ui } from "@/content";
+import { flyPlane } from "./PaperPlane";
 
 export function CopyEmail() {
   const [done, setDone] = useState(false);
-  const copy = async () => {
+  const copy = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const from = e.currentTarget;
     try {
       await navigator.clipboard.writeText(closing.email);
       setDone(true);
+      flyPlane(from);
       window.setTimeout(() => setDone(false), 1800);
     } catch {
       window.location.href = `mailto:${closing.email}`;
