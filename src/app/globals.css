@@ -340,9 +340,10 @@ svg.lucide {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  border: 1px solid var(--hairline);
-  background: var(--sunk);
-  color: var(--muted);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 .icon-chip {
   height: 32px;
@@ -352,8 +353,9 @@ svg.lucide {
 .tone-icon svg,
 .praise-icon svg,
 .app-icon svg.lucide {
-  width: 16px;
-  height: 16px;
+  /* the glyph is half the tile, so every tile size reads the same */
+  width: 50%;
+  height: 50%;
 }
 .app-icon-glyph {
   position: relative;
@@ -1008,4 +1010,20 @@ a.card:active,
   .fact-row > li + li::before {
     display: none;
   }
+}
+
+/* Experience list: a company with no logo on file shows its initials on a solid tile,
+   the same size and shape as the logos, so the column reads as one set. */
+.mono-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26%;
+  background: var(--text);
+  color: var(--canvas);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
 }

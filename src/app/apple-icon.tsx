@@ -8,9 +8,9 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#ff6a55" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#d2361f" }}>
         <svg width="132" height="132" viewBox="0 0 64 64">
-          <path d="M18 44V21.5l14 15 14-15V44" fill="none" stroke="#1a0d03" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M18 44V21.5l14 15 14-15V44" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
     ),
