@@ -36,9 +36,10 @@ export default function ApproachPage() {
     <main id="main" tabIndex={-1} data-page="approach" className="outline-none">
       <PageHeader title={ap.title} lead={ap.lead} />
 
-      <Section id="rules" title={ap.rulesTitle}>
+      {/* the rules are the page title, so they follow it directly, with no second heading */}
+      <section id="rules" aria-label={ap.title} className="container-x page-sec reveal">
         <NumberedRows items={ap.rules} icons={RULES} />
-      </Section>
+      </section>
 
       {/* the automations are described once, on Built; here, one line and a link */}
       <Section id="bots" title={ap.botsTitle} lead={ap.botsLead}>
