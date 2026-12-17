@@ -1,21 +1,14 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { footer, ui } from "@/content";
-import { Pebble } from "./Pebble";
 
 const external = (href: string) => /^https?:\/\//.test(href);
 
-/**
- * Footer: one tidy row of links (Explore, then Connect), then a quiet bottom line. My name, role, city and local
- * time are not repeated here: the hero and the side rail already say them.
- */
+/** Footer: one row of links, then a quiet bottom line. Name, role, city and time live in the hero and the rail. */
 export function Footer() {
   const links = footer.groups.flatMap((g) => g.links);
   return (
     <footer className="site-footer">
-      <div className="col pebble-perch">
-        <Pebble />
-      </div>
       <nav aria-label={footer.groups.map((g) => g.title).join(" and ")} className="col footer-links">
         <ul>
           {links.map((l) => (

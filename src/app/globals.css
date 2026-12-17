@@ -3586,15 +3586,6 @@ main > section.container-x .life-chip {
   border-color: var(--hairline);
   color: var(--muted);
 }
-.grad-1,
-.grad-2,
-.grad-3,
-.grad-4,
-.grad-5,
-.grad-6 {
-  background: var(--sunk) !important;
-}
-
 /* home: three tool previews, the avatar, the closing line */
 .work-grid {
   display: grid;
@@ -3610,7 +3601,6 @@ main > section.container-x .life-chip {
   display: block;
 }
 .work-grid .work-tile {
-  background: var(--sunk);
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
@@ -3773,4 +3763,111 @@ main > section.container-x .life-chip {
   align-items: center;
   gap: 4px;
   white-space: nowrap;
+}
+
+/* ===========================================================================
+   QUIET. Real company logos and pastel tool previews carry the colour; every
+   other icon stays grey. A dark dock with a settings menu (Commands, Theme,
+   Sound, Snow). Reduced motion keeps everything still.
+   =========================================================================== */
+.co-logo {
+  background: #fff;
+  border-color: rgb(15 15 20 / 0.1);
+}
+.co-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.initials {
+  border: 0;
+  color: #3f2a24;
+}
+.dark .initials {
+  color: #f4f4f5;
+}
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding-block: 24px 8px;
+}
+.site-footer::before {
+  display: none;
+}
+.footer-bottom {
+  border-top: 1px dashed var(--hairline-strong);
+}
+.footer-links {
+  border-top: 1px dashed var(--hairline-strong);
+}
+
+/* the dock: page links, then a gear that opens the settings menu */
+.dock-gear {
+  position: relative;
+}
+.settings-menu {
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 12px);
+  width: 232px;
+  border-radius: 14px;
+  background: rgba(24, 24, 27, 0.96);
+  padding: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+.settings-row {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.settings-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.settings-row .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.settings-row .keycap {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+}
+.settings-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+.pref-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  font-size: 12px;
+}
+/* the gear stays in the dock at every width, after a separator */
+@media (min-width: 1280px) {
+  .dock-sep {
+    display: block;
+  }
 }
