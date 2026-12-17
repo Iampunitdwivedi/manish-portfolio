@@ -33,7 +33,7 @@ export function CountryFlags() {
             <span className="tone-icon h-8 w-8" aria-hidden="true">
               <g.icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <h4 className="row-title flex-1">{jp.regionLabels[g.key]}</h4>
+            <h3 className="row-title flex-1">{jp.regionLabels[g.key]}</h3>
             <span className="row-meta tnum">{g.list.length}</span>
           </div>
           <ul className="mt-3 flex flex-wrap gap-1.5">
