@@ -3,7 +3,7 @@
 import { ArrowUpRight, ChartLine, X, ClipboardCheck, Kanban, Search, Wallet } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { builtPage as bp, ui, type BuiltCategory } from "@/content";
-import { iconFor } from "./BuiltParts";
+import { iconFor } from "./toolIcons";
 
 type Tool = { title: string; text: string; category: BuiltCategory; icon: typeof Kanban; href?: string; free?: boolean };
 
@@ -47,7 +47,8 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [pos, setPos] = useState<Pos[]>([]);
-  const [height, setHeight] = useState(720);
+  // until the board is measured, CSS gives it the height its layout will have, so nothing below jumps
+  const [height, setHeight] = useState<number | null>(null);
   const [cardW, setCardW] = useState(CARD_W);
   const [z, setZ] = useState<number[]>(() => TOOLS.map((_, i) => i));
   const [sel, setSel] = useState<number | null>(null);
@@ -84,7 +85,7 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
   const clamp = (i: number, x: number, y: number) => ({
     ...pos[i],
     x: Math.max(-40, Math.min(width - 60, x)),
-    y: Math.max(0, Math.min(height - 40, y)),
+    y: Math.max(0, Math.min((height ?? 1164) - 40, y)),
   });
 
   const onDown = (i: number) => (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -138,7 +139,7 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
       : {
           width: detailW,
           left: Math.max(12, Math.min(width - detailW - 12, pos[sel].x)),
-          top: pos[sel].y + CARD_H + 140 > height - 70 ? Math.max(12, pos[sel].y - 130) : pos[sel].y + CARD_H + 12,
+          top: pos[sel].y + CARD_H + 140 > (height ?? 1164) - 70 ? Math.max(12, pos[sel].y - 130) : pos[sel].y + CARD_H + 12,
         };
 
   return (
@@ -156,7 +157,7 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
         </button>
       </div>
 
-      <div ref={boardRef} className="tool-board" style={{ height }} role="group" aria-label={bp.board.label}>
+      <div ref={boardRef} className="tool-board" style={height ? { height } : undefined} role="group" aria-label={bp.board.label}>
         <p className="sticky-note board-sticky" aria-hidden="true">
           {bp.board.sticky}
         </p>

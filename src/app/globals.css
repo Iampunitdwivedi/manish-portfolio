@@ -2487,30 +2487,7 @@ body {
   }
 }
 
-/* ---- footer: Pebble sits on the dashed line; my avatar beside my name ---- */
-.site-footer::before {
-  display: none;
-}
-.pebble-perch {
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 32px;
-}
-.pebble-perch::after {
-  content: "";
-  position: absolute;
-  bottom: 2px;
-  left: 16px;
-  right: 16px;
-  border-top: 1px dashed var(--hairline-strong);
-}
-@media (min-width: 768px) {
-  .pebble-perch::after {
-    left: 24px;
-    right: 24px;
-  }
-}
+/* ---- footer: a dashed line, my avatar beside my name ---- */
 .footer-avatar {
   width: 48px;
   height: 48px;
@@ -2518,127 +2495,6 @@ body {
   border-radius: 12px;
   border: 1px solid var(--hairline);
   object-fit: cover;
-}
-
-/* ---- Pebble ---- */
-.pebble {
-  position: relative;
-  z-index: 1;
-  width: 64px;
-  height: 56px;
-  margin-right: 8px;
-  --stone: #c8c8cd;
-  --stone-shade: #b2b2b8;
-  --face: #2a2a2e;
-  --leaf: #8d8d95;
-}
-.dark .pebble {
-  --stone: #5c5c63;
-  --stone-shade: #4c4c52;
-  --face: #f4f4f5;
-  --leaf: #a1a1aa;
-}
-.pebble svg {
-  display: block;
-  overflow: visible;
-}
-.pebble-stone {
-  fill: var(--stone);
-}
-.pebble-shade {
-  fill: var(--stone-shade);
-}
-.pebble-shadow {
-  fill: var(--hairline-strong);
-}
-.pebble-leaf {
-  fill: var(--leaf);
-}
-.pebble-stem {
-  fill: none;
-  stroke: var(--leaf);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-.pebble-pupil {
-  fill: var(--face);
-}
-/* the lid covers the top half of each eye: half-closed, calm */
-.pebble-lid {
-  fill: var(--stone);
-  transform-box: fill-box;
-  transform-origin: top;
-  transition: transform 200ms var(--ease);
-}
-.pebble-mouth {
-  fill: none;
-  stroke: var(--face);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-.pebble-eyes {
-  transition: transform 300ms var(--ease);
-}
-.pebble-body,
-.pebble-nod,
-.pebble-eye {
-  transform-box: fill-box;
-}
-.pebble-body {
-  transform-origin: 50% 100%;
-}
-.pebble-nod {
-  transform-origin: 50% 100%;
-}
-.pebble-eye {
-  transform-origin: center;
-}
-/* hover, or watching the plane: eyes open */
-.pebble:hover .pebble-lid,
-.pebble.is-watching .pebble-lid {
-  transform: scaleY(0);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pebble-body {
-    animation: pebble-breathe 4s ease-in-out infinite;
-  }
-  .pebble-eye {
-    animation: pebble-blink 9s infinite;
-  }
-  .pebble:hover .pebble-nod {
-    animation: pebble-nod 600ms var(--ease) 1;
-  }
-  @keyframes pebble-breathe {
-    0%,
-    100% {
-      transform: scale(1, 1);
-    }
-    50% {
-      transform: scale(1.015, 1.035);
-    }
-  }
-  @keyframes pebble-blink {
-    0%,
-    94%,
-    100% {
-      transform: scaleY(1);
-    }
-    96% {
-      transform: scaleY(0.1);
-    }
-  }
-  @keyframes pebble-nod {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    35% {
-      transform: translateY(1.5px) rotate(4deg);
-    }
-    70% {
-      transform: rotate(-1deg);
-    }
-  }
 }
 
 /* ---- the paper plane ---- */
@@ -3019,4 +2875,152 @@ body {
 .rail-left {
   width: 184px;
   line-height: 2;
+}
+/* the board's height before it is measured: two columns on phones, three from 616px (matches layout() in ToolBoard) */
+.tool-board {
+  height: 1328px;
+}
+@media (min-width: 616px) {
+  .tool-board {
+    height: 1164px;
+  }
+}
+
+/* ===========================================================================
+   EVEN LAYOUT. Same rhythm on every page: 48px sections, 32px icon tiles,
+   equal-width jump chips and stat boxes whose lines start at the same height.
+   =========================================================================== */
+
+/* proof numbers: one solid card, three equal cells; value, label and note each line up across cells */
+.stat-grid {
+  grid-template-rows: auto auto 1fr;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.stat {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 6px;
+  align-content: start;
+  padding: 16px;
+}
+.stat > * {
+  margin: 0 !important;
+}
+.stat + .stat {
+  border-left: 1px solid var(--hairline);
+}
+@media (max-width: 479px) {
+  .stat-grid {
+    grid-template-rows: none;
+  }
+  .stat {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+/* jump chips under page titles: two equal columns (an odd last chip spans both); one sideways row on phones */
+.page-chips > ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.page-chips > ul > li {
+  min-width: 0;
+}
+.page-chips > ul > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.page-chips .filter-chip {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.page-chips .filter-chip svg {
+  flex-shrink: 0;
+}
+.page-chips .filter-chip > svg:last-child {
+  margin-left: auto;
+}
+.page-chips .filter-chip .n {
+  color: var(--text);
+  font-weight: 600;
+}
+@media (max-width: 479px) {
+  .page-chips > ul {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .page-chips > ul::-webkit-scrollbar {
+    display: none;
+  }
+  .page-chips > ul > li {
+    flex-shrink: 0;
+  }
+  .page-chips .filter-chip {
+    width: auto;
+    border-radius: 999px;
+  }
+  .page-chips .filter-chip > svg:last-child {
+    margin-left: 0;
+  }
+}
+
+/* every icon tile is 32px with a 16px glyph */
+.tool-mark,
+.initials,
+.note-icon,
+.exp-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.initials {
+  border-radius: 999px;
+}
+
+/* the page header: same top and bottom space on every page, chips 24px under the lead */
+.page-head {
+  padding-bottom: 24px;
+}
+
+/* interest chips: icon and words on one line */
+.life-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+main > section.container-x .life-chip {
+  min-height: 36px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+@media (max-width: 479px) {
+  main > section.container-x .life-chip {
+    white-space: normal;
+  }
 }

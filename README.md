@@ -29,14 +29,14 @@ One site, built from the home page: a single reading column that is easy to skim
 | **Colour** | Background `#FCFCFC`, text `#111113`, secondary `#5F5F68`, accent `#D2361F`. Pastel tiles sit behind pictures, and each icon wears its own colour on a soft tint. |
 | **Spacing** | An 8px scale: 48px above and below every section, 24px between a heading and its content. |
 | **Cards** | 1px light border and 12px radius, equal heights in a row, and a small lift on hover. |
-| **Motion** | Content fades in once with an 8px rise. The status pill cycles, the candidate board moves a card every few seconds, company logos glide past, icons tilt and emoji wiggle on hover, and Pebble breathes. Reduced motion turns everything off. |
+| **Motion** | Content fades in once with an 8px rise. The status pill cycles, the candidate board moves a card every few seconds, company logos glide past, and icons tilt and emoji wiggle on hover. Reduced motion turns everything off. |
 | **Access** | Tap targets of at least 40px, WCAG AA text in both themes, and no sideways scroll at 375px. |
 
 ### Little touches
 
 - 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms. In the closing "Say hello", a light dashed trail draws itself once.
 - 🧑‍🎨 **My cartoon everywhere.** It flips over on Home and sits as a tilted sticker with a handwritten note in every inner page header.
-- 🪨 **Pebble and Ollie.** See [Mascots](#mascots).
+- 🦉 **Ollie.** See [Mascots](#mascots).
 - ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
 - ✍️ **Handwriting.** "tap me!", "scroll sideways", a thank-you on each quote, a taped sticky note and my signature. Sideways rows end in a partial card with arrows, never a cut word.
@@ -109,7 +109,7 @@ The base for every page: one column between dashed guide lines, Newsreader title
 - **Stack.** Build (Claude, Devin), Ship (Vercel, GitHub, Next.js, React, TypeScript) and Run (Slack, Gem, Wellfound, Calamari), each with its own coloured mark that tilts on hover. Edit `onePage.stack` in `src/content.ts`.
 - **Ollie and Off the clock.** On a dotted backdrop: Ollie (every tap shows the next of his 12 moods) and my interests as emoji chips that wiggle on hover.
 - **Closing.** A taped sticky note, a big "LET'S BUILD YOUR [cartoon] TEAM? ↳ SAY HELLO", a dashed paper-plane trail, my email with a copy button and my signature.
-- **Footer.** Pebble sitting on the dashed line, my avatar with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
+- **Footer.** A dashed line, my avatar with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
 
 **To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections and the shared chrome (`SiteChrome`) are in `src/components/one/Sections.tsx`; the photo card, Ollie card, status pill and rails are in `src/components/one/Client.tsx`; the arrow rows are in `src/components/one/Carousel.tsx`; and the dock is in `src/components/ui/Dock.tsx`.
 
@@ -140,7 +140,6 @@ The base for every page: one column between dashed guide lines, Newsreader title
 
 | Who | Where and what |
 |---|---|
-| **Pebble** | A small, smooth, rounded grey stone with two half-closed eyes, a tiny mouth and one leaf. Calm and patient. Sits once per page on the dashed line above the footer and never floats over content. It breathes slowly (a 4-second cycle) and blinks now and then. Hover it and its eyes open with a small nod. When the paper plane flies, Pebble watches it go. Drawing: `src/components/ui/Pebble.tsx` |
 | **Ollie the owl** | Keeps you company in the corner on wide screens (stepping aside near the footer), lives in the Ollie card on Home and hides behind my cartoon when you flip it. Every tap shows the next of his 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Drawing: `src/components/ui/Owl.tsx` |
 
 My illustrated avatar is the face of the site: in the hero, the closing line and the footer. All mascot motion stops when "reduce motion" is on.

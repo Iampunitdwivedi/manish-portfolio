@@ -32,10 +32,8 @@ import {
 import { useEffect, useState } from "react";
 import { builtPage as bp, ui, type BuiltCategory, type PanelKey } from "@/content";
 import { CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel } from "../ui/Panels";
-import dynamic from "next/dynamic";
-
-// loaded only when someone opens the board (and kept out of the first paint)
-const ToolBoard = dynamic(() => import("./ToolBoard").then((m) => m.ToolBoard), { ssr: false });
+import { ToolBoard } from "./ToolBoard";
+import { iconFor } from "./toolIcons";
 
 const panelFor: Record<PanelKey, () => React.ReactElement> = {
   board: () => <CandidateBoard />,
@@ -43,28 +41,7 @@ const panelFor: Record<PanelKey, () => React.ReactElement> = {
   trial: TrialPanel,
   payroll: PayrollPanel,
 };
-export const iconFor: Record<string, typeof Kanban> = {
-  kanban: Kanban,
-  file: FileText,
-  book: BookOpen,
-  compass: Compass,
-  send: Send,
-  gauge: Gauge,
-  network: Network,
-  sparkles: Sparkles,
-  handover: ArrowRightLeft,
-  xray: ScanSearch,
-  braces: Braces,
-  bot: Bot,
-  chart: ChartLine,
-  flame: Flame,
-  filter: ListFilter,
-  inbox: Inbox,
-  message: MessageSquare,
-  clipboard: ClipboardCheck,
-  calendar: CalendarDays,
-  scale: Scale,
-};
+export { iconFor };
 
 /** Each category has one colour and one icon. A tool's icon takes its category's colour, so the page reads by colour. */
 const CATS: Record<BuiltCategory, { icon: typeof Kanban; c: string }> = {
