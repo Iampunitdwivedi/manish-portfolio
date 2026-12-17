@@ -34,6 +34,10 @@ export function ExperienceList({ className = "" }: { className?: string }) {
               <span className={`exp-mark logo-tile h-10 w-10 ${logo.full ? "" : "logo-tile-pad"}`} aria-hidden="true">
                 <Image src={logo.src} alt="" width={80} height={80} className="h-full w-full object-contain" />
               </span>
+            ) : w.mark ? (
+              <span className="exp-mark mono-tile h-10 w-10" aria-hidden="true">
+                {w.mark}
+              </span>
             ) : (
               <span className="exp-mark tone-icon h-10 w-10" aria-hidden="true">
                 <Icon />

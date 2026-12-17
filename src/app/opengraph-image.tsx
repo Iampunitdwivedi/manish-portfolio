@@ -19,15 +19,14 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background: "#0a0a0b",
-          backgroundImage: "radial-gradient(ellipse 55% 50% at 50% 0%, rgba(255,138,61,0.14), transparent 70%)",
           color: "#ededee",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#9a9aa1" }}>
           <svg width="44" height="44" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="16" fill="#ff6a55" />
-            <path d="M18 44V21.5l14 15 14-15V44" fill="none" stroke="#1a0d03" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            <rect width="64" height="64" rx="16" fill="#d2361f" />
+            <path d="M18 44V21.5l14 15 14-15V44" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {`${site.name} · ${site.role}, ${site.company}`}
         </div>

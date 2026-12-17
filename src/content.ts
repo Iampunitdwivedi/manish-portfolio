@@ -25,10 +25,10 @@ export const work = [
   { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", color: "#7c3aed", icon: "mic", url: "https://fireflies.ai" },
   { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", color: "#0f766e", icon: "rocket", url: "https://pesto.tech" },
   { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", color: "#e11d48", icon: "hotel", url: "https://www.oyorooms.com" },
-  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "cap" },
+  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "cap", mark: "Ed" },
   { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", color: "#3b7bff", icon: "search", url: "https://anzyglobal.com" },
-  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", color: "#0d9488", icon: "briefcase" },
-] as { org: string; role: string; years: string; color: string; /** a key in the experience list's icon map */ icon: string; /** the company's site, only where it is known */ url?: string }[];
+  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", color: "#0d9488", icon: "briefcase", mark: "AH" },
+] as { org: string; role: string; years: string; color: string; /** a key in the experience list's icon map */ icon: string; /** initials for a company with no logo on file */ mark?: string; /** the company's site, only where it is known */ url?: string }[];
 
 /** Countries I have hired in (shown on the journey page). */
 export const engine = {
@@ -132,6 +132,7 @@ export const companyLogos: Record<string, { src: string; full?: boolean }> = {
   Swiggy: { src: "/logos/swiggy.svg" },
   "Walmart Labs": { src: "/logos/walmart.png" },
   Myntra: { src: "/logos/myntra.png", full: true },
+  "Anzy Careers": { src: "/logos/anzy.png" },
   Visa: { src: "/logos/visa.svg" },
 };
 
@@ -414,13 +415,30 @@ export const closing = {
 
 export const footer = {
   copyright: "Manish Shekhawat",
-  links: [
-    { label: "Journey", href: "/journey" },
-    { label: "Built", href: "/built" },
-    { label: "Approach", href: "/approach" },
-    { label: "Praise", href: "/praise" },
-    { label: "Say hello", href: "/hello" },
+  /** Under the name in the footer. */
+  tagline: "Head of Recruiting & Culture at Fireflies.ai",
+  /** The footer's links, in two labelled groups so the footer doesn't repeat the top bar. */
+  groups: [
+    {
+      title: "Explore",
+      links: [
+        { label: "Journey", href: "/journey" },
+        { label: "Built", href: "/built" },
+        { label: "Approach", href: "/approach" },
+        { label: "Praise", href: "/praise" },
+      ],
+    },
+    {
+      title: "Connect",
+      links: [
+        { label: "Say hello", href: "/hello" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/manishshekhawatradar/" },
+        { label: "GitHub", href: "https://github.com/shekhawatm" },
+      ],
+    },
   ],
+  backToTop: "Back to top",
+  searchHint: "to search",
 };
 
 export const paletteActions = [
