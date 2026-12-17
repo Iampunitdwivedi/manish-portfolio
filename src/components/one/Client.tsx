@@ -1,13 +1,13 @@
 "use client";
 
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { onePage as o } from "@/content";
 import { LocalTime } from "../ui/LocalTime";
 import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { PrefRows } from "./Playful";
 
 /** The thin status pill at the top: cycles through what I am doing now, and slides away once the reader scrolls. */
 export function NowPill() {
@@ -31,24 +31,6 @@ export function NowPill() {
         {o.now[i]}
       </span>
     </div>
-  );
-}
-
-/** My cartoon on a tilted card. A tap turns it over to Ollie. */
-export function PhotoCard() {
-  const [flipped, setFlipped] = useState(false);
-  return (
-    <button type="button" onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} aria-label={o.photo.label} className={`photo-card ${flipped ? "is-flipped" : ""}`}>
-      <span className="photo-inner">
-        <span className="photo-face photo-front">
-          <Image src="/avatar-face.jpg" alt={o.photo.alt} width={192} height={192} loading="eager" className="h-full w-full object-cover" />
-        </span>
-        <span className="photo-face photo-back">
-          <Owl mood={flipped ? "wink" : "happy"} follow={false} className="h-16 w-16" />
-          <span className="mt-1 text-[11px] font-medium leading-tight">{o.photo.back}</span>
-        </span>
-      </span>
-    </button>
   );
 }
 
@@ -85,11 +67,13 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
             <span className="avail-dot" aria-hidden="true" />
             {o.rails.status}
           </p>
-          <ul className="mt-4 space-y-1">
-            {facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
+          {facts.length > 0 && (
+            <ul className="mt-4 space-y-1">
+              {facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          )}
         </div>
         <div>
           <p>{o.rails.basedIn}</p>
@@ -112,6 +96,7 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
               {mac ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
+          <PrefRows />
           <p className="rail-label">{o.rails.follow}</p>
           <ul>
             {links.map((l) => {

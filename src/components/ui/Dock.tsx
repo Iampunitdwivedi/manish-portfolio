@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { onePage as o, pageLinks, ui } from "@/content";
+import { DockSettings } from "../one/Playful";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
@@ -88,6 +89,7 @@ export function Dock() {
         <span className="dock-theme">
           <ThemeToggle />
         </span>
+        <DockSettings />
       </div>
     </nav>
   );

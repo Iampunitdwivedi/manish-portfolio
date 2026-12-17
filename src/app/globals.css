@@ -567,7 +567,7 @@ svg.lucide {
   box-shadow: inset 0 0 0 1px var(--hairline-strong);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .board-card.is-new {
+  .stage-card.is-new {
     animation: board-in 400ms var(--ease) both;
   }
   @keyframes board-in {
@@ -577,7 +577,7 @@ svg.lucide {
     }
   }
 }
-.board-card.is-new {
+.stage-card.is-new {
   border-color: var(--ember-ring);
 }
 
@@ -2071,6 +2071,15 @@ button.corner-card:hover {
   background: rgba(0, 0, 0, 0.35);
   color: #f4f4f5;
 }
+.board-free {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #15803d;
+}
 .dark .board-free {
   background: rgba(0, 0, 0, 0.4);
   color: #86efac;
@@ -2621,11 +2630,6 @@ body {
 .board-card.is-selected {
   border-color: var(--text);
 }
-.board-free {
-  background: var(--surface) !important;
-  color: var(--muted) !important;
-  border: 1px solid var(--hairline);
-}
 .tool-board {
   border-radius: 12px;
 }
@@ -3023,4 +3027,351 @@ main > section.container-x .life-chip {
   main > section.container-x .life-chip {
     white-space: normal;
   }
+}
+
+/* scrolling rows show a soft fade on the right, so it is clear there is more */
+.filter-row {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+}
+@media (max-width: 639px) {
+  .filter-bar {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  }
+}
+@media (max-width: 479px) {
+  .page-chips > ul {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  }
+}
+
+/* the Built board: open on wider screens, tucked away on phones until asked for */
+.lbl-phone {
+  display: none;
+}
+@media (max-width: 639px) {
+  .board-auto {
+    display: none;
+  }
+  .lbl-wide {
+    display: none;
+  }
+  .lbl-phone {
+    display: inline;
+  }
+}
+
+/* page icons in the search menu: each page in its own colour */
+.app-icon {
+  border-color: color-mix(in srgb, var(--c) 30%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, var(--surface)), color-mix(in srgb, var(--c) 8%, var(--surface)));
+  color: var(--c);
+}
+.dark .app-icon {
+  background: color-mix(in srgb, var(--c) 22%, var(--surface));
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+}
+
+/* ===========================================================================
+   NO REPEATS. A light stat line instead of chip boxes, a one-row footer, and
+   a full-body cartoon sticker whose note sits under it, never over the content.
+   =========================================================================== */
+.page-chips > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.page-chips > ul > li {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.page-chips > ul > li:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+.page-chips > ul > li + li::before {
+  content: "·";
+  margin: 0 10px;
+  color: var(--faint);
+}
+.page-chips .filter-chip,
+.page-chips .filter-chip:hover {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.page-chips .filter-chip:hover {
+  color: var(--text);
+}
+.page-chips .filter-chip > svg:first-child {
+  width: 16px;
+  height: 16px;
+  color: var(--ember);
+}
+.page-chips .filter-chip > svg:last-child {
+  display: none;
+}
+@media (max-width: 479px) {
+  .page-chips > ul {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .page-chips .filter-chip {
+    border-radius: 6px;
+  }
+}
+
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding-block: 24px 8px;
+}
+.footer-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease);
+}
+.footer-link:hover {
+  color: var(--text);
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px dashed var(--hairline-strong);
+  padding-block: 8px 112px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.page-avatar {
+  width: 72px;
+  height: auto;
+  margin-top: 32px;
+}
+@media (min-width: 640px) {
+  .page-avatar {
+    width: 88px;
+  }
+}
+.page-avatar-img {
+  aspect-ratio: 1;
+  height: auto;
+  object-position: 50% 12%;
+}
+.page-avatar-note {
+  position: static;
+  display: block;
+  margin-top: 6px;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(-6deg);
+}
+
+/* ===========================================================================
+   PLAY. Peelable photo stickers, a name that rises in word by word, section
+   titles that roll on hover, a pencil you can throw, settings for sound and
+   snow. Everything here is off with reduced motion.
+   =========================================================================== */
+
+/* two stickers: the full cartoon behind, my face in front; drag to peel, tap to flip */
+.stickers {
+  position: relative;
+  display: block;
+  width: 152px;
+  height: 104px;
+}
+.sticker {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 96px;
+  height: 96px;
+  perspective: 600px;
+  cursor: grab;
+  touch-action: none;
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--rot));
+  transition: transform 300ms var(--ease), filter 200ms var(--ease);
+  z-index: 2;
+}
+.sticker-front {
+  left: 0;
+  --rot: -4deg;
+  z-index: 3;
+}
+.sticker-back {
+  left: 56px;
+  top: 6px;
+  --rot: 7deg;
+}
+.sticker:hover {
+  --rot: 0deg;
+}
+.sticker.is-peeling {
+  cursor: grabbing;
+  z-index: 60;
+  transition: filter 200ms var(--ease);
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(calc(var(--rot) + 4deg)) scale(1.08);
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.28));
+}
+.sticker.is-flipped .photo-inner {
+  transform: rotateY(180deg);
+}
+.sticker-back .photo-back {
+  background: linear-gradient(140deg, #dbeafe, #fae8ff);
+}
+.hand-photo {
+  left: calc(100% + 8px);
+}
+
+/* the name rises in, word by word, once */
+.hero-name .word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name .word {
+    animation: rise-in 600ms var(--ease) both;
+    animation-delay: calc(120ms + var(--i) * 90ms);
+  }
+  .sec-hero .stickers {
+    animation: rise-in 600ms var(--ease) both;
+  }
+  .sec-hero .body {
+    animation: rise-in 600ms var(--ease) both;
+    animation-delay: 360ms;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(4px);
+    }
+  }
+}
+
+/* section titles roll to a second copy on hover */
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.3em;
+  vertical-align: top;
+}
+.roll-in {
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll-in {
+    transition: transform 400ms var(--ease);
+  }
+  .sec:hover .roll-in {
+    transform: translateY(-50%);
+  }
+}
+
+/* settings: sound and snow */
+.pref-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  font-size: 12px;
+}
+.rail-row[aria-checked="true"] .pref-state {
+  color: var(--ember);
+}
+.dock-settings {
+  position: relative;
+}
+.settings-menu {
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 12px);
+  width: 200px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 4px;
+  color: var(--text);
+  box-shadow: 0 14px 36px -12px rgb(0 0 0 / 0.35);
+}
+@media (min-width: 1280px) {
+  .dock-settings {
+    display: none;
+  }
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  display: none;
+}
+.snow.is-on {
+  display: block;
+}
+
+/* the Ollie corner: Ollie's card and a table with a pencil you can throw */
+.corner-row {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .corner-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.pencil-table {
+  position: relative;
+  min-height: 140px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px dashed var(--hairline-strong);
+}
+.throw-pencil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.throw-pencil:active {
+  cursor: grabbing;
+}
+.pencil-note {
+  left: 14px;
+  top: 12px;
+  transform: rotate(-5deg);
+}
+/* the "Open to a chat" badge sits under the stickers, never on top of the back one */
+.sec-hero .avail-badge {
+  left: 8px;
+  bottom: -14px;
+  z-index: 4;
 }
