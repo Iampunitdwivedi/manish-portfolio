@@ -28,15 +28,16 @@ One page template for every page, so the site reads as one place, and each thing
 | **Template** | Page title (Newsreader 36px), one grey line, then sections: a Newsreader 20px heading and simple rows in one or two columns. No boxed card grids, breadcrumbs or count chips. |
 | **Type** | Body Geist 16px (1.6 line height), secondary 14px, row titles 15px medium, Geist Mono only for small labels. |
 | **Colour** | Text `#111113`, grey `#5F5F68`, one accent `#D2361F`. Green only for the "Open to a chat" dot. |
-| **Icons** | One outline set (Lucide), grey, 18px, in identical 32px tiles. No company logos. |
+| **Icons** | Real company logos in 32px white tiles (an outline icon where there is no logo). Every other icon is a grey Lucide outline, 18px, in the same 32px tile. |
 | **Spacing** | An 8px scale: 48px per section, 24px between a heading and its rows. |
-| **Motion** | Sections fade in and rise 8px once (300ms). Rows shift 2px on hover. My avatar tilts 3° on hover. Pebble breathes. Reduced motion turns it all off. |
+| **Motion** | Sections fade in and rise 8px once (300ms). Rows shift 2px on hover. My avatar tilts 3° on hover. Reduced motion turns it all off. |
 | **Access** | Tap targets of at least 40px, WCAG AA text in both themes, no sideways scroll at 375px. |
 
 ### Little touches
 
 - 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms.
-- 🪨 **Pebble and Ollie.** See [Mascots](#mascots).
+- ⚙️ **Dock settings.** The dock shows page links and a gear: Commands (⌘K), Theme, and optional Sound (soft clicks) and Snow, both off until switched on. The right rail has the same switches on wide screens.
+- 🦉 **Ollie.** See [Mascots](#mascots).
 - ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
 - 🅼 **Site mark.** The "M" squircle in the accent is the favicon, home-screen icon and share-image mark.
@@ -98,13 +99,13 @@ Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the styl
 Short previews only; each links to the page that has the full story.
 
 - **Status pill.** "Hiring for Fireflies.ai" at the top; it slides away once you scroll.
-- **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search and Follow me links (LinkedIn, GitHub, email).
+- **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search, Sound, Snow and Follow me links (LinkedIn, GitHub, email).
 - **Hero.** My cartoon (tilts 3° on hover), my name, what I do and one line of background.
 - **Work.** Three tools as previews: a picture, the name and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
 - **Proof.** The three numbers with their sources (offer acceptance keeps its year-by-year history), three quotes, and the teams I've hired for as plain names.
 - **Closing.** "Let's build your [cartoon] team? Say hello" in Newsreader 32px, my email with a copy button and the press-**C** hint.
-- **Footer.** Pebble on the dashed line, one row of links, then © and the ⌘K hint.
+- **Footer.** One row of links, then © and the ⌘K hint.
 
 **To change it:** the words are `onePage` in `src/content.ts`; the sections are in `src/components/one/Sections.tsx`, and the status pill and rails in `src/components/one/Client.tsx`.
 
@@ -133,12 +134,11 @@ Short previews only; each links to the page that has the full story.
 
 | Who | Where and what |
 |---|---|
-| **Pebble** | An original, calm mascot: a small smooth grey stone with sleepy eyes and one leaf. Sits once per page above the footer, breathes slowly and gives a small nod on hover. Drawing: `src/components/ui/Pebble.tsx` |
 | **Ollie the owl** | Lives only in the Off the clock card on Say hello. Every tap shows the next of his 12 moods. Drawing: `src/components/ui/Owl.tsx` |
 
 ## Companies
 
-**No logos.** Each company gets one grey Lucide outline icon in a 32px tile (`src/components/ui/CompanyIcon.tsx`): Fireflies.ai audio-lines, Pesto Tech code, OYO building, EdTech (stealth) graduation-cap, Anzy Careers users, Astra HR Services briefcase. The "Hired for and alongside teams at" line on Home is plain text names from `journey.companies`.
+**Real logos.** Each company shows its official logo file from `public/logos/` in a 32px white tile (`src/components/ui/CompanyIcon.tsx`); EdTech (stealth) and Astra HR Services have no logo, so they get an outline icon in their colour. The "Hired for and alongside teams at" line on Home is plain text names from `journey.companies`.
 
 ## Built page
 
