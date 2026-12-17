@@ -360,6 +360,10 @@ export const onePage = {
   },
   dock: { home: "Home", menu: "Menu" },
   /** Settings in the right rail (and the dock below 1280px). Both start off. */
+  /** Four counts under the intro, taken from the content. */
+  counts: { companies: "companies", teams: "teams built", countries: "countries", tools: "tools" },
+  /** New sections further down Home. */
+  hired: { label: "Where I've hired", more: { label: "Full journey", href: "/journey#countries" } },
   settings: { label: "Settings", commands: "Commands", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
   /** The second sticker in the hero: the full cartoon. */
   stickers: {
@@ -899,7 +903,7 @@ export const helloPage = {
   crumb: "Say hello",
   title: "Let's talk.",
   lead: "Email is the best way to reach me.",
-  copyHint: "Press C to copy",
+  copyHint: "to copy",
   copied: "Copied to your clipboard",
   elsewhere: "Elsewhere",
   emailLabel: "Email",

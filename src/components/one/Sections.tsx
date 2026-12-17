@@ -1,10 +1,11 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { builtPage as bp, closing, journey, kindWords, onePage as o, proof, site, ui, work } from "@/content";
+import { builtPage as bp, closing, journeyPage as jp, journeyPreview, kindWords, onePage as o, proof, site, ui, work } from "@/content";
 import { mailto } from "@/lib/site";
 import { CompanyIcon } from "../ui/CompanyIcon";
 import { CopyEmail } from "../ui/CopyEmail";
+import { CountUp } from "../ui/CountUp";
 import { CandidateBoard, SourcingPanel, XRayPanel } from "../ui/Panels";
 import { NowPill, Rails } from "./Client";
 import { ContactKeys } from "./ContactKeys";
@@ -64,6 +65,21 @@ export function OneHero() {
         {o.intro.rest}
       </p>
       <p className="body mt-3">{o.about.paragraphs[0]}</p>
+      <ul className="hero-counts">
+        {[
+          { n: work.length, label: o.counts.companies },
+          { n: jp.teams.length, label: o.counts.teams },
+          { n: parseInt(journeyPreview.reachStat, 10), suffix: journeyPreview.reachStat.replace(/\d+/, ""), label: o.counts.countries },
+          { n: bp.live.length + bp.featured.length + bp.more.length, label: o.counts.tools },
+        ].map((c) => (
+          <li key={c.label}>
+            <span className="hero-count-n">
+              <CountUp to={c.n} suffix={c.suffix} />
+            </span>
+            <span className="row-sub">{c.label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -122,8 +138,8 @@ export function OneExperience() {
     <section id="about" aria-labelledby="about-title" className="col sec">
       <Head id="about" label={o.experience.label} more={o.experience.more} />
       <ul className="rows">
-        {work.map((w) => (
-          <li key={w.org} className="row">
+        {work.map((w, i) => (
+          <li key={w.org} className="row stagger" style={{ "--i": i } as React.CSSProperties}>
             <CompanyIcon org={w.org} />
             <span className="min-w-0 flex-1">
               <span className="row-title">{w.org}</span>
@@ -153,8 +169,7 @@ export function OneProof() {
         {proof.items.map((p) => (
           <li key={p.label} className="stat">
             <p className="stat-value tnum">
-              {p.value}
-              {p.suffix}
+              <CountUp to={p.value} suffix={p.suffix} />
             </p>
             <h3 className="row-title">{p.label}</h3>
             <p className="text-[14px] leading-snug text-muted">{p.note}</p>
@@ -195,8 +210,6 @@ export function OneProof() {
         ))}
       </ul>
 
-      <p className="t-label mt-12">{journey.logoRowTitle}</p>
-      <p className="mt-2 text-[15px] text-text">{journey.companies.join(" · ")}</p>
     </section>
   );
 }
@@ -220,9 +233,7 @@ export function OneContact() {
         </a>
         <CopyEmail />
       </div>
-      <p className="mt-2 flex items-center gap-2 text-[14px] text-muted">
-        <kbd className="keycap">C</kbd> {o.hand.sticky}
-      </p>
+      <p className="mt-2 text-[14px] text-muted">{o.hand.sticky}</p>
       <ContactKeys />
     </section>
   );

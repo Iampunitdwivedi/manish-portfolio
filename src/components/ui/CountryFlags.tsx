@@ -2,7 +2,7 @@ import { Earth, Globe2, Landmark, Sun, type LucideIcon } from "lucide-react";
 import { engine, journeyPage as jp } from "@/content";
 
 /** ISO code and region for each country in engine.countries. A country not listed here falls under the last region. */
-const COUNTRIES: Record<string, [code: string, region: string]> = {
+export const COUNTRIES: Record<string, [code: string, region: string]> = {
   India: ["IN", "apac"], Philippines: ["PH", "apac"], Pakistan: ["PK", "apac"], Indonesia: ["ID", "apac"], Singapore: ["SG", "apac"],
   Vietnam: ["VN", "apac"], Bangladesh: ["BD", "apac"], Malaysia: ["MY", "apac"], Taiwan: ["TW", "apac"], Australia: ["AU", "apac"],
   Brazil: ["BR", "americas"], "United States": ["US", "americas"], Canada: ["CA", "americas"], Argentina: ["AR", "americas"], Uruguay: ["UY", "americas"],
@@ -17,7 +17,7 @@ const REGIONS: { key: string; icon: LucideIcon; c: string }[] = [
   { key: "europe", icon: Landmark, c: "#8b5cf6" },
   { key: "mea", icon: Globe2, c: "#e0901a" },
 ];
-const flag = (code?: string) => (code ? String.fromCodePoint(...[...code].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) : "🌐");
+export const flag = (code?: string) => (code ? String.fromCodePoint(...[...code].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) : "🌐");
 
 /** The countries hired in, as flag pills in four region groups, each with its own colour and a count. Static and calm. */
 export function CountryFlags() {
