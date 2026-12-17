@@ -1876,3 +1876,112 @@ button.corner-card:hover {
   border-radius: 4px;
   background: center / contain no-repeat;
 }
+
+/* ---------- Handwritten touches ---------- */
+.hand-note {
+  position: absolute;
+  font-family: var(--font-hand), cursive;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  color: #c2410c;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dark .hand-note {
+  color: #ff8a65;
+}
+.hand-photo {
+  left: calc(100% + 14px);
+  top: 8px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  transform: rotate(-6deg);
+}
+.hand-arrow {
+  width: 34px;
+  height: 24px;
+  transform: scaleX(-1) rotate(10deg) translateY(10px);
+}
+.hand-work {
+  right: 0;
+  top: -6px;
+  transform: rotate(-4deg);
+}
+.marker {
+  background: linear-gradient(transparent 58%, rgba(255, 170, 120, 0.45) 58%, rgba(255, 170, 120, 0.45) 92%, transparent 92%);
+  padding-inline: 2px;
+  margin-inline: -2px;
+}
+.dark .marker {
+  background: linear-gradient(transparent 58%, rgba(255, 138, 101, 0.3) 58%, rgba(255, 138, 101, 0.3) 92%, transparent 92%);
+}
+.hand-thanks {
+  margin-top: 6px;
+  font-family: var(--font-hand), cursive;
+  font-size: 18px;
+  line-height: 1;
+  color: #c2410c;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+.dark .hand-thanks {
+  color: #ff8a65;
+}
+/* a dotted grid behind the playful cards */
+.dot-grid {
+  background-image: radial-gradient(var(--hairline-strong) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+/* a sticky note on the closing line */
+.sticky-note {
+  position: absolute;
+  right: 20px;
+  top: 30px;
+  z-index: 2;
+  width: 128px;
+  padding: 14px 12px 16px;
+  background: #ffe8a3;
+  color: #4a3b12;
+  font-family: var(--font-hand), cursive;
+  font-size: 19px;
+  line-height: 1.05;
+  transform: rotate(5deg);
+  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.4);
+}
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 46px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+@media (max-width: 639px) {
+  .sticky-note {
+    position: relative;
+    right: auto;
+    top: auto;
+    margin: 0 0 20px auto;
+  }
+}
+.signature {
+  margin-top: 20px;
+  font-family: var(--font-hand), cursive;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--text);
+  transform: rotate(-4deg);
+  transform-origin: left;
+}
+@media (min-width: 640px) {
+  .quote-row {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

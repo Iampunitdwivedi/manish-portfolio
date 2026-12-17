@@ -360,6 +360,14 @@ export const onePage = {
     note: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
   },
   dock: { home: "Home", menu: "Menu" },
+  /** Handwritten notes around the page. */
+  hand: {
+    photo: "tap me!",
+    work: "scroll sideways",
+    thanks: "thanks, {name}!",
+    sticky: "Press C anywhere to copy my email",
+    signature: "Manish",
+  },
   hero: {
     line: "I build hiring engines: lean, global teams from the first hire, with AI agents doing the busywork.",
     now: "Now: Head of Recruiting & Culture at Fireflies.ai, since 2020.",

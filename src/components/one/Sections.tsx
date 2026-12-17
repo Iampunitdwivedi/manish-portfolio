@@ -10,6 +10,16 @@ import { NowPill, OllieCard, PhotoCard, Rails } from "./Client";
 import { ContactKeys } from "./ContactKeys";
 import { Shot } from "./Shot";
 
+/** A hand-drawn arrow for the handwritten notes. */
+function Squiggle({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M56 6 C40 4 22 10 12 30" />
+      <path d="M6 22 L12 31 L21 26" />
+    </svg>
+  );
+}
+
 const external = (href: string) => /^https?:\/\//.test(href);
 const linkedIn = closing.links.find((l) => l.id === "linkedin")!;
 
@@ -50,6 +60,10 @@ export function OneHero() {
     <section id="top" aria-labelledby="hero-title" className="col sec sec-hero">
       <div className="relative inline-block">
         <PhotoCard />
+        <span className="hand-note hand-photo" aria-hidden="true">
+          <Squiggle className="hand-arrow" />
+          {o.hand.photo}
+        </span>
         <span className="avail-badge">
           <span className="avail-dot" aria-hidden="true" />
           {o.rails.status}
@@ -65,7 +79,7 @@ export function OneHero() {
           <b>{site.company}</b>
           <span className="sr-only">{ui.newTab}</span>
         </a>
-        , {o.intro.since} <b>{o.intro.key}</b>
+        , {o.intro.since} <b className="marker">{o.intro.key}</b>
         {o.intro.rest}
       </p>
       <p className="body mt-3">{o.about.paragraphs[0]}</p>
@@ -98,7 +112,12 @@ export function OneWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="col sec">
       <Head id="work" label={o.work.label} more={{ label: o.work.seeAll.label, href: o.work.seeAll.href }} />
-      <p className="body -mt-2 mb-4">{o.work.idea}</p>
+      <div className="relative">
+        <p className="body -mt-2 mb-4 pr-28">{o.work.idea}</p>
+        <span className="hand-note hand-work" aria-hidden="true">
+          {o.hand.work} →
+        </span>
+      </div>
       <ul tabIndex={0} aria-label={o.work.label} className="work-row">
         {o.work.items.map((w, i) => {
           const Draw = SHOTS[w.shot];
@@ -211,6 +230,9 @@ export function OneProof() {
                   <span className="block truncate text-muted">{q.role}</span>
                 </span>
               </figcaption>
+              <p className="hand-thanks" aria-hidden="true">
+                {o.hand.thanks.replace("{name}", q.name.split(" ")[0])}
+              </p>
             </figure>
           </li>
         ))}
@@ -255,7 +277,7 @@ const LIFE_EMOJI: Record<string, string> = { run: "🏃", bolt: "💪", ball: "�
 
 export function OneCorner() {
   return (
-    <section aria-label={o.corner.life.label} className="col sec">
+    <section aria-label={o.corner.life.label} className="col sec dot-grid">
       <div className="grid gap-3 sm:grid-cols-2">
         <OllieCard />
         <div className="corner-card">
@@ -284,6 +306,9 @@ export function OneContact() {
   const [a, b, c] = o.closing.lines;
   return (
     <section id="contact" aria-labelledby="contact-title" className="col sec">
+      <p className="sticky-note" aria-hidden="true">
+        {o.hand.sticky}
+      </p>
       <h2 id="contact-title" className="big-cta">
         <span className="block">{a}</span>
         <span className="flex items-center gap-3">
@@ -303,10 +328,13 @@ export function OneContact() {
           {closing.email}
         </a>
         <CopyEmail />
-        <span className="hidden items-center gap-1.5 text-[13px] text-muted sm:inline-flex">
-          <kbd className="keycap">C</kbd> {o.contact.copyHint}
+        <span className="sr-only">
+          <kbd>C</kbd> {o.contact.copyHint}
         </span>
       </div>
+      <p className="signature" aria-hidden="true">
+        {o.hand.signature}
+      </p>
       <ContactKeys />
     </section>
   );
