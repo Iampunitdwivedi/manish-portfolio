@@ -3020,3 +3020,12 @@ body {
   width: 184px;
   line-height: 2;
 }
+/* the board's height before it is measured: two columns on phones, three from 616px (matches layout() in ToolBoard) */
+.tool-board {
+  height: 1328px;
+}
+@media (min-width: 616px) {
+  .tool-board {
+    height: 1164px;
+  }
+}
