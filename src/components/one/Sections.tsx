@@ -1,15 +1,18 @@
-import { ArrowUpRight, CornerDownRight, Mail, Sparkles, Users, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Atom, Bot, CalendarDays, CornerDownRight, FileCode2, Gem, Github, Layers, Mail, Rocket, Slack, Sparkles, Triangle, type LucideIcon } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
-import { closing, companyLogos, homeHero, journeyPage, kindWords, life, onePage as o, proof, site, ui, work } from "@/content";
+import { closing, companyLogos, kindWords, onePage as o, proof, site, ui, work } from "@/content";
 import { mailto } from "@/lib/site";
 import { CompanyWall } from "../home/CompanyWall";
 import { CompanyIcon } from "../ui/CompanyIcon";
 import { CopyEmail } from "../ui/CopyEmail";
+import { ToneTile } from "../ui/ToneTile";
 import { PlaneTrail } from "../ui/PaperPlane";
 import { BooleanPanel, CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel, XRayPanel } from "../ui/Panels";
 import { Carousel } from "./Carousel";
-import { NowPill, OllieCard, PhotoCard, Rails } from "./Client";
+import { NowPill, OllieCard, Rails } from "./Client";
+import { PhotoStickers, ThrowPencil } from "./Playful";
 import { ContactKeys } from "./ContactKeys";
 import { Shot } from "./Shot";
 
@@ -30,8 +33,11 @@ const linkedIn = closing.links.find((l) => l.id === "linkedin")!;
 function Head({ id, label, more }: { id: string; label: string; more?: { label: string; href: string } }) {
   return (
     <div className="mb-6 flex items-baseline justify-between gap-4">
-      <h2 id={`${id}-title`} className="sec-title">
-        {label}
+      <h2 id={`${id}-title`} className="sec-title roll">
+        <span className="roll-in">
+          <span>{label}</span>
+          <span aria-hidden="true">{label}</span>
+        </span>
       </h2>
       {more && (
         <Link href={more.href} className="inline-flex min-h-11 items-center text-[13px] text-muted transition-colors hover:text-text">
@@ -49,7 +55,7 @@ export function SiteChrome() {
       <div className="guides" aria-hidden="true" />
       <NowPill />
       <Rails
-        facts={homeHero.facts.map((f) => f.text)}
+        facts={[]}
         links={[...closing.links.map((l) => ({ label: l.label, href: l.href })), { label: o.rails.email, href: mailto }]}
       />
     </>
@@ -61,7 +67,7 @@ export function OneHero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="col sec sec-hero">
       <div className="relative inline-block">
-        <PhotoCard />
+        <PhotoStickers />
         <span className="hand-note hand-photo" aria-hidden="true">
           <Squiggle className="hand-arrow" />
           {o.hand.photo}
@@ -71,8 +77,15 @@ export function OneHero() {
           {o.rails.status}
         </span>
       </div>
-      <h1 id="hero-title" className="hero-name mt-6">
-        {site.name}
+      <h1 id="hero-title" className="hero-name mt-6" aria-label={site.name}>
+        {site.name.split(" ").map((w, i) => (
+          <Fragment key={w}>
+            {i > 0 && " "}
+            <span className="word" style={{ "--i": i } as React.CSSProperties} aria-hidden="true">
+              {w}
+            </span>
+          </Fragment>
+        ))}
       </h1>
       <p className="body mt-3">
         {o.intro.im} <b>{site.role}</b> {o.intro.at}{" "}
@@ -172,7 +185,6 @@ export function OneExperience() {
           </li>
         ))}
       </ul>
-      <p className="body mt-5">{o.about.paragraphs[1]}</p>
     </section>
   );
 }
@@ -230,50 +242,19 @@ export function OneProof() {
   );
 }
 
-const NOTE_ICON: Record<string, LucideIcon> = { tool: Wrench, ops: Sparkles, hire: Users };
-
-export function OneNotes() {
-  // things I built or shipped; wins and roles already appear above, so they are left out here
-  const notes = journeyPage.entries.filter((e) => e.kind === "tool" || e.kind === "ops" || e.kind === "hire").slice(0, o.notes.count);
-  return (
-    <section id="notes" aria-labelledby="notes-title" className="col sec">
-      <Head id="notes" label={o.notes.label} more={o.notes.more} />
-      <ol className="space-y-1">
-        {notes.map((n, i) => {
-          const Icon = NOTE_ICON[n.kind] ?? Wrench;
-          return (
-            <li key={n.title} className="note-row">
-              <span className={`note-icon grad-${(i % 6) + 1}`} aria-hidden="true">
-                <Icon className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[13px] tnum text-muted">
-                  {n.year} · {n.org}
-                </span>
-                <span className="block text-[15px] font-medium text-text">{n.title}</span>
-                <span className="mt-0.5 block text-[14px] text-muted">{n.text}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-
-/** A small mark for each tool: a glyph on its own colour. */
-const TOOL_MARK: Record<string, { glyph: string; bg: string; fg?: string }> = {
-  Claude: { glyph: "✳", bg: "#d97757" },
-  Devin: { glyph: "D", bg: "#1f6feb" },
-  Vercel: { glyph: "▲", bg: "#111113" },
-  GitHub: { glyph: "GH", bg: "#24292f" },
-  "Next.js": { glyph: "N", bg: "#000000" },
-  React: { glyph: "⚛", bg: "#20232a", fg: "#61dafb" },
-  TypeScript: { glyph: "TS", bg: "#3178c6" },
-  Slack: { glyph: "#", bg: "#4a154b" },
-  Gem: { glyph: "◆", bg: "#7c5cff" },
-  Wellfound: { glyph: "W", bg: "#ec4a4a" },
-  Calamari: { glyph: "C", bg: "#0e9f6e" },
+/** Each tool gets a fitting icon in its own colour. */
+const TOOL_MARK: Record<string, { icon: LucideIcon; c: string }> = {
+  Claude: { icon: Sparkles, c: "#d97757" },
+  Devin: { icon: Bot, c: "#1f6feb" },
+  Vercel: { icon: Triangle, c: "#52525b" },
+  GitHub: { icon: Github, c: "#24292f" },
+  "Next.js": { icon: Layers, c: "#3f3f46" },
+  React: { icon: Atom, c: "#0891b2" },
+  TypeScript: { icon: FileCode2, c: "#3178c6" },
+  Slack: { icon: Slack, c: "#611f69" },
+  Gem: { icon: Gem, c: "#7c5cff" },
+  Wellfound: { icon: Rocket, c: "#ec4a4a" },
+  Calamari: { icon: CalendarDays, c: "#0e9f6e" },
 };
 
 export function OneStack() {
@@ -287,12 +268,10 @@ export function OneStack() {
             <h3 className="corner-label mb-2">{g.title}</h3>
             <ul className="space-y-2">
               {g.items.map((t) => {
-                const m = TOOL_MARK[t.name];
+                const m = TOOL_MARK[t.name] ?? { icon: Sparkles, c: "#71717a" };
                 return (
                   <li key={t.name} className="stack-item flex items-center gap-3">
-                    <span className="tool-mark" style={{ background: m?.bg, color: m?.fg ?? "#fff", fontSize: m && m.glyph.length === 1 ? 16 : undefined }} aria-hidden="true">
-                      {m?.glyph ?? t.name[0]}
-                    </span>
+                    <ToneTile icon={m.icon} c={m.c} />
                     <span className="min-w-0 leading-tight">
                       <span className="block text-[15px] font-medium text-text">{t.name}</span>
                       <span className="block text-[13px] text-muted">{t.note}</span>
@@ -308,30 +287,13 @@ export function OneStack() {
   );
 }
 
-const LIFE_EMOJI: Record<string, string> = { run: "🏃", bolt: "💪", ball: "🏀", music: "🎸", chef: "🍳", book: "📚", globe: "🌍" };
-
+/** Ollie on his own: every tap shows the next mood. My interests live on the Say hello page. */
 export function OneCorner() {
   return (
-    <section aria-label={o.corner.life.label} className="col sec dot-grid">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <section aria-label={o.corner.ollie.title} className="col sec dot-grid">
+      <div className="corner-row">
         <OllieCard />
-        <div className="corner-card">
-          <span className="corner-art grad-5 text-[30px]" aria-hidden="true">
-            <span className="wiggle -rotate-6">🏃</span>
-            <span className="wiggle wiggle-2 rotate-6">🎸</span>
-          </span>
-          <span className="min-w-0">
-            <span className="corner-label">{o.corner.life.label}</span>
-            <span className="block text-[15px] font-medium text-text">{o.corner.life.title}</span>
-            <ul className="mt-1.5 flex flex-wrap gap-1">
-              {life.items.map((l) => (
-                <li key={l.label} className="life-chip">
-                  <span aria-hidden="true">{LIFE_EMOJI[l.icon] ?? "•"}</span> {l.label}
-                </li>
-              ))}
-            </ul>
-          </span>
-        </div>
+        <ThrowPencil />
       </div>
     </section>
   );

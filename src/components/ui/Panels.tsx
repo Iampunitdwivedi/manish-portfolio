@@ -86,14 +86,14 @@ export function CandidateBoard({ live = false }: { live?: boolean }) {
         <div className="grid flex-1 grid-cols-5 gap-2 p-3 sm:gap-3 sm:p-4" aria-hidden="true">
           {b.columns.map((col, i) => (
             <div key={col} className="min-w-0">
-              <p className="flex items-center gap-1.5 truncate pb-2 text-[11px] font-medium text-muted sm:text-[12px]">
+              <p className="flex items-center gap-1.5 truncate pb-2 text-[12px] font-medium text-muted">
                 <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${i === LAST ? "bg-ok" : "bg-faint"}`} />
                 {col}
               </p>
               <div className="space-y-2">
                 {cols[i].map((c) => (
-                  <div key={c} className={`board-card flex items-center gap-2 rounded-lg border border-hairline bg-surface p-2 ${moved === c ? "is-new" : ""}`}>
-                    <span className="stage-avatar h-6 w-6 text-[10px]">{c}</span>
+                  <div key={c} className={`stage-card flex items-center gap-2 rounded-lg border border-hairline bg-surface p-2 ${moved === c ? "is-new" : ""}`}>
+                    <span className="stage-avatar h-6 w-6 text-[12px]">{c}</span>
                     <span className="hidden h-1.5 flex-1 rounded-full bg-hairline md:block" />
                   </div>
                 ))}
@@ -106,7 +106,7 @@ export function CandidateBoard({ live = false }: { live?: boolean }) {
           <ul className="space-y-2">
             {activity.map((a, i) => (
               <li key={a.who + a.when + i} className="flex items-center gap-3 text-[13px] text-muted">
-                <span className="stage-avatar h-5 w-5 text-[9px]">{a.who}</span>
+                <span className="stage-avatar h-6 w-6 text-[12px]">{a.who}</span>
                 <span className="flex-1 truncate">{a.text}</span>
                 <span className="font-mono tnum">{a.when}</span>
               </li>
@@ -132,7 +132,7 @@ export function SourcingPanel() {
           {s.strings.map((x) => (
             <div key={x.network} className="rounded-lg border border-hairline bg-surface p-3">
               <p className="text-[12px] text-ember">{x.network}</p>
-              <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-muted">{x.text}</p>
+              <p className="mt-1 break-words font-mono text-[12px] leading-relaxed text-muted">{x.text}</p>
             </div>
           ))}
         </div>
@@ -149,7 +149,7 @@ export function TrialPanel() {
       <ul className="flex-1 divide-y divide-hairline" aria-hidden="true">
         {t.rows.map((r) => (
           <li key={r.who} className="flex items-center gap-3 px-4 py-3">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[10px] text-text">{r.who}</span>
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[12px] text-text">{r.who}</span>
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] text-text">
                 {t.dayLabel} <span className="font-mono tnum">{r.day}</span> {t.ofLabel} <span className="font-mono tnum">{r.total}</span>
@@ -221,7 +221,7 @@ export function BooleanPanel() {
           {x.strings.map((s) => (
             <li key={s.target} className="rounded-lg border border-hairline bg-surface p-3">
               <p className="text-[12px] font-medium text-text">{s.target}</p>
-              <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-muted">{s.text}</p>
+              <p className="mt-1 break-words font-mono text-[12px] leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ul>

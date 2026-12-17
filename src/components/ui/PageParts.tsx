@@ -27,7 +27,7 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
         </div>
         {art ?? (
           <div className="page-avatar" aria-hidden="true">
-            <Image src="/avatar-face.jpg" alt="" width={144} height={144} loading="eager" className="page-avatar-img" />
+            <Image src="/avatar-full.jpg" alt="" width={168} height={168} loading="eager" className="page-avatar-img" />
             <span className="hand-note page-avatar-note">{pageAvatar.notes[crumb] ?? pageAvatar.fallback}</span>
           </div>
         )}

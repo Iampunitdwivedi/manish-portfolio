@@ -35,7 +35,9 @@ One site, built from the home page: a single reading column that is easy to skim
 ### Little touches
 
 - 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms. In the closing "Say hello", a light dashed trail draws itself once.
-- 🧑‍🎨 **My cartoon everywhere.** It flips over on Home and sits as a tilted sticker with a handwritten note in every inner page header.
+- 🧑‍🎨 **My cartoon everywhere.** Peelable stickers on Home, and the full cartoon as a tilted sticker with a handwritten note in every inner page header.
+- 🔊 **Sound and snow.** Optional soft click sounds and falling snow, from the right rail or the dock's gear.
+- 🔁 **Section titles roll** to a second copy when you hover a section.
 - 🦉 **Ollie.** See [Mascots](#mascots).
 - ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
@@ -46,7 +48,7 @@ One site, built from the home page: a single reading column that is easy to skim
 
 | Page | In one line |
 |---|---|
-| [Home](#home-page) | Who I am, the work, proof, notes, stack and "Let's build your team?" |
+| [Home](#home-page) | Who I am, the work, proof, stack, Ollie and "Let's build your team?" |
 | [`/journey`](#journey-page) | Companies, a filterable changelog, off-sites, teams, countries and education |
 | [`/built`](#built-page) | Every tool I've built, on a drag-around board and a clean list |
 | [`/approach`](#approach-page) | Five rules I hire by, the automations behind them and how I work |
@@ -100,16 +102,15 @@ The base for every page: one column between dashed guide lines, Newsreader title
 
 - **Dock.** The site's navigation floats at the bottom centre: Home, Journey, Built, Approach, Praise and Say hello. Below 1280px it also holds search (⌘K) and the theme switch, and below 768px it shows the current page and a **Menu** that opens upwards.
 - **Status pill.** A thin pill at the top cycles through what I am doing now, and slides away once you scroll, so it never covers text.
-- **Side rails (1280px up, every page).** Left: "Open to a chat", what I'm doing now, the quick facts, Gurugram with its coordinates and my local time. Right: theme, search and Follow me links (LinkedIn, GitHub, email).
-- **Hero.** My cartoon on a card that tilts gently on hover (tap to turn it over and find Ollie), my name, what I do with the Fireflies.ai logo inline, one line of background, and how to reach me.
+- **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search, **Sound** (soft clicks) and **Snow** (seasonal flakes), both off until switched on, then Follow me links. Below 1280px the same settings sit behind a gear in the dock.
+- **Hero.** Two cartoon stickers: my face in front and the full me behind. Drag either one to peel it off and carry it anywhere; tap to turn it over (Ollie hides behind my face). My name rises in word by word, then what I do with the Fireflies.ai logo inline and how to reach me.
 - **Work.** A sideways row of six pastel picture cards, each with a live preview of the tool, arrows and a handwritten "scroll sideways". **See all 22 tools** links to Built.
 - **Experience.** Company icon, company, role, a dotted leader and the years, newest first. On phones the role sits under the company.
 - **Proof.** The three numbers with their sources, the Kind words row with coloured initials and a handwritten thank-you on each card, and the company logos gliding past on a slow strip that pauses under your pointer.
-- **Notes.** The five latest things I built or shipped, from the Journey changelog.
 - **Stack.** Build (Claude, Devin), Ship (Vercel, GitHub, Next.js, React, TypeScript) and Run (Slack, Gem, Wellfound, Calamari), each with its own coloured mark that tilts on hover. Edit `onePage.stack` in `src/content.ts`.
-- **Ollie and Off the clock.** On a dotted backdrop: Ollie (every tap shows the next of his 12 moods) and my interests as emoji chips that wiggle on hover.
+- **Ollie and the pencil.** On a dotted backdrop: Ollie (every tap shows the next of his 12 moods) and a pencil you can throw: drag it and let go, and it slides, spins and bounces off the edges. My interests live on the Say hello page.
 - **Closing.** A taped sticky note, a big "LET'S BUILD YOUR [cartoon] TEAM? ↳ SAY HELLO", a dashed paper-plane trail, my email with a copy button and my signature.
-- **Footer.** A dashed line, my avatar with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
+- **Footer.** One row of links, then © and the ⌘K hint. My name, role, city and time are not repeated here.
 
 **To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections and the shared chrome (`SiteChrome`) are in `src/components/one/Sections.tsx`; the photo card, Ollie card, status pill and rails are in `src/components/one/Client.tsx`; the arrow rows are in `src/components/one/Carousel.tsx`; and the dock is in `src/components/ui/Dock.tsx`.
 
