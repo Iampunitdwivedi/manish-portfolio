@@ -1,40 +1,61 @@
+<div align="center">
+
 # manish-portfolio
 
-Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflies.ai. It covers hiring, people ops and the tools I build for my team.
+**Manish Shekhawat** · Head of Recruiting & Culture at Fireflies.ai<br>
+Hiring, people ops and the tools I build for my team, in one calm site.
 
-**Live site: [manish-portfolio-sepia.vercel.app](https://manish-portfolio-sepia.vercel.app)**
+[![Live site](https://img.shields.io/badge/Live%20site-Open-D2361F?style=flat-square&logo=vercel&logoColor=white)](https://manish-portfolio-sepia.vercel.app)
+![Next.js](https://img.shields.io/badge/Next.js-15-111113?style=flat-square&logo=nextdotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-111113?style=flat-square&logo=tailwindcss&logoColor=white)
+![Privacy check](https://img.shields.io/badge/Privacy%20check-in%20every%20build-111113?style=flat-square)
 
-## Design: calm, clean, easy to scan
+[Design](#design) · [Pages](#pages) · [Home](#home-page) · [Journey](#journey-page) · [Built](#built-page) · [Approach](#approach-page) · [Praise](#praise-page) · [Mascots](#mascots) · [Editing](#change-the-words) · [Privacy](#privacy-check)
+
+</div>
+
+---
+
+## Design
 
 One site, built from the home page: a single reading column, quiet colour and very little motion, so anyone can skim any page in seconds.
 
-- **One layout everywhere.** Every page (Home, Journey, Built, Approach, Praise, Say hello and the 404) uses the same 640px column (about 592px of content) between dashed side lines, the same side rails, dashed dividers between sections, the same dock and the same footer. Inner grids are one or two columns, never more.
-- **Type.** Page titles in Newsreader 36px, section headings in Newsreader 20px, card titles in Geist 15px medium, body in Geist 16px with 1.6 line height, secondary text 14px, and nothing under 12px. Geist Mono only for small labels. Headings in sentence case.
-- **Colour.** Background `#FCFCFC`, text `#111113`, secondary `#5F5F68` and one accent, `#D2361F`. Green is used only for the "Open to a chat" dot. No pastel gradients or glows: a single soft off-white tile sits behind visuals.
-- **Spacing and cards.** An 8px scale: 48px above and below every section, 24px between a heading and its content. One card style: a 1px light border, 12px radius, 16px padding and no resting shadow. Cards in the same row are the same height.
-- **Company icons.** Every company mark sits in the same 32px white container with a 1px border and 8px radius, the official logo file centred at about 20px. EdTech (stealth) shows a lock and Astra HR Services a briefcase, never letters. On phones the role drops onto a second line under the company.
-- **Quiet chrome.** The status pill at the top stays still and slides away once you scroll. The dock never covers the end of a page. From 1280px, theme and search live in the right rail and the dock shows page links only. Below that they stay in the dock.
-- **Less noise.** At most one handwritten note per screen, and "Open to a chat" shows once per screen. The Work and Kind words rows show a clean partial next card with visible arrows and a soft fade instead of a cut word.
-- **Site mark.** The "M" squircle is the favicon, home-screen icon and share-image mark, in the accent `#d2361f` with a white M.
-- **Light first, dark too.** New visitors get the light theme; the theme button or the ⌘K menu switches to dark, and the choice is remembered.
-- **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Motion.** Content fades in once with an 8px rise over 300ms and never stays faded. Nothing loops except Pebble's breathing. The candidate board moves one card the first time you see it, then rests. With "reduce motion" on, every animation is off.
-- **Signature: the paper plane.** Click an email link or copy my email (the button or **C**) and a line-style paper plane in the accent flies a short curve from the button and fades in about 700ms. If Pebble is on screen, Pebble watches it go. In the closing "Say hello", a light dashed trail draws itself once as it scrolls into view.
-- **Tap targets** are at least 40px, text passes WCAG AA in both themes, and nothing scrolls sideways at 375px.
+### At a glance
+
+| | |
+|---|---|
+| **Layout** | Every page uses one 640px column (about 592px of content) between dashed side lines, with the same rails, dividers, dock and footer. Inner grids are one or two columns. |
+| **Type** | Newsreader 36px page titles and 20px section headings. Geist 15px medium card titles, 16px body (1.6 line height) and 14px secondary text. Geist Mono for small labels only. Nothing under 12px, headings in sentence case. |
+| **Colour** | Background `#FCFCFC`, text `#111113`, secondary `#5F5F68`, one accent `#D2361F`. Green only for the "Open to a chat" dot. One soft off-white tile behind visuals; no gradients or glows. |
+| **Spacing** | An 8px scale: 48px above and below every section, 24px between a heading and its content. |
+| **Cards** | 1px light border, 12px radius, 16px padding, no resting shadow, equal heights in a row. |
+| **Motion** | Content fades in once with an 8px rise over 300ms. Nothing loops except Pebble's breathing. Reduced motion turns everything off. |
+| **Access** | Tap targets of at least 40px, WCAG AA text in both themes, and no sideways scroll at 375px. |
+
+### Little touches
+
+- 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms. In the closing "Say hello", a light dashed trail draws itself once.
+- 🪨 **Pebble and Ollie.** Two mascots, one place each. See [Mascots](#mascots).
+- ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
+- 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
+- 🔇 **Less noise.** At most one handwritten note and one "Open to a chat" per screen. Sideways rows end in a partial card with arrows, never a cut word.
+- 🅼 **Site mark.** The "M" squircle in the accent is the favicon, home-screen icon and share-image mark.
 
 ### Pages
 
-| Page | What's on it |
+| Page | In one line |
 |---|---|
-| Home | Hero with my cartoon, six work cards, experience, proof (numbers, quotes, logos), notes, stack, Ollie and Off the clock, and the closing "Let's build your team? Say hello". More in [Home page](#home-page) below |
-| `/journey` | Jump chips, the company list with expandable roles, a changelog with one compact filter row, off-sites, teams, countries and education |
-| `/built` | One filter bar, a "Play with the board" toggle, the free tools, four product previews and a clean two-column list of every other tool |
-| `/approach` | Jump chips, five rules as a numbered list, automations in two columns and how I work as a numbered list |
-| `/praise` | Jump chips, awards and recommendations in two columns, earlier wins and certifications as compact rows |
-| `/hello` | The email card first (press C to copy), LinkedIn and GitHub below, and Off the clock as small chips |
+| [Home](#home-page) | Who I am, the work, proof, notes, stack and "Let's build your team?" |
+| [`/journey`](#journey-page) | Companies, a filterable changelog, off-sites, teams, countries and education |
+| [`/built`](#built-page) | Every tool I've built, with an optional drag-around board |
+| [`/approach`](#approach-page) | Five rules I hire by, the automations behind them and how I work |
+| [`/praise`](#praise-page) | Awards, recommendations, earlier wins and certifications |
+| `/hello` | Email first (press C to copy), then LinkedIn, GitHub and Off the clock |
 | 404 | A short note, a button home and links to every page |
 
 `/impact` redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
+
+---
 
 ## Bots I've built
 
@@ -50,6 +71,8 @@ These are the people-ops and hiring automations I built for my team. They're lis
 | **Gmail priority bots** | Every two hours on weekdays, labels new mail P1, P2 or P3 and tags candidate fit. It drafts replies for P1 and P2 mail and pings me on Slack only for P1. Auto-send is off. | Running weekdays |
 
 **Planned:** a proper architecture for these, starting with a standalone Slack app for referrals screening. It won't be deployed until that architecture is designed and built.
+
+---
 
 ## Colours
 
@@ -67,6 +90,8 @@ All colours are tokens at the top of `src/app/globals.css`, one set for dark and
 | `--ok` | `#4ade80` | `#16a34a` | The "Open to a chat" dot only |
 
 Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the stylesheet on purpose, so nothing turns colourful again by accident.
+
+---
 
 ## Home page
 
@@ -146,6 +171,8 @@ Headings line up with the column edge.
 
 **To change it** (all in `src/content.ts`): awards are `recognition.awards` (`featured: true` makes a card; school ones are those whose `org` is in `praisePage.schoolOrgs`); recommendations are `recommendations.items` (the first is the spotlight); certifications are `recognition.certifications`.
 
+---
+
 ## Change the words
 
 Every piece of text is in **`src/content.ts`**. Open it, change a sentence and save. You never need to touch the design files.
@@ -168,6 +195,8 @@ Colours, spacing, type and motion are the tokens at the top of `src/app/globals.
 npm install      # once
 npm run dev      # then open http://localhost:3000
 ```
+
+---
 
 ## Privacy check
 
