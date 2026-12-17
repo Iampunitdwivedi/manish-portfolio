@@ -5,12 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navCta, navItems, site, ui } from "@/content";
+import { navItems, site, ui } from "@/content";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
 
-/** Sticky, 64px. The background blurs in after 8px of scroll. Below lg, the pages sit in a small menu. */
+/** Sticky, 64px: my name on the left, four plain links to the home sections, search and the theme switch. Below 768px the links sit in a small menu. */
 export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +42,7 @@ export function Nav() {
     const onClick = (e: MouseEvent) => {
       if (!headerRef.current?.contains(e.target as Node)) close(false);
     };
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 768px)");
     const onWide = () => wide.matches && close(false);
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onClick);
@@ -62,15 +62,13 @@ export function Nav() {
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
         </Link>
 
-        <ul className="hidden items-center lg:flex">
+        <ul className="hidden items-center md:flex">
           {navItems.map((n) => {
-            const active = pathname === n.href;
             return (
               <li key={n.href}>
                 <Link
                   href={n.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-11 items-center px-3 text-[14px] transition-colors duration-150 ${active ? "text-text" : "text-muted hover:text-text"}`}
+                  className="inline-flex h-11 items-center px-3 text-[14px] text-muted transition-colors duration-150 hover:text-text"
                 >
                   {n.label}
                 </Link>
@@ -93,12 +91,6 @@ export function Nav() {
           </kbd>
         </button>
         <ThemeToggle />
-        <Link
-          href={navCta.href}
-          className="btn-gloss relative ml-2 hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] after:absolute after:-inset-y-1 after:inset-x-0 after:content-[''] sm:inline-flex"
-        >
-          {navCta.label}
-        </Link>
         <button
           ref={buttonRef}
           type="button"
@@ -106,27 +98,25 @@ export function Nav() {
           aria-expanded={menu}
           aria-controls="mobile-menu"
           aria-label={menu ? ui.menuClose : ui.menuOpen}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:text-text lg:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:text-text md:hidden"
         >
           {menu ? <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" /> : <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />}
         </button>
       </nav>
 
       {menu && (
-        <div id="mobile-menu" className="menu-sheet container-x pb-4 lg:hidden">
+        <div id="mobile-menu" className="menu-sheet container-x pb-4 md:hidden">
           <div className="window p-2">
             <p className="t-label px-3 pb-1 pt-2">{ui.menuLabel}</p>
             <ul>
               {navItems.map((n, i) => {
-                const active = pathname === n.href;
                 return (
                   <li key={n.href}>
                     <Link
                       ref={i === 0 ? firstLinkRef : undefined}
                       href={n.href}
                       onClick={() => setMenu(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={`press group flex min-h-12 items-center justify-between rounded-lg px-3 text-[16px] transition-colors duration-150 ${active ? "bg-hairline text-text" : "text-muted hover:bg-hairline hover:text-text"}`}
+                      className="press group flex min-h-12 items-center justify-between rounded-lg px-3 text-[16px] text-muted transition-colors duration-150 hover:bg-hairline hover:text-text"
                     >
                       {n.label}
                       <ArrowRight className="h-4 w-4 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
@@ -135,9 +125,6 @@ export function Nav() {
                 );
               })}
             </ul>
-            <Link href={navCta.href} onClick={() => setMenu(false)} className="btn-gloss mt-2 flex h-12 w-full text-[15px]">
-              {navCta.label}
-            </Link>
           </div>
         </div>
       )}

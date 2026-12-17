@@ -1,20 +1,15 @@
-import { BuiltPreview } from "@/components/home/BuiltPreview";
-import { Closing } from "@/components/home/Closing";
-import { Hero } from "@/components/home/Hero";
-import { JourneyPreview } from "@/components/home/JourneyPreview";
-import { KindWords } from "@/components/home/KindWords";
-import { Proof } from "@/components/home/Proof";
+import { OneAbout, OneContact, OneHero, OneNotes, OneProof, OneWork } from "@/components/one/Sections";
 
-/** One idea per screen: hero, proof, journey, built, kind words, closing. */
+/** One calm page: who I am, the work, the proof, about, recent notes and how to reach me. */
 export default function Home() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <Hero />
-      <Proof />
-      <JourneyPreview />
-      <BuiltPreview />
-      <KindWords />
-      <Closing />
+      <OneHero />
+      <OneWork />
+      <OneProof />
+      <OneAbout />
+      <OneNotes />
+      <OneContact />
     </main>
   );
 }

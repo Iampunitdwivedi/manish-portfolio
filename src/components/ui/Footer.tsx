@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { footer, ui } from "@/content";
+import { LocalTime } from "./LocalTime";
 import { FooterOllie } from "./OllieCompanion";
 
 const external = (href: string) => /^https?:\/\//.test(href);
@@ -41,7 +42,7 @@ export function Footer() {
       <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-hairline py-4">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 t-small text-muted">
           <span>
-            © {new Date().getFullYear()} · {footer.place}
+            © {new Date().getFullYear()} · {footer.place} · <LocalTime /> {footer.timeSuffix}
           </span>
           <span className="hidden items-center gap-1.5 md:inline-flex">
             <kbd className="keycap">⌘K</kbd> {footer.searchHint}

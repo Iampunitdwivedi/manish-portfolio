@@ -287,23 +287,90 @@ export const ui = {
 };
 
 /** Top bar, in order. `key` is the shortcut after pressing g. */
+/** The top bar: four plain links to the home page's sections. */
 export const navItems = [
+  { label: "Work", href: "/#work" },
+  { label: "Notes", href: "/#notes" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+/** The deeper pages, for the command menu (g then the key) and the footer. */
+export const pageLinks = [
   { label: "Journey", href: "/journey", key: "j" },
   { label: "Built", href: "/built", key: "b" },
   { label: "Approach", href: "/approach", key: "a" },
   { label: "Praise", href: "/praise", key: "p" },
+  { label: "Say hello", href: "/hello", key: "s" },
 ];
-export const navCta = { label: "Say hello", href: "/hello", key: "s" };
 
 /** Home sections, for the command menu. */
 export const homeSections = [
   { id: "top", label: "Home", key: "h", hint: "Back to the top" },
-  { id: "proof", label: "Proof", key: "i", hint: "Three numbers, with sources" },
-  { id: "journey-preview", label: "Journey", key: "e", hint: "2020 to 2026, newest first" },
-  { id: "built-preview", label: "Built", key: "t", hint: "Tools my team runs on" },
-  { id: "kind-words", label: "Kind words", key: "k", hint: "From people I've hired" },
-  { id: "contact", label: "Say hello", key: "c", hint: "Email, LinkedIn, GitHub" },
+  { id: "work", label: "Work", key: "w", hint: "Six tools my team runs on" },
+  { id: "proof", label: "Proof", key: "i", hint: "Three numbers, kind words and companies" },
+  { id: "about", label: "About", key: "o", hint: "Who I am, in two paragraphs" },
+  { id: "notes", label: "Notes", key: "n", hint: "Recent milestones, with dates" },
+  { id: "contact", label: "Contact", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
+
+/**
+ * The one-page home: hero, work, proof, about, notes, contact. Short and plain: no more than two lines per
+ * description. Numbers, quotes and milestones are pulled from the rest of this file, so they stay in sync.
+ */
+export const onePage = {
+  hero: {
+    line: "I build hiring engines: lean, global teams from the first hire, with AI agents doing the busywork.",
+    now: "Now: Head of Recruiting & Culture at Fireflies.ai, since 2020.",
+    cta: "Get in touch",
+  },
+  work: {
+    label: "Work",
+    idea: "Tools my team runs on, built with Claude and AI agents.",
+    /** Six image-led cards. `shot` picks the preview drawn in the card; `href` is where the card goes. */
+    items: [
+      { shot: "board", title: "Live candidate board", outcome: "A real-time board hiring managers check instead of asking for updates.", href: "/built" },
+      { shot: "xray", title: "X-Ray Finder", outcome: "One precise Google X-ray search across LinkedIn, GitHub, Dribbble and 13 more networks. Free.", href: "https://xray-finder.vercel.app" },
+      { shot: "sourcing", title: "Search-string builder", outcome: "A job description in, ready-to-use search strings for every network out.", href: "/built" },
+      { shot: "boolean", title: "Boolean Search Stringer", outcome: "Every Boolean string for a role at once, ready to open in Google, LinkedIn and GitHub. Free.", href: "https://boolean-search-stringer.vercel.app" },
+      { shot: "trial", title: "Trial tracker", outcome: "Every new-hire trial and its reviews, in one live view.", href: "/built" },
+      { shot: "payroll", title: "Live payroll tracker", outcome: "Flags pay, contract and invoice issues before payday.", href: "/built" },
+    ],
+    seeAll: { label: "See all 22 tools", href: "/built" },
+    openLabel: "Open",
+  },
+  proof: {
+    label: "Proof",
+    idea: "Measured, not claimed.",
+    logosLabel: "Hired for and alongside teams at",
+    more: { label: "More kind words and awards", href: "/praise" },
+  },
+  about: {
+    label: "About",
+    idea: "10+ years of hiring, one craft.",
+    paragraphs: [
+      "From closing senior engineers for India's top tech companies to building a global people function from its first hire.",
+      "At Fireflies.ai I lead recruiting, People Ops and culture for a fully remote team. I add tools before headcount, so most of what my team uses is built with Claude and AI agents.",
+    ],
+    /** The one small personal detail. */
+    detail: "Off the clock: endurance runner, home chef and hobbyist musician.",
+    links: [
+      { label: "Full journey", href: "/journey" },
+      { label: "How I work", href: "/approach" },
+    ],
+  },
+  notes: {
+    label: "Notes",
+    idea: "What I have built and shipped lately, newest first.",
+    count: 5,
+    more: { label: "Full changelog", href: "/journey#changelog" },
+  },
+  contact: {
+    label: "Contact",
+    line: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
+    copyHint: "to copy my email",
+    copied: "Email copied",
+  },
+};
 
 export const homeHero = {
   status: "Open to a chat",
@@ -440,6 +507,8 @@ export const footer = {
   backToTop: "Back to top",
   /** The bottom line names the city instead of repeating the name shown above it. */
   place: "Gurugram, India",
+  /** After the live clock in the footer. */
+  timeSuffix: "IST",
   searchHint: "to search",
 };
 
@@ -594,6 +663,22 @@ export const builtPage = {
 
 /** Fake, generic data for the product panels. */
 export const panels = {
+  xray: {
+    title: "X-Ray Finder",
+    queryLabel: "Google X-ray",
+    query: "site:linkedin.com/in (\"backend engineer\") (go OR rust) -jobs",
+    networksLabel: "Networks",
+    networks: ["LinkedIn", "GitHub", "Dribbble", "+13 more"],
+  },
+  boolean: {
+    title: "Boolean Search Stringer",
+    role: "Senior Backend Engineer",
+    strings: [
+      { target: "Google", text: "(\"backend\" OR \"platform\") AND (go OR golang)" },
+      { target: "LinkedIn", text: "\"software engineer\" AND (\"distributed systems\")" },
+      { target: "GitHub", text: "language:go followers:>50 location:remote" },
+    ],
+  },
   sourcing: {
     title: "Search-string builder",
     inLabel: "Job description",
@@ -744,10 +829,10 @@ export const ollie = {
   minimiseLabel: "Minimise Ollie",
   restoreLabel: "Show Ollie",
   sections: {
+    work: { mood: "excited", line: "All built with Claude." },
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
-    "journey-preview": { mood: "proud", line: "Ten years, six companies." },
-    "built-preview": { mood: "excited", line: "All built with Claude." },
-    "kind-words": { mood: "love", line: "People like working with him." },
+    about: { mood: "proud", line: "Ten years, six companies." },
+    notes: { mood: "curious", line: "Fresh from the changelog." },
     contact: { mood: "wink", line: "Email is the quickest way." },
   } as Record<string, { mood: string; line: string }>,
   pages: {
@@ -760,6 +845,7 @@ export const ollie = {
   reactions: [
     { mood: "happy", line: "Hoo-hoo!" },
     { mood: "excited", line: "Ooh, a click!" },
+    { mood: "love", line: "People like working with him." },
     { mood: "wink", line: "Psst… try ⌘K." },
     { mood: "love", line: "Aww, thank you." },
     { mood: "shocked", line: "Whoa!" },
