@@ -3951,3 +3951,68 @@ main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
     display: none;
   }
 }
+
+/* ===========================================================================
+   SAID ONCE. Numbers in three even boxes (no forced row alignment), the offer
+   history as one small chart, and a one-line footer.
+   =========================================================================== */
+.stat-grid {
+  grid-template-rows: none;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  grid-row: auto;
+}
+.history {
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 16px;
+}
+.history-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 12px;
+  margin-top: 12px;
+}
+.history-bars li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.history-bar {
+  width: 100%;
+  max-width: 56px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ember) 70%, #fff), var(--ember));
+  transform-origin: bottom;
+}
+.history-bars li:not(:last-child) .history-bar {
+  background: color-mix(in srgb, var(--ember) 22%, var(--surface));
+}
+.history-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.history-year {
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready .sec:not(.in) .history-bar {
+    transform: scaleY(0);
+  }
+  .history-bar {
+    transition: transform 600ms var(--ease);
+  }
+}
+.site-footer .footer-bottom {
+  border-top: 1px dashed var(--hairline-strong);
+  padding-top: 16px;
+}
