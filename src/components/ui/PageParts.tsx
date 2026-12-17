@@ -5,7 +5,7 @@ import { crumbs, upNext } from "@/content";
 /** Every subpage opens the same way: a quiet breadcrumb, one large headline and one line, on the plain canvas. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
-    <header className="container-x pb-12 pt-16 md:pb-16 md:pt-24">
+    <header className="container-x pb-8 pt-12 md:pb-10 md:pt-16">
       <div className={art ? "grid items-center gap-8 md:grid-cols-12" : ""}>
         <div className={art ? "md:col-span-8" : ""}>
           <nav aria-label="Breadcrumb">
@@ -21,8 +21,8 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
               </li>
             </ol>
           </nav>
-          <h1 className="t-h2 mt-6 max-w-[20ch]">{title}</h1>
-          <p className="measure mt-5 text-[17px] text-muted md:text-[18px]">{lead}</p>
+          <h1 className="t-h2 mt-5 max-w-[20ch]">{title}</h1>
+          <p className="measure mt-3 text-[17px] text-muted">{lead}</p>
         </div>
         {art && <div className="reveal mx-auto w-full max-w-[220px] md:col-span-4 md:max-w-[240px]">{art}</div>}
       </div>
@@ -34,11 +34,13 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
 export function BlockTitle({ id, title, lead, icon }: { id?: string; title: string; lead?: string; icon?: React.ReactNode }) {
   return (
     <div className={`reveal ${icon ? "flex items-start gap-3" : ""}`}>
-      {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
-      <h2 id={id} className="max-w-[40ch] text-[20px] font-semibold leading-[1.35] tracking-[-0.02em] md:text-[22px]">
-        {title}
-        {lead && <span className="font-normal text-muted"> {lead}</span>}
-      </h2>
+      {icon && <span className="mt-1 shrink-0">{icon}</span>}
+      <div>
+        <h2 id={id} className="t-section">
+          {title}
+        </h2>
+        {lead && <p className="measure mt-2 text-muted">{lead}</p>}
+      </div>
     </div>
   );
 }
