@@ -1,9 +1,9 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { closing, footer, ui } from "@/content";
+import { ArrowUp } from "lucide-react";
+import { footer } from "@/content";
 
 /**
- * Footer: one quiet line. The dock already lists every page and the hero and rail say who and where I am,
- * so the footer only adds © , my two profiles, the ⌘K hint and Back to top.
+ * Footer: one quiet line. The dock lists every page, the rail (or the phone menu) has my profiles, and the hero
+ * says who I am, so the footer only adds ©, the ⌘K hint and Back to top.
  */
 export function Footer() {
   return (
@@ -13,13 +13,6 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {footer.copyright}
           </span>
-          {closing.links.map((l) => (
-            <a key={l.id} href={l.href} target="_blank" rel="noopener noreferrer" className="footer-link">
-              {l.label}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sr-only">{ui.newTab}</span>
-            </a>
-          ))}
           <span className="hidden items-center gap-1.5 md:inline-flex">
             <kbd className="keycap">⌘K</kbd> {footer.searchHint}
           </span>

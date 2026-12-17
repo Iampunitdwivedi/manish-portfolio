@@ -27,10 +27,10 @@ One page template for every page, so the site reads as one place, and each thing
 | **Layout** | A 640px column (about 592px of content) between dashed side lines, with the same side rails, dashed dividers, bottom bar and footer on every page. |
 | **Template** | Page title (Newsreader 36px), one grey line, then sections: a Newsreader 20px heading and simple rows in one or two columns. No boxed card grids, breadcrumbs or count chips. |
 | **Type** | Body Geist 16px (1.6 line height), secondary 14px, row titles 15px medium, Geist Mono only for small labels. |
-| **Colour** | Text `#111113`, grey `#5F5F68`, one accent `#D2361F`. Green only for the "Open to a chat" dot. |
-| **Icons** | Real company logos in 32px white tiles (an outline icon where there is no logo). Every other icon is a grey Lucide outline, 18px, in the same 32px tile. |
+| **Colour** | Each page has its own soft background and main colour (links, active tab, hover and top pill), fading between pages: Home `#FFF5F1`/`#D2361F`, Journey `#F4F2FF`/`#534AB7`, Built `#EFFAF6`/`#0F6E56`, Approach `#FFF8E8`/`#925700`, Praise `#FFF1F7`/`#B0336A`, Say hello `#EFF6FF`/`#185FA5`. Cards stay white and text stays dark. |
+| **Icons** | Solid 32px tiles in the six page colours with white Lucide icons. No company logos: Fireflies.ai audio-lines, Pesto Tech code, OYO building, EdTech graduation-cap, Anzy users, Astra briefcase, Amazon package, Flipkart shopping-cart, Uber car, Swiggy utensils, Walmart Labs flask-conical, Myntra shirt, Visa credit-card. |
 | **Spacing** | An 8px scale: 48px per section, 24px between a heading and its rows. |
-| **Motion** | Sections fade in and rise 8px once (300ms). Rows shift 2px on hover. My avatar tilts 3° on hover. Reduced motion turns it all off. |
+| **Motion** | Sections fade in and rise 8px; numbers count up once; icon tiles bounce on row hover; experience rows appear one after another; the avatar gives one small tilt on load; the candidate board moves a card at a time; pages fade softly. Only the company and country strips loop. Reduced motion keeps everything still. |
 | **Access** | Tap targets of at least 40px, WCAG AA text in both themes, no sideways scroll at 375px. |
 
 ### Little touches
@@ -100,12 +100,16 @@ Short previews only; each links to the page that has the full story.
 
 - **Status pill.** "Hiring for Fireflies.ai" at the top; it slides away once you scroll.
 - **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search, Sound, Snow and Follow me links (LinkedIn, GitHub, email).
-- **Hero.** My cartoon (tilts 3° on hover), my name, what I do and one line of background.
+- **Hero.** My cartoon, my name, what I do, one line of background, and four counts: 6 companies, 11 teams built, 30+ countries, 22 tools.
 - **Work.** Three tools as previews: a picture, the name and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
-- **Proof.** The three numbers with their sources in three even boxes, a small chart of offer acceptance by year (66% in 2021 to 94% in 2026), three quotes, and the teams I've hired for as plain names.
-- **Closing.** "Let's build your [cartoon] team? Say hello" in Newsreader 32px, my email with a copy button and the press-**C** hint.
-- **Footer.** One quiet line: ©, LinkedIn, GitHub, the ⌘K hint and Back to top. The dock already lists every page.
+- **Proof.** The three numbers with their sources in three even boxes, a small chart of offer acceptance by year (66% in 2021 to 94% in 2026), three quotes, and and nothing else.
+- **Teams at.** All ten companies as icon + name chips on a slow loop that pauses on hover.
+- **Where I've hired.** Two rows of country flags moving in opposite directions, with a link to Journey.
+- **Teams I built from scratch.** Eleven colourful chips that pop in one by one.
+- **Off-sites.** Four small cards that lift on hover.
+- **Closing.** "Let's build your [cartoon] team? Say hello", my email with a copy button and the press-C hint.
+- **Footer.** One quiet line: ©, the ⌘K hint and Back to top. Pages are in the dock, and my profiles in the rail (or the phone menu).
 
 **To change it:** the words are `onePage` in `src/content.ts`; the sections are in `src/components/one/Sections.tsx`, and the status pill and rails in `src/components/one/Client.tsx`.
 

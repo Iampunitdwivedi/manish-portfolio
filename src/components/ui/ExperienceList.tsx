@@ -28,7 +28,7 @@ export function ExperienceList() {
         );
         return (
           <li key={w.org + w.years}>
-            {roles.length > 0 ? (
+            {roles.length > 1 ? (
               <details className="row-details">
                 <summary className="row">
                   {head}
@@ -55,9 +55,21 @@ export function ExperienceList() {
                 </div>
               </details>
             ) : (
-              <div className="row">
-                {head}
-                <span className="h-4 w-4" aria-hidden="true" />
+              <div className="row row-top">
+                <CompanyIcon org={w.org} />
+                <span className="min-w-0 flex-1">
+                  <span className="row-title">{w.org}</span>
+                  <span className="row-sub">{roles[0]?.title ?? w.role}</span>
+                  {roles[0] && <span className="mt-1 block text-[14px] text-muted">{roles[0].text}</span>}
+                  {w.url && (
+                    <a href={w.url} target="_blank" rel="noopener noreferrer" className="row-link">
+                      {site(w.url)}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="sr-only">{ui.newTab}</span>
+                    </a>
+                  )}
+                </span>
+                <span className="row-meta tnum">{w.years}</span>
               </div>
             )}
           </li>

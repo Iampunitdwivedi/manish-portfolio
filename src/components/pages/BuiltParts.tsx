@@ -49,7 +49,7 @@ export { iconFor };
 /** Each category has one icon. */
 const CATS: Record<BuiltCategory, typeof Kanban> = { Recruiting: Briefcase, Sourcing: Search, "People Ops": Users, Automation: Zap };
 /** Each category has one colour; its tools wear it. */
-const CAT_C: Record<BuiltCategory, string> = { Recruiting: "#2f6fec", Sourcing: "#0d9488", "People Ops": "#8b5cf6", Automation: "#e0901a" };
+const CAT_C: Record<BuiltCategory, string> = { Recruiting: "#534AB7", Sourcing: "#0F6E56", "People Ops": "#B0336A", Automation: "#925700" };
 /** Featured tools have no icon field; each takes the icon of what its preview shows. */
 const PANEL_ICON: Record<PanelKey, typeof Kanban> = { board: LayoutDashboard, sourcing: TextSearch, trial: Hourglass, payroll: Wallet };
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, "-");

@@ -4016,3 +4016,305 @@ main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
   border-top: 1px dashed var(--hairline-strong);
   padding-top: 16px;
 }
+
+/* ===========================================================================
+   LIVELY PAGES. Each page has its own soft background and main colour (links,
+   active tab, hover, top pill); colours fade between pages. Cards stay white,
+   text stays dark. Solid colour icon tiles with white glyphs. Strips loop,
+   chips pop in, off-site cards lift. Reduced motion keeps everything still.
+   =========================================================================== */
+:root[data-page="home"] { --canvas: #fff5f1; --ember: #d2361f; }
+:root[data-page="journey"] { --canvas: #f4f2ff; --ember: #534ab7; }
+:root[data-page="built"] { --canvas: #effaf6; --ember: #0f6e56; }
+:root[data-page="approach"] { --canvas: #fff8e8; --ember: #925700; }
+:root[data-page="praise"] { --canvas: #fff1f7; --ember: #b0336a; }
+:root[data-page="hello"] { --canvas: #eff6ff; --ember: #185fa5; }
+:root.dark[data-page="home"] { --canvas: #160c0a; --ember: #ff8a70; }
+:root.dark[data-page="journey"] { --canvas: #0f0d1a; --ember: #a9a2f0; }
+:root.dark[data-page="built"] { --canvas: #0a1411; --ember: #5fd3b3; }
+:root.dark[data-page="approach"] { --canvas: #15110a; --ember: #f0b75a; }
+:root.dark[data-page="praise"] { --canvas: #170c12; --ember: #f28fbc; }
+:root.dark[data-page="hello"] { --canvas: #0b1119; --ember: #7fb6ec; }
+body {
+  transition: background-color 500ms var(--ease);
+}
+.status-pill {
+  background: var(--ember);
+  color: #fff;
+  box-shadow: 0 6px 20px -8px var(--ember);
+}
+.dark .status-pill {
+  color: #0b0b0c;
+}
+.status-pill .now-dot {
+  background: currentColor;
+}
+.dock-link[aria-current="page"],
+.dock-menu-link[aria-current="page"] {
+  background: var(--ember);
+  color: #fff;
+}
+.dark .dock-link[aria-current="page"],
+.dark .dock-menu-link[aria-current="page"] {
+  color: #0b0b0c;
+}
+.footer-link:hover,
+.rail-row:hover,
+.rail-link:hover {
+  color: var(--ember);
+}
+.row-link,
+.u-link:hover,
+.closing-link:hover {
+  color: var(--ember);
+}
+.closing-link {
+  text-decoration-color: var(--ember);
+}
+
+/* solid colour tiles, white glyphs, no gradients */
+.tone-icon,
+.praise-icon,
+.co-solid,
+.dark .tone-icon,
+.dark .praise-icon,
+.dark .co-solid {
+  border: 0;
+  background: var(--c, var(--ember));
+  color: #fff;
+  box-shadow: none;
+}
+.co-solid {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.co-solid .co-glyph {
+  width: 18px;
+  height: 18px;
+}
+/* every page (Built keeps one colour per category) cycles its tiles through the six page colours */
+main:not([data-page="built"]) .rows > li:nth-child(6n + 1) :is(.tone-icon, .praise-icon) { --c: #d2361f !important; }
+main:not([data-page="built"]) .rows > li:nth-child(6n + 2) :is(.tone-icon, .praise-icon) { --c: #534ab7 !important; }
+main:not([data-page="built"]) .rows > li:nth-child(6n + 3) :is(.tone-icon, .praise-icon) { --c: #0f6e56 !important; }
+main:not([data-page="built"]) .rows > li:nth-child(6n + 4) :is(.tone-icon, .praise-icon) { --c: #925700 !important; }
+main:not([data-page="built"]) .rows > li:nth-child(6n + 5) :is(.tone-icon, .praise-icon) { --c: #b0336a !important; }
+main:not([data-page="built"]) .rows > li:nth-child(6n + 6) :is(.tone-icon, .praise-icon) { --c: #185fa5 !important; }
+main[data-page="built"] #stack .rows > li:nth-child(3n + 1) .tone-icon { --c: #534ab7 !important; }
+main[data-page="built"] #stack .rows > li:nth-child(3n + 2) .tone-icon { --c: #b0336a !important; }
+main[data-page="built"] #stack .rows > li:nth-child(3n + 3) .tone-icon { --c: #185fa5 !important; }
+main[data-page="journey"] #countries .tone-icon { --c: #534ab7 !important; }
+main[data-page="hello"] .big-email .tone-icon { --c: #185fa5 !important; }
+
+/* a gentle bounce when a row is hovered */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .row:hover .tone-icon,
+  .row:hover .praise-icon,
+  .row:hover .co-icon {
+    transform: none;
+    animation: tile-bounce 500ms var(--ease);
+  }
+  @keyframes tile-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-4px);
+    }
+    70% {
+      transform: translateY(1px);
+    }
+  }
+}
+
+/* hero: four counts under the intro; the avatar gives one small wave on load */
+.hero-counts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (min-width: 640px) {
+  .hero-counts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.hero-counts li {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 12px 14px;
+}
+.hero-count-n {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--ember);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-card {
+    animation: hello-tilt 1.1s var(--ease) 0.4s 1;
+  }
+  @keyframes hello-tilt {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-6deg);
+    }
+    50% {
+      transform: rotate(5deg);
+    }
+    75% {
+      transform: rotate(-2deg);
+    }
+  }
+}
+
+/* looping strips: companies, and two rows of countries in opposite directions */
+.marquee2 {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee2-track {
+  display: flex;
+  width: max-content;
+  gap: 8px;
+  padding-block: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee2-track {
+    animation: strip 45s linear infinite;
+  }
+  .marquee2.is-reverse .marquee2-track {
+    animation-direction: reverse;
+  }
+  .marquee2:hover .marquee2-track,
+  .marquee2:focus-within .marquee2-track {
+    animation-play-state: paused;
+  }
+  @keyframes strip {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee2 {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee2-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee2-copy {
+    display: none;
+  }
+}
+.chip-co,
+.chip-flag {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 4px 14px 4px 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+.chip-flag {
+  padding-left: 12px;
+}
+.chip-co .co-solid {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+}
+
+/* teams built: colourful chips that pop in one by one */
+.team-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team-chip {
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--c) 85%, #000);
+}
+.dark .team-chip {
+  background: color-mix(in srgb, var(--c) 22%, var(--surface));
+  color: color-mix(in srgb, var(--c) 45%, #fff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready main > .sec:not(.in) .team-chip {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  .team-chip {
+    transition: opacity 300ms var(--ease), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+}
+
+/* off-sites: four small cards that lift on hover */
+.offsite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .offsite-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.offsite-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 14px;
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .offsite-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -16px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* experience rows appear one after another */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready main > .sec:not(.in) .stagger {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .stagger {
+    transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+}
+
+/* the email never wraps on phones */
+.big-email .font-serif {
+  white-space: nowrap;
+  font-size: clamp(18px, 5.4vw, 32px);
+}
