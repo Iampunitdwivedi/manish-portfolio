@@ -7,7 +7,6 @@ import { LocalTime } from "../ui/LocalTime";
 import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
 import { ThemeToggle } from "../ui/ThemeToggle";
-import { PrefRows } from "./Playful";
 
 /** The thin status pill at the top: cycles through what I am doing now, and slides away once the reader scrolls. */
 export function NowPill() {
@@ -96,7 +95,6 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
               {mac ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
-          <PrefRows />
           <p className="rail-label">{o.rails.follow}</p>
           <ul>
             {links.map((l) => {
