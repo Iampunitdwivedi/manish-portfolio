@@ -1,9 +1,9 @@
 import { ArrowUpRight, AudioLines, Briefcase, ChevronDown, GraduationCap, Hotel, Rocket, UserSearch, type LucideIcon } from "lucide-react";
-import { experience as ex, journey, journeyPage as jp, ui, work } from "@/content";
+import Image from "next/image";
+import { companyLogos, experience as ex, journey, journeyPage as jp, ui, work } from "@/content";
 
-const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
 
-/** One icon per company, in the company's own colour, so every row matches the icon tiles on the other pages. */
+/** A neutral icon for a company with no logo on file. Companies with a logo show it, in its own colours. */
 const ICONS: Record<string, LucideIcon> = { mic: AudioLines, rocket: Rocket, hotel: Hotel, cap: GraduationCap, search: UserSearch, briefcase: Briefcase };
 const site = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
@@ -22,16 +22,23 @@ function SiteLink({ url }: { url: string }) {
     dropdown, so its row is the same height as the rest until it is opened. Native details/summary: works without JS. */
 export function ExperienceList({ className = "" }: { className?: string }) {
   return (
-    <ul className={`card divide-y divide-hairline overflow-hidden p-0! ${className}`}>
+    <ul className={`card exp-list divide-y divide-hairline overflow-hidden p-0! ${className}`}>
       {work.map((w) => {
         const roles = journey.roles.filter((r) => r.org === w.org);
         const Icon = ICONS[w.icon] ?? Briefcase;
+        const logo = companyLogos[w.org];
         const multi = roles.length > 1;
         const head = (
           <>
-            <span className="tone-icon h-10 w-10 shrink-0" style={tone(w.color)} aria-hidden="true">
-              <Icon className="h-5 w-5" strokeWidth={1.75} />
-            </span>
+            {logo ? (
+              <span className={`exp-mark logo-tile h-10 w-10 ${logo.full ? "" : "logo-tile-pad"}`} aria-hidden="true">
+                <Image src={logo.src} alt="" width={80} height={80} className="h-full w-full object-contain" />
+              </span>
+            ) : (
+              <span className="exp-mark tone-icon h-10 w-10" aria-hidden="true">
+                <Icon />
+              </span>
+            )}
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-[16px] font-semibold tracking-[-0.015em] text-text">{w.org}</span>
@@ -54,7 +61,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
           </span>
         );
         return (
-          <li key={w.org + w.years} className="company-row" style={tone(w.color)}>
+          <li key={w.org + w.years}>
             {multi ? (
               <details className="exp-details group">
                 {/* a link can't sit inside a summary, so the site link lives in the opened panel */}

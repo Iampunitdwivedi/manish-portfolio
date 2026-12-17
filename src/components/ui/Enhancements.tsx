@@ -17,6 +17,13 @@ export function Enhancements() {
       els.forEach((el) => el.classList.add("in"));
       return;
     }
+    // anything already on screen is marked shown before hiding is switched on, so nothing visible blinks out
+    const vh = window.innerHeight;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) el.classList.add("in");
+    }
+    document.documentElement.classList.add("reveal-ready");
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

@@ -21,9 +21,9 @@ export function CompanyWall() {
     );
   };
   return (
-    <div className="reveal mt-20 md:mt-28">
+    <div className="reveal mt-12 md:mt-14">
       <p className="t-label">{journey.logoRowTitle}</p>
-      <div className="marquee mt-6">
+      <div className="marquee mt-3">
         <ul className="marquee-track">
           {row.map((c) => item(c, false))}
           {/* a second copy makes the loop seamless; hidden from assistive tech */}

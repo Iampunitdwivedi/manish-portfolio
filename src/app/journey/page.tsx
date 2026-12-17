@@ -37,25 +37,25 @@ export default function JourneyPage() {
     <main id="main" tabIndex={-1} data-mood="blue" className="outline-none">
       <PageHeader crumb={jp.crumb} title={jp.title} lead={jp.lead} />
 
-      <section aria-label={jp.statsLabel} className="container-x pb-12 md:pb-14">
+      <section aria-label={jp.statsLabel} className="container-x pb-2">
         <JourneyStats />
       </section>
 
-      <section aria-labelledby="companies" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="companies" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="companies" title={jp.companiesTitle} lead={jp.companiesLead} />
         <div className="mt-6">
           <Experience />
         </div>
       </section>
 
-      <section aria-labelledby="changelog" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="changelog" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="changelog" title={jp.timelineTitle} lead={jp.timelineLead} />
         <div className="mt-6">
           <Changelog />
         </div>
       </section>
 
-      <section aria-labelledby="offsites" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="offsites" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="offsites" title={jp.offsitesTitle} />
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {jp.offsites.map((o, i) => {
@@ -75,7 +75,7 @@ export default function JourneyPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="teams" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="teams" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="teams" title={jp.teamsTitle} lead={jp.teamsLead} />
         <ul className="reveal mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {jp.teams.map((t) => {
@@ -97,7 +97,7 @@ export default function JourneyPage() {
         </div>
       </section>
 
-      <section aria-labelledby="education" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="education" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="education" title={jp.educationTitle} />
         <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-6">
           {journey.education.map((e, i) => {

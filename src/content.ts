@@ -367,6 +367,10 @@ export const builtPreview = {
       { who: "HW", text: "moved to Offer", when: "1h" },
       { who: "EB", text: "moved to Interview", when: "3h" },
     ],
+    /** The live board on Home: one card moves a stage every few seconds. */
+    movedLabel: "moved to",
+    justNow: "now",
+    liveLabel: "Live demo: one card moves a stage every few seconds. Hover to pause.",
   },
   tools: [
     { title: "Search-string builder", text: "A job description in, search strings out.", icon: "search" },
@@ -717,6 +721,8 @@ export const notFoundPage = {
 /** Ollie, the owl: what it says and how it feels in each part of the site. */
 export const ollie = {
   buttonLabel: "Ollie the owl. Click for a reaction",
+  minimiseLabel: "Minimise Ollie",
+  restoreLabel: "Show Ollie",
   sections: {
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
     "journey-preview": { mood: "proud", line: "Ten years, six companies." },
