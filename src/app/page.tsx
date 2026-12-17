@@ -1,14 +1,16 @@
-import { OneAbout, OneContact, OneHero, OneNotes, OneProof, OneWork } from "@/components/one/Sections";
+import { OneChrome, OneContact, OneCorner, OneExperience, OneHero, OneNotes, OneProof, OneWork } from "@/components/one/Sections";
 
-/** One calm page: who I am, the work, the proof, about, recent notes and how to reach me. */
+/** One page, like a well-kept notebook: who I am, the work, where I've been, proof, notes, a little fun and how to reach me. */
 export default function Home() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} className="relative outline-none">
+      <OneChrome />
       <OneHero />
       <OneWork />
+      <OneExperience />
       <OneProof />
-      <OneAbout />
       <OneNotes />
+      <OneCorner />
       <OneContact />
     </main>
   );

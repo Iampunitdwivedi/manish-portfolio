@@ -308,7 +308,7 @@ export const homeSections = [
   { id: "top", label: "Home", key: "h", hint: "Back to the top" },
   { id: "work", label: "Work", key: "w", hint: "Six tools my team runs on" },
   { id: "proof", label: "Proof", key: "i", hint: "Three numbers, kind words and companies" },
-  { id: "about", label: "About", key: "o", hint: "Who I am, in two paragraphs" },
+  { id: "about", label: "Experience", key: "o", hint: "Six companies, newest first" },
   { id: "notes", label: "Notes", key: "n", hint: "Recent milestones, with dates" },
   { id: "contact", label: "Contact", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
@@ -318,6 +318,48 @@ export const homeSections = [
  * description. Numbers, quotes and milestones are pulled from the rest of this file, so they stay in sync.
  */
 export const onePage = {
+  /** The thin status pill at the top of the home page; it cycles through these. */
+  now: ["Hiring for Fireflies.ai", "Building tools with Claude", "Open to a chat"],
+  /** Side rails on wide screens (1280px up). */
+  rails: {
+    status: "Open to a chat",
+    basedIn: "Based in",
+    place: "Gurugram, India",
+    coords: "28.46° N · 77.03° E",
+    localTime: "Local time",
+    theme: "Theme",
+    search: "Search",
+    follow: "Follow me",
+    email: "Email",
+  },
+  /** The photo card in the hero: my cartoon on the front, Ollie on the back. */
+  photo: {
+    alt: "Cartoon of Manish, smiling with his arms open",
+    label: "My cartoon. Tap to turn it over.",
+    back: "You found Ollie.",
+  },
+  intro: {
+    im: "I'm the",
+    at: "at",
+    since: "since 2020. I build",
+    key: "hiring engines",
+    rest: ": lean, global teams from the first hire, with AI agents doing the busywork.",
+    reach: "Want to work together? Reach me by",
+    email: "email",
+    or: "or on",
+  },
+  experience: { label: "Experience", more: { label: "Full journey", href: "/journey" } },
+  kind: { label: "Kind words", more: { label: "All recommendations", href: "/praise" } },
+  corner: {
+    ollie: { label: "Mascot", title: "Ollie the owl", hint: "Tap for a new mood", moods: "12 moods" },
+    life: { label: "Off the clock", title: "Runner, cook, musician" },
+  },
+  closing: {
+    lines: ["Let's build", "your", "team?"],
+    cta: "Say hello",
+    note: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
+  },
+  dock: { home: "Home", menu: "Menu" },
   hero: {
     line: "I build hiring engines: lean, global teams from the first hire, with AI agents doing the busywork.",
     now: "Now: Head of Recruiting & Culture at Fireflies.ai, since 2020.",

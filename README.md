@@ -9,11 +9,11 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 White space, plain type, one accent and quiet motion, so an executive can skim any page in seconds.
 
 - **Colour.** A white page in light mode (near-black in dark), near-black text, one grey for secondary text and one accent: the coral red. Green is used only for status (the "Open to a chat" dot, Joined on the candidate board, Done on payroll checks). Company logos keep their own colours; nothing else is colour-coded.
-- **Type.** Inter. Body 16px at 1.6 line height, section titles 24–28px, hero 68px on desktop and 44px on phones, and a reading width of about 640px.
+- **Type.** Geist for text and Newsreader (a serif, regular weight) for titles. Body 15–16px, section titles 20–24px, page titles 36–52px, and a reading width of about 600px.
 - **Spacing.** An 8px scale. Sections sit 72px apart on desktop and 48px on phones, with almost no divider lines.
 - **Surfaces.** One card style: white (or near-black) fill, a 1px light border and a 12px radius. A shadow appears only on hover, on things you can click.
 - **Icons.** One set (Lucide), one stroke width, the glyph always half its tile, in near-black (white in dark mode) on a white tile with a thin border.
-- **Footer.** Ollie with my name and role on the left (the name appears once; the top bar already has the avatar), the links in two labelled groups (Explore: Journey, Built, Approach, Praise; Connect: Say hello, LinkedIn, GitHub) so it never repeats the top bar, then a bottom line with the year and city, a ⌘K hint and Back to top.
+- **Footer.** Ollie with my name and role on the left (the name appears once), the links in two labelled groups (Explore: Journey, Built, Approach, Praise; Connect: Say hello, LinkedIn, GitHub) so it never repeats the dock, then a bottom line with the year and city, a ⌘K hint and Back to top.
 - **Site mark.** The "M" squircle is the favicon, home-screen icon and share-image mark, in the accent `#d2361f` with a white M. It no longer appears on the page itself.
 - **Light first, dark too.** New visitors get the light theme (a near-white `#fcfcfc` page); the theme button or the ⌘K menu switches to dark, and the choice is remembered.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
@@ -26,7 +26,7 @@ White space, plain type, one accent and quiet motion, so an executive can skim a
 
 | Page | What's on it |
 |---|---|
-| Home | One calm page: hero, six work cards, proof (numbers, quotes, logos), about, notes and contact. More in [Home page](#home-page) below |
+| Home | One notebook-style page: hero with my cartoon, six picture cards, experience, proof (numbers, quotes, logos), notes, fun cards and a big closing line. More in [Home page](#home-page) below |
 | `/journey` | Jump chips, the company timeline, a changelog with a year filter, off-sites, teams, countries and education |
 | `/built` | Filter chips with counts, the free tools, four product previews and every other tool by category |
 | `/approach` | Jump chips, five rules I hire by, the automations behind rule three and how I work |
@@ -70,24 +70,27 @@ Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the styl
 
 ## Home page
 
-One calm, fast page in a 680px reading column, built so a visitor knows who I am in five seconds. Three type sizes (40/56px, 16px, 14px) and two weights. Each section has a small label and one idea, and none is longer than a screen.
+A notebook-style page: one 592px column between dashed guide lines, small serif titles (Newsreader) over 15px body text (Geist), tight spacing and pastel picture tiles. A warm glow sits in the top corner.
 
-- **Top bar.** My name on the left; Work, Notes, About and Contact on the right (they jump to the sections below), then search (⌘K) and the theme switch. The deeper pages are in the ⌘K menu (`g j`, `g b`, `g a`, `g p`, `g s`) and the footer.
-- **Hero.** My name, one line on what I do, one line on what I'm doing now, and one button: **Get in touch**, the only accent-coloured button on the page.
-- **Work.** Six image-led cards: the live candidate board (one card moves a stage every few seconds and pauses on hover), the search-string builder, the trial and payroll trackers, and the two free tools. Each preview is drawn at 600px and scaled to fit its card. A link goes to all 22 tools. On phones the cards swipe sideways.
-- **Proof.** The three numbers with their sources, three short quotes and the moving logo strip, with a link to the Praise page.
-- **About.** Two short paragraphs, the three quick facts, one personal line, and links to the full journey and how I work.
-- **Notes.** The five latest things I built or shipped, with dates, from the Journey changelog. Wins and roles are left out because Proof and the hero already show them.
-- **Contact.** One line, my email, a copy button and LinkedIn and GitHub. Press **C** anywhere on the page to copy the email; a small toast says "Email copied".
+- **Dock.** The site's navigation is a small dark dock floating at the bottom centre: Home, Journey, Built, Approach, Praise and Say hello, then search (⌘K) and the theme switch. Below 768px it shows the current page and a **Menu** that opens upwards.
+- **Status pill.** A thin dark pill at the top cycles through what I'm doing now (still under reduced motion).
+- **Side rails (1280px up).** Left: "Open to a chat", the three quick facts, Gurugram with its coordinates and my local time. Right: theme, search and Follow me links (LinkedIn, GitHub, email).
+- **Hero.** My cartoon on a tilted card (tap to turn it over and find Ollie), my name, what I do with the Fireflies.ai logo inline, one line of background, and how to reach me.
+- **Work.** A sideways row of six pastel picture cards, each with a live preview of the tool and a name label, and one line under it. The row runs past the column on wide screens. **See all 22 tools** links to Built.
+- **Experience.** Logo, company, role, a dotted leader and the years, newest first, then one line on how I work.
+- **Proof.** The three numbers with their sources in a dashed box, three quote cards with coloured initials, and the logo strip.
+- **Notes.** The five latest things I built or shipped, each with a coloured icon, from the Journey changelog.
+- **Fun cards.** Ollie (every tap shows the next of his 12 moods) and Off the clock (emoji chips for running, music, cooking and more).
+- **Closing.** A big "Let's build your [cartoon] team? ↳ Say hello", then my email, a copy button and the press-**C** shortcut with its "Email copied" toast.
 - **Footer.** Ollie with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
 
-**To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections are in `src/components/one/Sections.tsx`.
+**To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections are in `src/components/one/Sections.tsx`, the photo card, Ollie card, status pill and rails in `src/components/one/Client.tsx`, and the dock in `src/components/ui/Dock.tsx`.
 
 ## Journey page
 
 - **Jump chips.** Companies, milestones, off-sites, teams built and countries hired in, each with its count. Each jumps to its section.
 - **Where I've worked.** One list with every company, role and date, joined by a thin timeline line. Fireflies.ai folds its five roles into a dropdown with a small ladder; the current role is lit. The same list sits on the home page (`src/components/ui/ExperienceList.tsx`) and works without JavaScript.
-- **Changelog.** Roles, wins, tools, hires and ops by year, each with its icon and a legend with counts. A floating year filter stays under the top bar; **All** opens on the latest three years and **Show earlier years** adds the rest.
+- **Changelog.** Roles, wins, tools, hires and ops by year, each with its icon and a legend with counts. A floating year filter stays at the top of the screen; **All** opens on the latest three years and **Show earlier years** adds the rest.
 - **Off-sites, teams, countries and education.** Plain cards and chips. The countries sit as flag pills in four region groups.
 
 ### Change it
