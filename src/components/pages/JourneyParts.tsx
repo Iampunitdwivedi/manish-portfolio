@@ -36,18 +36,14 @@ export function JourneyStats() {
     { href: "#countries", icon: Globe2, c: "#16a34a", n: journeyPreview.reachStat, label: jp.statCountries },
   ];
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {stats.map((s, i) => (
-        <li key={s.href} className={`reveal ${i === stats.length - 1 ? "max-sm:col-span-2" : ""}`} style={{ "--i": i } as React.CSSProperties}>
-          <a href={s.href} className="card lift press tone-top group flex h-full flex-col items-start gap-3 p-4!" style={tone(s.c)}>
-            <span className="flex w-full items-center justify-between gap-3">
-              <ToneTile icon={s.icon} c={s.c} size="lg" />
-              <ArrowDown className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-[26px] font-semibold leading-none tracking-[-0.03em] text-text tnum">{s.n}</span>
-              <span className="mt-1 block t-small leading-snug text-muted">{s.label}</span>
-            </span>
+    <ul className="scroll-fade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      {stats.map((s) => (
+        <li key={s.href} className="shrink-0">
+          <a href={s.href} className="filter-chip press group">
+            <s.icon className="h-4 w-4" aria-hidden="true" />
+            <span className="n">{s.n}</span>
+            {s.label}
+            <ArrowDown className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
           </a>
         </li>
       ))}

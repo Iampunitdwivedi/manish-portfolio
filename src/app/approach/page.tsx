@@ -78,24 +78,22 @@ export default function ApproachPage() {
     <main id="main" tabIndex={-1} data-mood="plum" className="outline-none">
       <PageHeader crumb={ap.crumb} title={ap.title} lead={ap.lead} />
 
-      <section aria-label={ap.statsLabel} className="container-x pb-10 md:pb-12">
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {stats.map((s, i) => (
-            <li key={s.href} className="reveal" style={{ "--i": i } as React.CSSProperties}>
-              <a href={s.href} className="card lift press tone-top group flex h-full items-center gap-4 p-4!" style={tone(s.c)}>
-                <ToneTile icon={s.icon} c={s.c} size="lg" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[26px] font-semibold leading-none tracking-[-0.03em] text-text tnum">{s.n}</span>
-                  <span className="mt-1 block t-small leading-snug text-muted">{s.label}</span>
-                </span>
-                <ArrowDown className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+      <section aria-label={ap.statsLabel} className="container-x pb-2">
+        <ul className="scroll-fade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {stats.map((s) => (
+            <li key={s.href} className="shrink-0">
+              <a href={s.href} className="filter-chip press group">
+                <s.icon className="h-4 w-4" aria-hidden="true" />
+                <span className="n">{s.n}</span>
+                {s.label}
+                <ArrowDown className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="rules" aria-label={ap.title} className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section id="rules" aria-label={ap.title} className="container-x scroll-mt-24 py-12 md:py-18">
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {ap.rules.map((r, i) => {
             const m = RULES[i] ?? NEUTRAL;
@@ -119,7 +117,7 @@ export default function ApproachPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="bots" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="bots" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="bots" title={ap.botsTitle} lead={ap.botsLead} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {ap.bots.map((b, i) => {
@@ -138,7 +136,7 @@ export default function ApproachPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="how" className="container-x scroll-mt-24 border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="how" className="container-x scroll-mt-24 py-12 md:py-18">
         <BlockTitle id="how" title={ap.howTitle} lead={ap.howLead} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {ap.how.map((h, i) => {

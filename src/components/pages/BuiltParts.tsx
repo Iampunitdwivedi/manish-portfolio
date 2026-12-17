@@ -33,7 +33,7 @@ import { builtPage as bp, ui, type BuiltCategory, type PanelKey } from "@/conten
 import { CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel } from "../ui/Panels";
 
 const panelFor: Record<PanelKey, () => React.ReactElement> = {
-  board: CandidateBoard,
+  board: () => <CandidateBoard />,
   sourcing: SourcingPanel,
   trial: TrialPanel,
   payroll: PayrollPanel,
@@ -114,7 +114,7 @@ export function BuiltBrowser() {
   }
   const count = (c: BuiltCategory | null) => [...bp.live, ...bp.featured, ...bp.more].filter((t) => !c || t.category === c).length;
   const linkCls =
-    "inline-flex h-11 items-center gap-1 rounded-lg border border-hairline bg-surface px-4 t-small text-text transition-colors duration-200 hover:border-(--c)";
+    "inline-flex h-11 items-center gap-1 rounded-lg border border-hairline bg-surface px-4 t-small text-text transition-colors duration-200 hover:border-hairline-strong";
 
   const filters: {
     key: BuiltCategory | null;
@@ -135,33 +135,19 @@ export function BuiltBrowser() {
 
   return (
     <>
-      {/* the filter: one colour-coded tile per category, with how many tools it holds */}
-      <div role="group" aria-label={bp.filterLabel} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {filters.map((f, i) => (
-          <div key={f.label} className={i === 0 ? "max-sm:col-span-2" : ""}>
-            <button
-              type="button"
-              aria-pressed={cat === f.key}
-              onClick={() => setCat(f.key)}
-              className="cat-tile card press tone-top flex h-full w-full flex-col items-start gap-3 p-4! text-left"
-              style={tone(f.c)}
-            >
-              {/* icon and count on top, then the name and one line about it */}
-              <span className="flex w-full items-center justify-between gap-3">
-                <Tile icon={f.icon} c={f.c} size="lg" />
-                <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-text tnum">{count(f.key)}</span>
-              </span>
-              <span className="block">
-                <span className="block text-[15px] font-semibold tracking-[-0.01em] text-text">{f.label}</span>
-                {f.note && <span className="mt-0.5 block text-[13px] leading-snug text-muted">{f.note}</span>}
-              </span>
-            </button>
-          </div>
+      {/* the filter: one slim chip per category with how many tools it holds; the chosen category's note shows under the row */}
+      <div role="group" aria-label={bp.filterLabel} className="scroll-fade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        {filters.map((f) => (
+          <button key={f.label} type="button" aria-pressed={cat === f.key} onClick={() => setCat(f.key)} className="filter-chip cat-tile press">
+            <f.icon className="h-4 w-4" aria-hidden="true" />
+            {f.label}
+            <span className="n">{count(f.key)}</span>
+          </button>
         ))}
       </div>
 
       {live.length > 0 && (
-        <section aria-labelledby="live" className="mt-12">
+        <section aria-labelledby="live" className="mt-8">
           <h2 id="live" className="t-card">
             {bp.liveTitle}
           </h2>
@@ -171,7 +157,7 @@ export function BuiltBrowser() {
               const Icon = iconFor[l.icon] ?? Compass;
               const c = CATS[l.category].c;
               return (
-                <li key={l.title} className="card tone-top tone-glow group flex h-full flex-col" style={tone(c)}>
+                <li key={l.title} className="card group flex h-full flex-col">
                   <div className="flex items-start justify-between gap-3">
                     <Tile icon={Icon} c={c} size="lg" />
                     <span className="flex gap-1.5">
@@ -206,7 +192,7 @@ export function BuiltBrowser() {
       )}
 
       {featured.length > 0 && (
-        <section aria-labelledby="featured" className="mt-12 border-t border-hairline pt-12">
+        <section aria-labelledby="featured" className="mt-16">
           <h2 id="featured" className="sr-only">
             {bp.featuredTitle}
           </h2>
@@ -231,7 +217,7 @@ export function BuiltBrowser() {
       )}
 
       {groups.length > 0 && (
-        <section aria-labelledby="more" className="mt-12 border-t border-hairline pt-12">
+        <section aria-labelledby="more" className="mt-16">
           <h2 id="more" className="t-card">
             {bp.moreTitle}
           </h2>
@@ -247,15 +233,18 @@ export function BuiltBrowser() {
                       <section
                         key={g.cat}
                         aria-labelledby={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`}
-                        className="reveal card tone-top overflow-hidden p-0!"
+                        className="reveal card overflow-hidden p-0!"
                         style={tone(c)}
                       >
-                        <header className="tone-head flex items-center gap-3 border-b border-hairline px-5 py-4">
+                        <header className="flex items-center gap-3 border-b border-hairline px-5 py-4">
                           <Tile icon={icon} c={c} />
-                          {/* the category's one-line note is on its filter tile, so the header is just the name */}
-                          <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="min-w-0 flex-1 text-[16px] font-semibold tracking-[-0.015em] text-text">
-                            {g.cat}
-                          </h3>
+                          {/* the group's name and its one-line note (the filter chips above show only names) */}
+                          <div className="min-w-0 flex-1">
+                            <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="text-[16px] font-semibold tracking-[-0.015em] text-text">
+                              {g.cat}
+                            </h3>
+                            <p className="t-small text-muted">{bp.categoryNotes[g.cat]}</p>
+                          </div>
                           <span className="tone-pill tnum">
                             {g.tools.length} {bp.toolsWord}
                           </span>

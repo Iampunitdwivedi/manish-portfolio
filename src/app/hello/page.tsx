@@ -64,7 +64,7 @@ export default function HelloPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="off" className="container-x border-t border-hairline py-12 md:py-16">
+      <section aria-labelledby="off" className="container-x py-12 md:py-18">
         <BlockTitle id="off" title={hp.offTitle} lead={life.lead} />
         <ul className="reveal mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {life.items.map((i) => {
