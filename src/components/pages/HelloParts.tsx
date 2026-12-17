@@ -3,10 +3,12 @@
 import { Check, Copy, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { closing, helloPage as hp } from "@/content";
+import { flyPlane } from "../ui/PaperPlane";
 import { ToneTile } from "../ui/ToneTile";
 
-const EMAIL = "#ff6a55";
-const DONE = "#16a34a";
+// colour hooks only: every tile is neutral
+const EMAIL = "#d2361f";
+const DONE = "#d2361f";
 
 /** The email as one big copy button. Pressing C anywhere on the page copies it too. */
 export function BigEmail() {
@@ -15,6 +17,7 @@ export function BigEmail() {
     try {
       await navigator.clipboard.writeText(closing.email);
       setDone(true);
+      flyPlane(document.querySelector(".big-email"));
       window.setTimeout(() => setDone(false), 2000);
     } catch {
       window.location.href = `mailto:${closing.email}`;
@@ -34,16 +37,15 @@ export function BigEmail() {
       type="button"
       onClick={copy}
       aria-keyshortcuts="C"
-      className="card lift spotlight tone-top tone-glow group flex w-full items-center gap-4 text-left"
-      style={{ "--c": EMAIL } as React.CSSProperties}
+      className="card lift big-email group flex w-full items-center gap-4 text-left"
     >
       <span className="max-sm:hidden">
-        <ToneTile icon={Mail} c={EMAIL} size="lg" />
+        <ToneTile icon={Mail} c={EMAIL} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="tone-label block">{hp.emailLabel}</span>
         {/* if it must wrap on a narrow phone, it wraps at the @, never mid-word */}
-        <span className="mt-1 block break-words text-[18px] font-semibold tracking-[-0.02em] text-text sm:text-[24px] md:text-[32px]">
+        <span className="mt-1 block break-words font-serif text-[24px] leading-tight text-text sm:text-[32px]">
           {closing.email.split("@")[0]}
           <wbr />@{closing.email.split("@")[1]}
         </span>

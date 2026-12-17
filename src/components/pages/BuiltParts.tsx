@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Shapes,
   ArrowRightLeft,
   ArrowUpRight,
   BookOpen,
@@ -31,6 +32,10 @@ import {
 import { useEffect, useState } from "react";
 import { builtPage as bp, ui, type BuiltCategory, type PanelKey } from "@/content";
 import { CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel } from "../ui/Panels";
+import dynamic from "next/dynamic";
+
+// loaded only when someone opens the board (and kept out of the first paint)
+const ToolBoard = dynamic(() => import("./ToolBoard").then((m) => m.ToolBoard), { ssr: false });
 
 const panelFor: Record<PanelKey, () => React.ReactElement> = {
   board: () => <CandidateBoard />,
@@ -72,10 +77,10 @@ const ALL_TONE = "#ff6a55";
 const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
 
 function Tile({ icon: Icon, c, size = "md" }: { icon: typeof Kanban; c: string; size?: "sm" | "md" | "lg" }) {
-  const box = size === "lg" ? "h-11 w-11" : size === "sm" ? "h-8 w-8" : "h-9 w-9";
+  const box = "h-8 w-8"; // one 32px tile everywhere
   return (
     <span className={`tone-icon ${box}`} style={tone(c)} aria-hidden="true">
-      <Icon className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
+      <Icon className="h-4 w-4" strokeWidth={1.75} />
     </span>
   );
 }
@@ -93,6 +98,7 @@ function CatTag({ cat }: { cat: BuiltCategory }) {
 /** Category tiles that filter the page, a free-to-try pair, featured tools with product panels, then every other tool grouped by category. */
 export function BuiltBrowser() {
   const [cat, setCat] = useState<BuiltCategory | null>(null);
+  const [board, setBoard] = useState(false);
   // cards re-mounted by a filter change skip the scroll reveal and show at once
   useEffect(() => {
     if (cat !== null) document.querySelectorAll(".panel-in:not(.in), .reveal:not(.in)").forEach((el) => el.classList.add("in"));
@@ -136,7 +142,7 @@ export function BuiltBrowser() {
   return (
     <>
       {/* the filter: one slim chip per category with how many tools it holds; the chosen category's note shows under the row */}
-      <div role="group" aria-label={bp.filterLabel} className="scroll-fade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <div role="group" aria-label={bp.filterLabel} className="filter-bar">
         {filters.map((f) => (
           <button key={f.label} type="button" aria-pressed={cat === f.key} onClick={() => setCat(f.key)} className="filter-chip cat-tile press">
             <f.icon className="h-4 w-4" aria-hidden="true" />
@@ -146,29 +152,36 @@ export function BuiltBrowser() {
         ))}
       </div>
 
+      {/* the draggable board stays tucked away until asked for; it follows the same filter */}
+      <button type="button" onClick={() => setBoard((b) => !b)} aria-expanded={board} aria-controls="board" className="btn-ghost press mt-4 h-11 px-4 text-[15px]">
+        <Shapes className="h-4 w-4" aria-hidden="true" />
+        {board ? bp.board.hide : bp.board.play}
+      </button>
+      {board && <ToolBoard cat={cat} />}
+
       {live.length > 0 && (
-        <section aria-labelledby="live" className="mt-8">
-          <h2 id="live" className="t-card">
+        <section aria-labelledby="live" className="mt-12">
+          <h2 id="live" className="t-section">
             {bp.liveTitle}
           </h2>
           <p className="mt-1 t-small text-muted">{bp.liveLead}</p>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {live.map((l) => {
               const Icon = iconFor[l.icon] ?? Compass;
               const c = CATS[l.category].c;
               return (
                 <li key={l.title} className="card group flex h-full flex-col">
                   <div className="flex items-start justify-between gap-3">
-                    <Tile icon={Icon} c={c} size="lg" />
+                    <Tile icon={Icon} c={c} />
                     <span className="flex gap-1.5">
                       <span className="tone-pill">{bp.freeBadge}</span>
                       <span className="tone-pill">{bp.noSignIn}</span>
                     </span>
                   </div>
-                  <p className="tone-label mt-5">{l.category}</p>
-                  <h3 className="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-text">{l.title}</h3>
+                  <p className="tone-label mt-4">{l.category}</p>
+                  <h3 className="mt-1 t-card text-text">{l.title}</h3>
                   <p className="mt-2 t-small text-muted">{l.text}</p>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                  <div className="mt-auto flex flex-wrap gap-2 pt-4">
                     <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
                       {bp.tryIt}
                       <ArrowUpRight className="h-4 w-4 text-muted" strokeWidth={1.5} aria-hidden="true" />
@@ -192,11 +205,11 @@ export function BuiltBrowser() {
       )}
 
       {featured.length > 0 && (
-        <section aria-labelledby="featured" className="mt-16">
+        <section aria-labelledby="featured" className="mt-12">
           <h2 id="featured" className="sr-only">
             {bp.featuredTitle}
           </h2>
-          <ul className="grid gap-x-6 gap-y-10 lg:grid-cols-2">
+          <ul className="grid gap-y-8">
             {featured.map((f) => {
               const Panel = panelFor[f.panel];
               return (
@@ -207,7 +220,7 @@ export function BuiltBrowser() {
                   <div className="mt-4">
                     <CatTag cat={f.category} />
                   </div>
-                  <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.02em] text-text">{f.title}</h3>
+                  <h3 className="mt-2 t-card text-text">{f.title}</h3>
                   <p className="mt-1 t-small text-muted">{f.text}</p>
                 </li>
               );
@@ -217,16 +230,16 @@ export function BuiltBrowser() {
       )}
 
       {groups.length > 0 && (
-        <section aria-labelledby="more" className="mt-16">
-          <h2 id="more" className="t-card">
+        <section aria-labelledby="more" className="mt-12">
+          <h2 id="more" className="t-section">
             {bp.moreTitle}
           </h2>
           {/* one card per category, in its colour: a header with the count, then its tools. Not links, so no hover lift. */}
-          <div className={`mt-6 grid items-start gap-6 ${groups.length > 1 ? "lg:grid-cols-2" : ""}`}>
+          <div className={`mt-6 grid items-start gap-3 ${groups.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {columns
               .filter((col) => col.length > 0)
               .map((col, ci) => (
-                <div key={ci} className="flex flex-col gap-6">
+                <div key={ci} className="flex flex-col gap-3">
                   {col.map((g) => {
                     const { icon, c } = CATS[g.cat];
                     return (
@@ -234,13 +247,12 @@ export function BuiltBrowser() {
                         key={g.cat}
                         aria-labelledby={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`}
                         className="reveal card overflow-hidden p-0!"
-                        style={tone(c)}
                       >
-                        <header className="flex items-center gap-3 border-b border-hairline px-5 py-4">
+                        <header className="flex items-center gap-3 border-b border-hairline px-4 py-3">
                           <Tile icon={icon} c={c} />
                           {/* the group's name and its one-line note (the filter chips above show only names) */}
                           <div className="min-w-0 flex-1">
-                            <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="text-[16px] font-semibold tracking-[-0.015em] text-text">
+                            <h3 id={`group-${g.cat.replace(/\s+/g, "-").toLowerCase()}`} className="t-card text-text">
                               {g.cat}
                             </h3>
                             <p className="t-small text-muted">{bp.categoryNotes[g.cat]}</p>
@@ -251,10 +263,10 @@ export function BuiltBrowser() {
                         </header>
                         <ul className="divide-y divide-hairline">
                           {g.tools.map((m) => (
-                            <li key={m.title} className="flex items-start gap-3 px-5 py-4">
+                            <li key={m.title} className="flex items-start gap-3 px-4 py-3">
                               <Tile icon={iconFor[m.icon] ?? Kanban} c={c} size="sm" />
                               <div className="min-w-0 flex-1">
-                                <h4 className="text-[15px] font-semibold tracking-[-0.01em] text-text">{m.title}</h4>
+                                <h4 className="t-card text-text">{m.title}</h4>
                                 <p className="mt-0.5 t-small text-muted">{m.text}</p>
                               </div>
                             </li>
