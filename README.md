@@ -103,9 +103,9 @@ Short previews only; each links to the page that has the full story.
 - **Hero.** My cartoon (tilts 3° on hover), my name, what I do and one line of background.
 - **Work.** Three tools as previews: a picture, the name and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
-- **Proof.** The three numbers with their sources (offer acceptance keeps its year-by-year history), three quotes, and the teams I've hired for as plain names.
+- **Proof.** The three numbers with their sources in three even boxes, a small chart of offer acceptance by year (66% in 2021 to 94% in 2026), three quotes, and the teams I've hired for as plain names.
 - **Closing.** "Let's build your [cartoon] team? Say hello" in Newsreader 32px, my email with a copy button and the press-**C** hint.
-- **Footer.** One row of links, then © and the ⌘K hint.
+- **Footer.** One quiet line: ©, LinkedIn, GitHub, the ⌘K hint and Back to top. The dock already lists every page.
 
 **To change it:** the words are `onePage` in `src/content.ts`; the sections are in `src/components/one/Sections.tsx`, and the status pill and rails in `src/components/one/Client.tsx`.
 
@@ -124,7 +124,7 @@ Short previews only; each links to the page that has the full story.
 
 ## Approach page
 
-- **The rules.** Five rules as a numbered list.
+- **The rules.** Five rules as a numbered list, straight under the page title.
 - **Automation in practice.** One line and a link to the automations on Built.
 - **How I work.** Nine habits in the same numbered style.
 
