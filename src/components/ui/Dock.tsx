@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronUp } from "lucide-react";
+import { ArrowUpRight, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { onePage as o, pageLinks, ui } from "@/content";
+import { closing, onePage as o, pageLinks, ui } from "@/content";
 import { DockSettings } from "./Settings";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
@@ -49,6 +49,16 @@ export function Dock() {
               <Link href={i.href} aria-current={i.href === pathname ? "page" : undefined} className="dock-menu-link">
                 {i.label}
               </Link>
+            </li>
+          ))}
+          {/* the rail is hidden on phones, so my profiles live here */}
+          {closing.links.map((l) => (
+            <li key={l.id}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="dock-menu-link justify-between">
+                {l.label}
+                <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden="true" />
+                <span className="sr-only">{ui.newTab}</span>
+              </a>
             </li>
           ))}
         </ul>
