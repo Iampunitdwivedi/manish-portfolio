@@ -33,7 +33,7 @@ function NumberedRows({ items, icons }: { items: { title: string; text: string }
 
 export default function ApproachPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-page="approach" className="outline-none">
       <PageHeader title={ap.title} lead={ap.lead} />
 
       <Section id="rules" title={ap.rulesTitle}>

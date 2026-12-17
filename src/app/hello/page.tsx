@@ -13,7 +13,7 @@ const LIFE: Record<string, LucideIcon> = { run: Footprints, bolt: Dumbbell, ball
 
 export default function HelloPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-page="hello" className="outline-none">
       <PageHeader title={hp.title} lead={hp.lead} />
 
       <Section id="email" title={hp.emailLabel}>

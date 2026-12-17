@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: bp.crumb, description: bp.lead, alter
 
 export default function BuiltPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-page="built" className="outline-none">
       <PageHeader title={bp.title} lead={bp.lead} />
       <section aria-label={bp.title} className="container-x page-sec">
         <BuiltBrowser />

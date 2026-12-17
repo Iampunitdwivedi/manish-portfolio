@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: pp.crumb, description: pp.lead, alter
 
 export default function PraisePage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-page="praise" className="outline-none">
       <PageHeader title={pp.title} lead={pp.lead} />
 
       <Section id="awards" title={pp.awardsTitle} lead={pp.awardsLead}>
