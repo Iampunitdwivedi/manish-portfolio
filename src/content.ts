@@ -318,7 +318,7 @@ export const homeSections = [
  */
 export const onePage = {
   /** The thin status pill at the top of the home page; it cycles through these. */
-  now: ["Hiring for Fireflies.ai", "Building with Claude and Devin", "Shipping on Vercel", "Open to a chat"],
+  now: ["Hiring for Fireflies.ai"],
   /** Side rails on wide screens (1280px up). */
   rails: {
     status: "Open to a chat",
@@ -468,7 +468,7 @@ export const proof = {
   title: "Measured, not claimed.",
   lead: "Three rates from Fireflies.ai, each with its source.",
   items: [
-    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far, up from 66% in 2021. Source: LinkedIn." },
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Up from 66% in 2021, then 83% in 2022, 83% in 2024 and 87% in 2025. Source: LinkedIn." },
     { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
     { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
   ],
@@ -554,6 +554,9 @@ export const pageAvatar = {
   fallback: "hi there!",
 };
 
+/** Pebble, the calm stone mascot that sits once per page above the footer. */
+export const pebble = { label: "Pebble, a small grey stone with sleepy eyes and a leaf", title: "Pebble" };
+
 /** Arrows on the sideways rows (work and kind words). */
 export const carousel = { prev: "Previous", next: "Next" };
 
@@ -632,7 +635,7 @@ export const journeyPage = {
   rolesLabel: "Roles",
   nowLabel: "Now",
   timelineTitle: "Changelog",
-  timelineLead: "Roles, wins and launches, year by year.",
+  timelineLead: "Launches and firsts, year by year.",
   filterLabel: "Filter by year",
   allYears: "All",
   showEarlier: "Show earlier years",
@@ -645,10 +648,6 @@ export const journeyPage = {
   legendLabel: "What the colours mean",
   kindLabels: { role: "Role", win: "Win", hire: "Hire", tool: "Tool", ops: "Ops", event: "Event" } as Record<JourneyKind, string>,
   entries: [
-    { year: "2026", kind: "win", title: "94% offer acceptance, year to date", org: "Fireflies.ai", text: "Up from 66% in 2021, then 83% in 2022, 83% in 2024 and 87% in 2025." },
-    { year: "2026", kind: "tool", title: "Hiring tools built with Claude", org: "Fireflies.ai", text: "Search strings, live dashboards and a trial tracker replace manual sheets." },
-    { year: "2026", kind: "tool", title: "Hiring and inbox bots", org: "Fireflies.ai", text: "A Gem screening agent, an inbox priority bot, a referrals screening bot and a daily screening report. They draft and I approve, so nothing sends on its own." },
-    { year: "2026", kind: "ops", title: "Time off moved into Slack", org: "Fireflies.ai", text: "Compared Slack-first PTO tools, replaced the old PTO bot and rolled out Calamari for requests, approvals and balances." },
     { year: "2026", kind: "event", title: "Off-site in Chiang Mai, Thailand", org: "Fireflies.ai", text: "Planned in-house, with a design hackathon." },
     { year: "2025", kind: "role", title: "Head of Recruiting & Culture", org: "Fireflies.ai", text: "Own hiring end to end for a fully remote, global team, holding the bar at A and A+. Oversee People & HR Ops: global payroll, equity education, onboarding, policy and governance." },
     { year: "2025", kind: "event", title: "Off-site in Mauritius", org: "Fireflies.ai", text: "With a hackathon and a feedback round." },
@@ -713,6 +712,9 @@ export const builtPage = {
     open: "Open",
     readMore: "More below",
   },
+  showPreview: "Preview",
+  hidePreview: "Hide preview",
+  stackTitle: "Built with",
   freeBadge: "Free",
   noSignIn: "No sign-in",
   categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],
@@ -824,8 +826,10 @@ export const approachPage = {
     { title: "Feedback to every candidate, even the no.", text: "An open role costs less than a bad hire, and less than a bad reputation." },
     { title: "The process flexes. The bar doesn't.", text: "Every market brings different norms; the standard stays the same." },
   ],
+  rulesTitle: "The rules",
   botsTitle: "Automation in practice",
   botsLead: "Rule three, day to day. The bots draft and I approve, so nothing sends on its own.",
+  botsLink: { label: "See every automation on Built", href: "/built#automation" },
   bots: [
     { title: "Gem screening agent", category: "Automation", text: "Scores new applicants each morning. Rejects wait for my approval." },
     { title: "Inbox priority bot", category: "Automation", text: "Sorts mail into P1, P2 and P3 every two hours, with draft replies." },
@@ -896,7 +900,7 @@ export const praisePage = {
 export const helloPage = {
   crumb: "Say hello",
   title: "Let's talk.",
-  lead: "Building a lean, global team, or rethinking how you hire? Email is the best way to reach me.",
+  lead: "Email is the best way to reach me.",
   copyHint: "Press C to copy",
   copied: "Copied to your clipboard",
   elsewhere: "Elsewhere",

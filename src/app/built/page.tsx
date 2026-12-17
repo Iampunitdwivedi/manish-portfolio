@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import { BuiltBrowser } from "@/components/pages/BuiltParts";
-import { PageHeader, UpNext } from "@/components/ui/PageParts";
-import { builtPage as bp } from "@/content";
+import { StackList } from "@/components/pages/StackList";
+import { PageHeader, Section } from "@/components/ui/PageParts";
+import { builtPage as bp, onePage as o } from "@/content";
 
 export const metadata: Metadata = { title: bp.crumb, description: bp.lead, alternates: { canonical: "/built" } };
 
 export default function BuiltPage() {
   return (
-    <main id="main" tabIndex={-1} data-mood="green" className="outline-none">
-      <PageHeader crumb={bp.crumb} title={bp.title} lead={bp.lead} />
-      <div className="container-x built-body">
+    <main id="main" tabIndex={-1} className="outline-none">
+      <PageHeader title={bp.title} lead={bp.lead} />
+      <section aria-label={bp.title} className="container-x page-sec">
         <BuiltBrowser />
-      </div>
-      <UpNext from="/built" />
+      </section>
+      <Section id="stack" title={bp.stackTitle} lead={o.stack.idea}>
+        <StackList />
+      </Section>
     </main>
   );
 }

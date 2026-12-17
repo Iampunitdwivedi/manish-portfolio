@@ -1,92 +1,45 @@
 "use client";
 
-import { ChevronDown, Quote } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { praisePage as pp, recommendations } from "@/content";
-import { IconTile, THEMES } from "./PraiseParts";
+
 const initials = (name: string) => {
   const parts = name.split(" ").filter((p) => p.length > 1);
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 };
 
-/** The quality a recommendation is about, as a small tag in its colour. */
-function ThemeTag({ theme }: { theme: string }) {
-  const t = THEMES[theme];
-  return (
-    <span className="flex items-center gap-2">
-      <IconTile name={t.icon} color={t.c} size="sm" />
-      <span className="tone-label">{pp.quoteThemes[theme]}</span>
-    </span>
-  );
-}
-
-function Person({ name, role, year, c, big = false }: { name: string; role: string; year: string; c: string; big?: boolean }) {
-  return (
-    <figcaption className="flex items-center gap-3">
-      <span
-        className={`app-tile shrink-0 rounded-full! font-semibold ${big ? "h-10 w-10 text-[14px]" : "h-8 w-8 text-[12px]"}`}
-        style={{ "--c": c } as React.CSSProperties}
-        aria-hidden="true"
-      >
-        {initials(name)}
-      </span>
-      <span className="min-w-0 flex-1">
-        {/* year sits beside the name, so it never wraps onto a line of its own */}
-        <span className="flex items-baseline justify-between gap-3">
-          <span className="t-small font-medium text-text">{name}</span>
-          <span className="shrink-0 font-mono text-[12px] text-muted tnum">{year}</span>
-        </span>
-        <span className="block text-[13px] leading-snug text-muted">{role}</span>
-      </span>
-    </figcaption>
-  );
-}
-
-/** One spotlight quote, then a tidy grid of the rest: six at first, all twelve on request. */
+/** Every recommendation once, as one full quote with the person, role and year. Six at first, all twelve on request. */
 export function QuoteWall() {
   const [all, setAll] = useState(false);
-  const [lead, ...rest] = recommendations.items;
-  const shown = all ? rest : rest.slice(0, 6);
+  const items = recommendations.items;
+  const shown = all ? items : items.slice(0, 6);
 
   return (
     <>
-      <figure className="reveal card quote-spot group mt-6">
-        <div className="flex items-center justify-between gap-3">
-          <ThemeTag theme={lead.theme} />
-          <Quote className="quote-mark h-5 w-5 text-muted" strokeWidth={1.5} aria-hidden="true" />
-        </div>
-        <blockquote className="mt-4 font-serif text-[24px] leading-[1.3] text-text">{lead.short}</blockquote>
-        <p className="mt-3 t-small text-muted">“{lead.quote}”</p>
-        <div className="mt-6">
-          <Person name={lead.name} role={lead.role} year={lead.year} c={THEMES[lead.theme].c} big />
-        </div>
-      </figure>
-
-      <ul id="quote-list" className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul id="quote-list" className="rows rows-2">
         {shown.map((q) => (
-          <li key={q.name} className="card group flex h-full min-w-0 flex-col">
-            <figure className="flex h-full flex-col">
-              {/* scan line: the theme tag, then the key sentence in bold, then the full quote */}
-              <ThemeTag theme={q.theme} />
-              <p className="mt-3 t-card leading-snug text-text">{q.short}</p>
-              <blockquote className="mt-2 t-small text-muted">“{q.quote}”</blockquote>
-              <div className="mt-auto pt-4">
-                <Person name={q.name} role={q.role} year={q.year} c={THEMES[q.theme].c} />
-              </div>
+          <li key={q.name} className="quote-row-item">
+            <figure>
+              <p className="tone-label mb-2">{pp.quoteThemes[q.theme]}</p>
+              <blockquote className="text-[15px] leading-relaxed text-text">“{q.quote}”</blockquote>
+              <figcaption className="mt-3 flex items-center gap-3">
+                <span className="initials" aria-hidden="true">
+                  {initials(q.name)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="row-title">{q.name}</span>
+                  <span className="row-sub">{q.role}</span>
+                </span>
+                <span className="row-meta tnum">{q.year}</span>
+              </figcaption>
             </figure>
           </li>
         ))}
       </ul>
-
-      {rest.length > 5 && (
-        <button
-          type="button"
-          aria-expanded={all}
-          aria-controls="quote-list"
-          onClick={() => setAll((v) => !v)}
-          className="btn-ghost group mt-4 h-11 px-4 text-[15px]"
-        >
-          {all ? pp.showFewer : pp.showAll.replace("{n}", String(recommendations.items.length))}
+      {items.length > 6 && (
+        <button type="button" aria-expanded={all} aria-controls="quote-list" onClick={() => setAll((v) => !v)} className="btn-ghost group mt-6 h-11 px-4 text-[15px]">
+          {all ? pp.showFewer : pp.showAll.replace("{n}", String(items.length))}
           <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${all ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden="true" />
         </button>
       )}
