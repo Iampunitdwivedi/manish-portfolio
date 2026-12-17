@@ -1,4 +1,4 @@
-import { OneChrome, OneContact, OneCorner, OneExperience, OneHero, OneNotes, OneProof, OneWork } from "@/components/one/Sections";
+import { OneChrome, OneContact, OneCorner, OneExperience, OneHero, OneNotes, OneProof, OneStack, OneWork } from "@/components/one/Sections";
 
 /** One page, like a well-kept notebook: who I am, the work, where I've been, proof, notes, a little fun and how to reach me. */
 export default function Home() {
@@ -10,6 +10,7 @@ export default function Home() {
       <OneExperience />
       <OneProof />
       <OneNotes />
+      <OneStack />
       <OneCorner />
       <OneContact />
     </main>

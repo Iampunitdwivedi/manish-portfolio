@@ -310,6 +310,7 @@ export const homeSections = [
   { id: "proof", label: "Proof", key: "i", hint: "Three numbers, kind words and companies" },
   { id: "about", label: "Experience", key: "o", hint: "Six companies, newest first" },
   { id: "notes", label: "Notes", key: "n", hint: "Recent milestones, with dates" },
+  { id: "stack", label: "Stack", key: "t", hint: "Claude, Devin, Vercel and the rest" },
   { id: "contact", label: "Contact", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
 
@@ -319,7 +320,7 @@ export const homeSections = [
  */
 export const onePage = {
   /** The thin status pill at the top of the home page; it cycles through these. */
-  now: ["Hiring for Fireflies.ai", "Building tools with Claude", "Open to a chat"],
+  now: ["Hiring for Fireflies.ai", "Building with Claude and Devin", "Shipping on Vercel", "Open to a chat"],
   /** Side rails on wide screens (1280px up). */
   rails: {
     status: "Open to a chat",
@@ -360,6 +361,16 @@ export const onePage = {
     note: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
   },
   dock: { home: "Home", menu: "Menu" },
+  /** The tools behind the work. Only tools I actually use and name elsewhere on the site. */
+  stack: {
+    label: "Stack",
+    idea: "What I build, ship and run things with.",
+    groups: [
+      { title: "Build", items: [{ name: "Claude", note: "Tools, dashboards, playbooks" }, { name: "Devin", note: "People Ops bot" }] },
+      { title: "Ship", items: [{ name: "Vercel", note: "Hosting and deploys" }, { name: "GitHub", note: "Code" }, { name: "Next.js", note: "This site" }, { name: "React", note: "Free tools" }, { name: "TypeScript", note: "Everything typed" }] },
+      { title: "Run", items: [{ name: "Slack", note: "Bots and time off" }, { name: "Gem", note: "Screening agent" }, { name: "Wellfound", note: "Applicants" }, { name: "Calamari", note: "Leave" }] },
+    ],
+  },
   /** Handwritten notes around the page. */
   hand: {
     photo: "tap me!",
@@ -375,7 +386,7 @@ export const onePage = {
   },
   work: {
     label: "Work",
-    idea: "Tools my team runs on, built with Claude and AI agents.",
+    idea: "Tools my team runs on, built with Claude and Devin, shipped on Vercel.",
     /** Six image-led cards. `shot` picks the preview drawn in the card; `href` is where the card goes. */
     items: [
       { shot: "board", title: "Live candidate board", outcome: "A real-time board hiring managers check instead of asking for updates.", href: "/built" },
@@ -399,7 +410,7 @@ export const onePage = {
     idea: "10+ years of hiring, one craft.",
     paragraphs: [
       "From closing senior engineers for India's top tech companies to building a global people function from its first hire.",
-      "At Fireflies.ai I lead recruiting, People Ops and culture for a fully remote team. I add tools before headcount, so most of what my team uses is built with Claude and AI agents.",
+      "At Fireflies.ai I lead recruiting, People Ops and culture for a fully remote team. I add tools before headcount, so most of what my team uses is built with AI agents like Claude and Devin.",
     ],
     /** The one small personal detail. */
     detail: "Off the clock: endurance runner, home chef and hobbyist musician.",
@@ -471,7 +482,7 @@ export const journeyPreview = {
 export const builtPreview = {
   label: "Built",
   title: "Tools my team runs on.",
-  lead: "Built with Claude and AI agents, so we add tools before headcount.",
+  lead: "Built with Claude, Devin and other AI agents, shipped on Vercel, so we add tools before headcount.",
   board: {
     title: "Candidate board",
     columns: ["Sourced", "Screened", "Interview", "Offer", "Joined"],
@@ -660,7 +671,7 @@ export type PanelKey = "board" | "sourcing" | "trial" | "payroll";
 export const builtPage = {
   crumb: "Built",
   title: "Tools my team runs on.",
-  lead: "Built with Claude and AI agents, so we add tools before headcount.",
+  lead: "Built with Claude, Devin and other AI agents, shipped on Vercel, so we add tools before headcount.",
   filterLabel: "Filter tools",
   all: "All",
   allTools: "All tools",
@@ -879,7 +890,7 @@ export const ollie = {
   minimiseLabel: "Minimise Ollie",
   restoreLabel: "Show Ollie",
   sections: {
-    work: { mood: "excited", line: "All built with Claude." },
+    work: { mood: "excited", line: "Claude, Devin, Vercel. Hoo!" },
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
     about: { mood: "proud", line: "Ten years, six companies." },
     notes: { mood: "curious", line: "Fresh from the changelog." },

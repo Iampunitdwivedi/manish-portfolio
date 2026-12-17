@@ -273,6 +273,53 @@ export function OneNotes() {
   );
 }
 
+/** A small mark for each tool: a glyph on its colour. Drawn here, so no third-party logo files are needed. */
+const TOOL_MARK: Record<string, { glyph: string; bg: string; fg?: string }> = {
+  Claude: { glyph: "✳", bg: "#d97757" },
+  Devin: { glyph: "D", bg: "#1f6feb" },
+  Vercel: { glyph: "▲", bg: "#111113" },
+  GitHub: { glyph: "GH", bg: "#24292f" },
+  "Next.js": { glyph: "N", bg: "#000000" },
+  React: { glyph: "⚛", bg: "#20232a", fg: "#61dafb" },
+  TypeScript: { glyph: "TS", bg: "#3178c6" },
+  Slack: { glyph: "#", bg: "#4a154b" },
+  Gem: { glyph: "◆", bg: "#7c5cff" },
+  Wellfound: { glyph: "W", bg: "#ec4a4a" },
+  Calamari: { glyph: "C", bg: "#0e9f6e" },
+};
+
+export function OneStack() {
+  return (
+    <section id="stack" aria-labelledby="stack-title" className="col sec">
+      <Head id="stack" label={o.stack.label} />
+      <p className="body -mt-2 mb-5">{o.stack.idea}</p>
+      <div className="grid gap-6 sm:grid-cols-3 sm:gap-4">
+        {o.stack.groups.map((g) => (
+          <div key={g.title}>
+            <h3 className="corner-label mb-2">{g.title}</h3>
+            <ul className="space-y-2">
+              {g.items.map((t) => {
+                const m = TOOL_MARK[t.name];
+                return (
+                  <li key={t.name} className="flex items-center gap-2.5">
+                    <span className="tool-mark" style={{ background: m?.bg, color: m?.fg ?? "#fff", fontSize: m && m.glyph.length === 1 ? 16 : undefined }} aria-hidden="true">
+                      {m?.glyph ?? t.name[0]}
+                    </span>
+                    <span className="min-w-0 leading-tight">
+                      <span className="block text-[14px] font-medium text-text">{t.name}</span>
+                      <span className="block text-[12px] text-muted">{t.note}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const LIFE_EMOJI: Record<string, string> = { run: "🏃", bolt: "💪", ball: "🏀", music: "🎸", chef: "🍳", book: "📚", globe: "🌍" };
 
 export function OneCorner() {

@@ -80,6 +80,7 @@ A notebook-style page: one 592px column between dashed guide lines, small serif 
 - **Experience.** Logo, company, role, a dotted leader and the years, newest first, then one line on how I work.
 - **Proof.** The three numbers with their sources in a dashed box, three quote cards with coloured initials, and the logo strip.
 - **Notes.** The five latest things I built or shipped, each with a coloured icon, from the Journey changelog.
+- **Stack.** The tools behind the work in three groups: Build (Claude, Devin), Ship (Vercel, GitHub, Next.js, React, TypeScript) and Run (Slack, Gem, Wellfound, Calamari), each with a small drawn mark and what I use it for. Edit `onePage.stack` in `src/content.ts`.
 - **Fun cards.** Ollie (every tap shows the next of his 12 moods) and Off the clock (emoji chips for running, music, cooking and more).
 - **Closing.** A big "Let's build your [cartoon] team? ↳ Say hello", then my email, a copy button and the press-**C** shortcut with its "Email copied" toast.
 - **Footer.** Ollie with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
