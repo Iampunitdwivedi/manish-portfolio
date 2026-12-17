@@ -1,120 +1,90 @@
-import { Box, BriefcaseBusiness, Code2, Globe2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, MapPin, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Box, BriefcaseBusiness, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, MapPin, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
-import { Changelog, Experience, JourneyStats } from "@/components/pages/JourneyParts";
-import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
+import { Changelog } from "@/components/pages/JourneyParts";
 import { CountryFlags } from "@/components/ui/CountryFlags";
+import { ExperienceList } from "@/components/ui/ExperienceList";
+import { PageHeader, Section } from "@/components/ui/PageParts";
 import { ToneTile } from "@/components/ui/ToneTile";
 import { journey, journeyPage as jp } from "@/content";
 
 export const metadata: Metadata = { title: jp.crumb, description: jp.lead, alternates: { canonical: "/journey" } };
 
-/** One colour per off-site, oldest to newest. */
-const OFFSITE_TONES = ["#0d9488", "#2f6fec", "#8b5cf6", "#f0642e"];
-
-/** Each team built from scratch, with its own icon and colour. Unknown names fall back to a neutral people icon. */
-const TEAM_ICONS: Record<string, { icon: LucideIcon; c: string }> = {
-  Engineering: { icon: Code2, c: "#2f6fec" },
-  "Partnerships & GTM": { icon: Handshake, c: "#e0901a" },
-  Finance: { icon: Wallet, c: "#16a34a" },
-  "Customer Success": { icon: HeartHandshake, c: "#e11d48" },
-  "Customer Onboarding": { icon: Rocket, c: "#0d9488" },
-  Product: { icon: Box, c: "#8b5cf6" },
-  Design: { icon: Palette, c: "#db2777" },
-  Marketing: { icon: Megaphone, c: "#f0642e" },
-  Support: { icon: LifeBuoy, c: "#0284c7" },
-  "Business Ops": { icon: BriefcaseBusiness, c: "#6366f1" },
-  "People & TA": { icon: Users, c: "#ca8a04" },
+/** Each team built from scratch, with its own icon. Unknown names fall back to a neutral people icon. */
+const TEAM_ICONS: Record<string, LucideIcon> = {
+  Engineering: Code2,
+  "Partnerships & GTM": Handshake,
+  Finance: Wallet,
+  "Customer Success": HeartHandshake,
+  "Customer Onboarding": Rocket,
+  Product: Box,
+  Design: Palette,
+  Marketing: Megaphone,
+  Support: LifeBuoy,
+  "Business Ops": BriefcaseBusiness,
+  "People & TA": Users,
 };
-const EDU = [
-  { icon: GraduationCap, c: "#6366f1" },
-  { icon: School, c: "#e0901a" },
-];
+const EDU = [GraduationCap, School];
 
 export default function JourneyPage() {
   return (
-    <main id="main" tabIndex={-1} data-mood="blue" className="outline-none">
-      <PageHeader crumb={jp.crumb} title={jp.title} lead={jp.lead} />
+    <main id="main" tabIndex={-1} className="outline-none">
+      <PageHeader title={jp.title} lead={jp.lead} />
 
-      <section aria-label={jp.statsLabel} className="container-x page-chips">
-        <JourneyStats />
-      </section>
+      <Section id="companies" title={jp.companiesTitle} lead={jp.companiesLead}>
+        <ExperienceList />
+      </Section>
 
-      <section aria-labelledby="companies" className="container-x scroll-mt-24">
-        <BlockTitle id="companies" title={jp.companiesTitle} lead={jp.companiesLead} />
-        <div className="mt-6">
-          <Experience />
-        </div>
-      </section>
+      <Section id="changelog" title={jp.timelineTitle} lead={jp.timelineLead}>
+        <Changelog />
+      </Section>
 
-      <section aria-labelledby="changelog" className="container-x scroll-mt-24">
-        <BlockTitle id="changelog" title={jp.timelineTitle} lead={jp.timelineLead} />
-        <div className="mt-6">
-          <Changelog />
-        </div>
-      </section>
-
-      <section aria-labelledby="offsites" className="container-x scroll-mt-24">
-        <BlockTitle id="offsites" title={jp.offsitesTitle} />
-        <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-          {jp.offsites.map((o, i) => {
-            const c = OFFSITE_TONES[i % OFFSITE_TONES.length];
-            return (
-              <li key={o.place} className="reveal card flex h-full flex-col">
-                <div className="flex items-start justify-between gap-3">
-                  <ToneTile icon={MapPin} c={c} />
-                  <span className="tone-pill tnum">{o.year}</span>
-                </div>
-                <p className="mt-4 t-card text-text">{o.place}</p>
-                <p className="tone-label mt-0.5">{o.country}</p>
-                <p className="mt-3 border-t border-hairline pt-3 t-small text-muted">{o.note}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      <section aria-labelledby="teams" className="container-x scroll-mt-24">
-        <BlockTitle id="teams" title={jp.teamsTitle} lead={jp.teamsLead} />
-        <ul className="reveal mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {jp.teams.map((t) => {
-            const m = TEAM_ICONS[t] ?? { icon: Users, c: "#8b919c" };
-            return (
-              <li key={t} className="mini-card">
-                <ToneTile icon={m.icon} c={m.c} size="sm" />
-                <span className="t-card text-text">{t}</span>
-              </li>
-            );
-          })}
+      <Section id="offsites" title={jp.offsitesTitle}>
+        <ul className="rows rows-2">
+          {jp.offsites.map((o) => (
+            <li key={o.place} className="row">
+              <ToneTile icon={MapPin} c="" />
+              <span className="min-w-0 flex-1">
+                <span className="row-title">
+                  {o.place}
+                  {o.country.toLowerCase() !== o.place.toLowerCase() && `, ${o.country}`}
+                </span>
+                <span className="row-sub">{o.note}</span>
+              </span>
+              <span className="row-meta tnum">{o.year}</span>
+            </li>
+          ))}
         </ul>
-        <div id="countries" className="reveal card mt-6 scroll-mt-24 px-0!">
-          <div className="flex items-center gap-3 px-4">
-            <ToneTile icon={Globe2} c="#16a34a" />
-            <h3 className="t-card text-text">{jp.countriesTitle}</h3>
-          </div>
-          <CountryFlags />
-        </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="education" className="container-x scroll-mt-24">
-        <BlockTitle id="education" title={jp.educationTitle} />
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {journey.education.map((e, i) => {
-            const m = EDU[i % EDU.length];
-            return (
-              <li key={e.title} className="reveal card flex h-full gap-3">
-                <ToneTile icon={m.icon} c={m.c} />
-                <div className="min-w-0">
-                  <span className="tone-pill tnum">{e.years}</span>
-                  <p className="mt-2 t-card text-text">{e.title}</p>
-                  <p className="mt-1 t-small text-muted">{e.detail}</p>
-                </div>
-              </li>
-            );
-          })}
+      <Section id="teams" title={jp.teamsTitle} lead={jp.teamsLead}>
+        <ul className="rows rows-2">
+          {jp.teams.map((t) => (
+            <li key={t} className="row">
+              <ToneTile icon={TEAM_ICONS[t] ?? Users} c="" />
+              <span className="row-title">{t}</span>
+            </li>
+          ))}
         </ul>
-      </section>
+      </Section>
 
-      <UpNext from="/journey" />
+      <Section id="countries" title={jp.countriesTitle}>
+        <CountryFlags />
+      </Section>
+
+      <Section id="education" title={jp.educationTitle}>
+        <ul className="rows">
+          {journey.education.map((e, i) => (
+            <li key={e.title} className="row">
+              <ToneTile icon={EDU[i % EDU.length]} c="" />
+              <span className="min-w-0 flex-1">
+                <span className="row-title">{e.title}</span>
+                <span className="row-sub">{e.detail}</span>
+              </span>
+              <span className="row-meta tnum">{e.years}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </main>
   );
 }

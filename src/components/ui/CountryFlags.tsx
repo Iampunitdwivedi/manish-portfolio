@@ -26,15 +26,15 @@ export function CountryFlags() {
     list: engine.countries.filter((c) => (COUNTRIES[c]?.[1] ?? "mea") === r.key),
   })).filter((g) => g.list.length);
   return (
-    <div className="mt-5 grid gap-3 px-5 sm:grid-cols-2">
+    <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
       {groups.map((g) => (
-        <section key={g.key} aria-label={jp.regionLabels[g.key]} className="rounded-xl border border-hairline p-3" style={{ "--c": g.c } as React.CSSProperties}>
+        <section key={g.key} aria-label={jp.regionLabels[g.key]} className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="tone-icon h-7 w-7" style={{ "--c": g.c } as React.CSSProperties} aria-hidden="true">
-              <g.icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <span className="tone-icon h-8 w-8" aria-hidden="true">
+              <g.icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <h4 className="flex-1 text-[14px] font-semibold text-text">{jp.regionLabels[g.key]}</h4>
-            <span className="tone-pill tnum">{g.list.length}</span>
+            <h4 className="row-title flex-1">{jp.regionLabels[g.key]}</h4>
+            <span className="row-meta tnum">{g.list.length}</span>
           </div>
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {g.list.map((c) => (

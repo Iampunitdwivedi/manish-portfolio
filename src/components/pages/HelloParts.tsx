@@ -43,8 +43,7 @@ export function BigEmail() {
         <ToneTile icon={Mail} c={EMAIL} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="tone-label block">{hp.emailLabel}</span>
-        {/* if it must wrap on a narrow phone, it wraps at the @, never mid-word */}
+                {/* if it must wrap on a narrow phone, it wraps at the @, never mid-word */}
         <span className="mt-1 block break-words font-serif text-[24px] leading-tight text-text sm:text-[32px]">
           {closing.email.split("@")[0]}
           <wbr />@{closing.email.split("@")[1]}
