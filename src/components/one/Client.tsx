@@ -6,6 +6,7 @@ import { onePage as o } from "@/content";
 import { LocalTime } from "../ui/LocalTime";
 import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
+import { RailPrefs } from "../ui/Settings";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 /** The thin status pill at the top: cycles through what I am doing now, and slides away once the reader scrolls. */
@@ -95,6 +96,7 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
               {mac ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
+          <RailPrefs />
           <p className="rail-label">{o.rails.follow}</p>
           <ul>
             {links.map((l) => {
