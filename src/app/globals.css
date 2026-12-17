@@ -65,9 +65,9 @@
 /* Light values: used by the stored choice (.light) and, with scripts off, by the system setting. */
 @media (prefers-color-scheme: light) {
   :root:not(.dark) {
-    --canvas: #ffffff;
+    --canvas: #fcfcfc;
     --surface: #ffffff;
-    --sunk: #f6f6f7;
+    --sunk: #f4f4f5;
     --raised: #ffffff;
     --hairline: rgb(15 15 20 / 0.09);
     --hairline-strong: rgb(15 15 20 / 0.16);
@@ -75,7 +75,7 @@
     --muted: #5f5f68;
     --faint: #c4c4c9;
     --hover-shadow: 0 1px 2px rgb(15 15 20 / 0.04), 0 12px 32px -14px rgb(15 15 20 / 0.16);
-    --nav-bg: rgb(255 255 255 / 0.88);
+    --nav-bg: rgb(252 252 252 / 0.88);
     --btn-bg: #111113;
     --btn-ink: #ffffff;
     --key-bg: #ffffff;
@@ -94,9 +94,9 @@
   }
 }
 :root.light {
-  --canvas: #ffffff;
+  --canvas: #fcfcfc;
   --surface: #ffffff;
-  --sunk: #f6f6f7;
+  --sunk: #f4f4f5;
   --raised: #ffffff;
   --hairline: rgb(15 15 20 / 0.09);
   --hairline-strong: rgb(15 15 20 / 0.16);
@@ -104,7 +104,7 @@
   --muted: #5f5f68;
   --faint: #c4c4c9;
   --hover-shadow: 0 1px 2px rgb(15 15 20 / 0.04), 0 12px 32px -14px rgb(15 15 20 / 0.16);
-  --nav-bg: rgb(255 255 255 / 0.88);
+  --nav-bg: rgb(252 252 252 / 0.88);
   --btn-bg: #111113;
   --btn-ink: #ffffff;
   --key-bg: #ffffff;
@@ -1030,4 +1030,134 @@ a.card:active,
 /* With Fireflies.ai's role list open, the current role is listed there, so the line under the name steps aside. */
 .exp-details[open] .exp-role {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   ONE-PAGE HOME. A narrow 680px reading column, three type sizes (L, M, S) and
+   two weights (400, 600). Each section: a small label, one idea, then content.
+   --------------------------------------------------------------------------- */
+.col {
+  width: 100%;
+  max-width: 728px; /* 680 + 2 x 24 */
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .col {
+    padding-inline: 24px;
+  }
+}
+.fs-l {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 768px) {
+  .fs-l {
+    font-size: 56px;
+  }
+}
+.fs-m {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.fs-s {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.one-sec {
+  padding-block: 48px;
+}
+@media (min-width: 768px) {
+  .one-sec {
+    padding-block: 72px;
+  }
+}
+.sec-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* the one main button: the accent */
+@layer components {
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    background: var(--ember);
+    color: var(--on-ember);
+    font-weight: 600;
+  }
+  .btn-accent:hover {
+    opacity: 0.9;
+  }
+}
+/* links in the reading column: accent, underline on hover */
+.a-link {
+  color: var(--ember);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-base) var(--ease);
+}
+.a-link:hover {
+  text-decoration-color: currentColor;
+}
+/* Work cards: a picture of the tool on a soft tile, then the title and one line. */
+.work-card {
+  position: relative; /* keeps the hidden "opens in a new tab" text inside the card */
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.work-card:hover {
+  border-color: var(--hairline-strong);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-card:hover {
+    transform: translateY(-2px);
+  }
+  .work-card:hover .work-shot-inner {
+    transform: scale(var(--s, 0.55)) translateY(-4px);
+  }
+}
+.work-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--sunk);
+  border-bottom: 1px solid var(--hairline);
+}
+/* the tool is drawn at 600px wide, then scaled to the card; see Shot.tsx */
+.work-shot-inner {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 600px;
+  transform: scale(var(--s, 0.55));
+  transform-origin: top left;
+  transition: transform 300ms var(--ease);
+
+}
+/* a small toast, bottom centre */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--text);
+  color: var(--canvas);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
 }

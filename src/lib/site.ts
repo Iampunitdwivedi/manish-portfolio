@@ -22,5 +22,5 @@ export function setTheme(t: "dark" | "light") {
   window.dispatchEvent(new CustomEvent("themechange", { detail: t }));
 }
 
-/** Runs before first paint, so there is never a flash of the wrong theme. */
-export const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.classList.add(t)})()`;
+/** Runs before first paint, so there is never a flash of the wrong theme. Light first: a stored choice wins, otherwise light. */
+export const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}d.classList.add(t)})()`;

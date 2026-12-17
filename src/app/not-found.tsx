@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageParts";
-import { navCta, navItems, notFoundPage as nf } from "@/content";
+import { notFoundPage as nf, pageLinks } from "@/content";
 
 export default function NotFound() {
   return (
@@ -13,7 +13,7 @@ export default function NotFound() {
         </Link>
         <p className="t-label mt-12">{nf.orLabel}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {[...navItems, navCta].map((n) => (
+          {pageLinks.map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="btn-ghost group h-11 px-4 text-[15px]">
                 {n.label}
