@@ -10,7 +10,7 @@ const PLANE = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 /**
  * The signature animation: a line-style paper plane in the accent colour. When someone clicks an email link or
  * copies my email, it flies a short curved path up and away from the button and fades (about 700ms).
- * Pebble listens for "paper-plane" and watches it go. Nothing happens with reduced motion.
+ * Nothing happens with reduced motion.
  */
 export function PaperPlane() {
   useEffect(() => {
@@ -38,7 +38,6 @@ export function PaperPlane() {
         pts.map(([x, y, rot, o]) => ({ transform: `translate(${x}px, ${y}px) rotate(${rot}deg)`, opacity: o })),
         { duration: 700, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "forwards" },
       );
-      window.dispatchEvent(new CustomEvent("paper-plane", { detail: { x: x0 + dx * 0.7, y: y0 - 60 } }));
       anim.onfinish = () => el.remove();
     };
     const onFly = (e: Event) => launch((e as CustomEvent<{ from: Element | null }>).detail?.from ?? null);

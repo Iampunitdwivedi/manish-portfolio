@@ -3,19 +3,15 @@ import Link from "next/link";
 import { footer, ui } from "@/content";
 import { LocalTime } from "./LocalTime";
 import Image from "next/image";
-import { Pebble } from "./Pebble";
 
 const external = (href: string) => /^https?:\/\//.test(href);
 const linkCls = "inline-flex min-h-11 items-center gap-1 text-[13px] text-muted transition-colors duration-150 hover:text-text";
 
-/** Footer: Pebble sitting quietly on the line above, my avatar with name and role on the left, the links in two
-    labelled groups on the right, then a quiet bottom line. */
+/** Footer: a dashed line, my avatar with name and role on the left, the links in two labelled groups on the
+    right, then a quiet bottom line. */
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="col pebble-perch">
-        <Pebble />
-      </div>
       <div className="col grid gap-8 py-10 sm:grid-cols-[1fr_auto] sm:gap-12">
         <div className="flex items-center gap-3">
           <Image src="/avatar-face.jpg" alt="" width={48} height={48} className="footer-avatar" />

@@ -547,9 +547,6 @@ export const pageAvatar = {
   fallback: "hi there!",
 };
 
-/** Pebble, the site mascot that sits above the footer. */
-export const pebble = { label: "Pebble, a small grey stone with a leaf, sitting calmly", title: "Pebble" };
-
 /** Arrows on the sideways rows (work and kind words). */
 export const carousel = { prev: "Previous", next: "Next" };
 
