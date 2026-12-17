@@ -290,7 +290,6 @@ export const ui = {
 /** The top bar: four plain links to the home page's sections. */
 export const navItems = [
   { label: "Work", href: "/#work" },
-  { label: "Notes", href: "/#notes" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -309,7 +308,6 @@ export const homeSections = [
   { id: "work", label: "Work", key: "w", hint: "Six tools my team runs on" },
   { id: "proof", label: "Proof", key: "i", hint: "Three numbers, kind words and companies" },
   { id: "about", label: "Experience", key: "o", hint: "Six companies, newest first" },
-  { id: "notes", label: "Notes", key: "n", hint: "Recent milestones, with dates" },
   { id: "stack", label: "Stack", key: "t", hint: "Claude, Devin, Vercel and the rest" },
   { id: "contact", label: "Contact", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
@@ -336,7 +334,7 @@ export const onePage = {
   /** The photo card in the hero: my cartoon on the front, Ollie on the back. */
   photo: {
     alt: "Cartoon of Manish, smiling with his arms open",
-    label: "My cartoon. Tap to turn it over.",
+    label: "My cartoon. Drag it to peel it off and carry it anywhere; tap it to turn it over.",
     back: "You found Ollie.",
   },
   intro: {
@@ -361,6 +359,14 @@ export const onePage = {
     note: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
   },
   dock: { home: "Home", menu: "Menu" },
+  /** Settings in the right rail (and the dock below 1280px). Both start off. */
+  settings: { label: "Settings", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
+  /** The second sticker in the hero: the full cartoon. */
+  stickers: {
+    fullLabel: "The full cartoon of me. Drag it to peel it off; tap it to turn it over.",
+    fullAlt: "Cartoon of Manish in a doorway with his arms open",
+    fullBack: "Door open, arms open. Come say hi.",
+  },
   /** The tools behind the work. Only tools I actually use and name elsewhere on the site. */
   stack: {
     label: "Stack",
@@ -373,7 +379,8 @@ export const onePage = {
   },
   /** Handwritten notes around the page. */
   hand: {
-    photo: "tap me!",
+    photo: "peel me!",
+    pencil: "throw me!",
     work: "scroll sideways",
     thanks: "thanks, {name}!",
     sticky: "Press C anywhere to copy my email",
@@ -620,7 +627,7 @@ export const journeyPage = {
   title: "A decade of hiring, one craft.",
   lead: "From technical recruiter to head of recruiting and culture, newest first.",
   companiesTitle: "Where I've worked",
-  companiesLead: "Newest first. At Fireflies.ai since its first people hire.",
+  companiesLead: "At Fireflies.ai since its first people hire.",
   sharedRole: "Agency years at",
   rolesLabel: "Roles",
   nowLabel: "Now",
