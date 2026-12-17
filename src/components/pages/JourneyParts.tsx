@@ -6,7 +6,6 @@ import { journeyPage as jp, journeyPreview, work, type JourneyKind } from "@/con
 import { ExperienceList } from "../ui/ExperienceList";
 import { ToneTile } from "../ui/ToneTile";
 
-const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
 
 const HOME_ORG = "Fireflies.ai";
 
@@ -51,18 +50,21 @@ export function JourneyStats() {
   );
 }
 
-/** The changelog's colour key: each kind with its icon and how many entries it has. */
+/** The changelog's key: each kind with its icon and how many entries it has. Sits at the end of the filter row. */
 function KindLegend() {
   const kinds = (Object.keys(KINDS) as JourneyKind[]).filter((k) => k !== "event");
   return (
-    <ul aria-label={jp.legendLabel} className="flex flex-wrap gap-2">
-      {kinds.map((k) => (
-        <li key={k} className="tone-pill gap-1.5 pl-1!" style={tone(KINDS[k].c)}>
-          <ToneTile icon={KINDS[k].icon} c={KINDS[k].c} size="xs" />
-          {jp.kindLabels[k]}
-          <span className="tnum opacity-70">{changelog.filter((e) => e.kind === k).length}</span>
-        </li>
-      ))}
+    <ul aria-label={jp.legendLabel} className="flex shrink-0 items-center gap-3 pr-2">
+      {kinds.map((k) => {
+        const Icon = KINDS[k].icon;
+        return (
+          <li key={k} className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] text-muted">
+            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+            {jp.kindLabels[k]}
+            <span className="tnum">{changelog.filter((e) => e.kind === k).length}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -87,35 +89,37 @@ export function Changelog() {
 
   return (
     <div ref={root} className="scroll-mt-20">
-      <KindLegend />
-      <div className="sticky top-[72px] z-10 mt-4 flex">
-        <div role="group" aria-label={jp.filterLabel} className="segmented scroll-fade max-w-full overflow-x-auto [scrollbar-width:none]">
+      {/* one compact row: the year switcher, then the key. Sticky on a solid background. */}
+      <div className="filter-row">
+        <div role="group" aria-label={jp.filterLabel} className="segmented">
           {[null, ...years].map((y) => (
             <button key={y ?? "all"} type="button" aria-pressed={year === y} onClick={() => pick(y)} className="press tnum">
               {y ?? jp.allYears}
             </button>
           ))}
         </div>
+        <span className="filter-sep" aria-hidden="true" />
+        <KindLegend />
       </div>
 
-      <div key={year ?? "all"} className="page-fade mt-8">
+      <div key={year ?? "all"} className="mt-6">
         {shown.map((y, gi) => (
-          <section key={y} aria-labelledby={`year-${y}`} className={`grid gap-4 md:grid-cols-12 md:gap-6 ${gi ? "mt-10 border-t border-hairline pt-10" : ""}`}>
-            <h3 id={`year-${y}`} className="tnum text-[20px] font-semibold tracking-[-0.02em] text-text md:sticky md:top-[148px] md:col-span-2 md:self-start">
+          <section key={y} aria-labelledby={`year-${y}`} className={`grid gap-4 sm:grid-cols-[72px_1fr] ${gi ? "mt-8 border-t border-hairline pt-8" : ""}`}>
+            <h3 id={`year-${y}`} className="year-head tnum">
               {y}
             </h3>
-            <ol className="space-y-7 md:col-span-10">
+            <ol className="space-y-6">
               {entries
                 .filter((e) => e.year === y)
                 .map((e) => (
-                  <li key={e.title} className="flex gap-3" style={tone(KINDS[e.kind].c)}>
+                  <li key={e.title} className="flex gap-3">
                     <ToneTile icon={KINDS[e.kind].icon} c={KINDS[e.kind].c} size="sm" />
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-x-2">
                         <span className="tone-label">{jp.kindLabels[e.kind]}</span>
                         {e.org !== HOME_ORG && <span className="t-label">{e.org}</span>}
                       </p>
-                      <p className="mt-1 text-[16px] font-semibold tracking-[-0.015em] text-text">{e.title}</p>
+                      <p className="mt-1 t-card text-text">{e.title}</p>
                       <p className="measure mt-1 t-small text-muted">{e.text}</p>
                     </div>
                   </li>
@@ -124,7 +128,7 @@ export function Changelog() {
           </section>
         ))}
         {shown.length < matching.length && (
-          <button type="button" onClick={() => setAll(true)} className="btn-ghost press mt-10 h-11 px-5 text-[15px]">
+          <button type="button" onClick={() => setAll(true)} className="btn-ghost press mt-8 h-11 px-4 text-[15px]">
             {jp.showEarlier}
           </button>
         )}

@@ -25,7 +25,7 @@ export const work = [
   { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", color: "#7c3aed", icon: "mic", url: "https://fireflies.ai" },
   { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", color: "#0f766e", icon: "rocket", url: "https://pesto.tech" },
   { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", color: "#e11d48", icon: "hotel", url: "https://www.oyorooms.com" },
-  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "cap", mark: "Ed" },
+  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", color: "#d97706", icon: "lock", mark: "Ed" },
   { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", color: "#3b7bff", icon: "search", url: "https://anzyglobal.com" },
   { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", color: "#0d9488", icon: "briefcase", mark: "AH" },
 ] as { org: string; role: string; years: string; color: string; /** a key in the experience list's icon map */ icon: string; /** initials for a company with no logo on file */ mark?: string; /** the company's site, only where it is known */ url?: string }[];
@@ -541,6 +541,12 @@ export const closing = {
   ],
 };
 
+/** Pebble, the site mascot that sits above the footer. */
+export const pebble = { label: "Pebble, a small grey stone with a leaf, sitting calmly", title: "Pebble" };
+
+/** Arrows on the sideways rows (work and kind words). */
+export const carousel = { prev: "Previous", next: "Next" };
+
 export const footer = {
   copyright: "Manish Shekhawat",
   /** Under the name in the footer. */
@@ -691,6 +697,8 @@ export const builtPage = {
     keys: "Focus a card and use the arrow keys to move it.",
     sticky: "drag me around!",
     tidy: "Tidy up",
+    play: "Play with the board",
+    hide: "Hide the board",
     empty: "Tap a card to read about it.",
     open: "Open",
     readMore: "More below",

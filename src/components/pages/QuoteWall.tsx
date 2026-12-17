@@ -24,7 +24,7 @@ function Person({ name, role, year, c, big = false }: { name: string; role: stri
   return (
     <figcaption className="flex items-center gap-3">
       <span
-        className={`app-tile shrink-0 rounded-full! font-semibold ${big ? "h-11 w-11 text-[15px]" : "h-9 w-9 text-[13px]"}`}
+        className={`app-tile shrink-0 rounded-full! font-semibold ${big ? "h-10 w-10 text-[14px]" : "h-8 w-8 text-[12px]"}`}
         style={{ "--c": c } as React.CSSProperties}
         aria-hidden="true"
       >
@@ -50,27 +50,27 @@ export function QuoteWall() {
 
   return (
     <>
-      <figure className="reveal card quote-spot tone-top group mt-6 p-6! md:p-10!" style={{ "--c": THEMES[lead.theme].c } as React.CSSProperties}>
+      <figure className="reveal card quote-spot group mt-6">
         <div className="flex items-center justify-between gap-3">
           <ThemeTag theme={lead.theme} />
-          <Quote className="quote-mark h-7 w-7 text-ember" strokeWidth={1.5} aria-hidden="true" />
+          <Quote className="quote-mark h-5 w-5 text-muted" strokeWidth={1.5} aria-hidden="true" />
         </div>
-        <blockquote className="mt-4 max-w-[30ch] text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text md:text-[32px]">{lead.short}</blockquote>
-        <p className="measure mt-4 t-small text-muted">“{lead.quote}”</p>
+        <blockquote className="mt-4 font-serif text-[24px] leading-[1.3] text-text">{lead.short}</blockquote>
+        <p className="mt-3 t-small text-muted">“{lead.quote}”</p>
         <div className="mt-6">
           <Person name={lead.name} role={lead.role} year={lead.year} c={THEMES[lead.theme].c} big />
         </div>
       </figure>
 
-      <ul id="quote-list" className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul id="quote-list" className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {shown.map((q) => (
-          <li key={q.name} className="card tone-top group flex h-full min-w-0 flex-col p-5!" style={{ "--c": THEMES[q.theme].c } as React.CSSProperties}>
+          <li key={q.name} className="card group flex h-full min-w-0 flex-col">
             <figure className="flex h-full flex-col">
               {/* scan line: the theme tag, then the key sentence in bold, then the full quote */}
               <ThemeTag theme={q.theme} />
-              <p className="mt-4 text-[16px] font-semibold leading-snug tracking-[-0.015em] text-text">{q.short}</p>
+              <p className="mt-3 t-card leading-snug text-text">{q.short}</p>
               <blockquote className="mt-2 t-small text-muted">“{q.quote}”</blockquote>
-              <div className="mt-auto pt-5">
+              <div className="mt-auto pt-4">
                 <Person name={q.name} role={q.role} year={q.year} c={THEMES[q.theme].c} />
               </div>
             </figure>
@@ -84,7 +84,7 @@ export function QuoteWall() {
           aria-expanded={all}
           aria-controls="quote-list"
           onClick={() => setAll((v) => !v)}
-          className="btn-ghost group mt-6 h-11 px-5 text-[15px]"
+          className="btn-ghost group mt-4 h-11 px-4 text-[15px]"
         >
           {all ? pp.showFewer : pp.showAll.replace("{n}", String(recommendations.items.length))}
           <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${all ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden="true" />

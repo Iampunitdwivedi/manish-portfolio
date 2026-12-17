@@ -4,7 +4,8 @@ import { CommandPalette } from "@/components/ui/CommandPalette";
 import { Enhancements } from "@/components/ui/Enhancements";
 import { Dock } from "@/components/ui/Dock";
 import { Footer } from "@/components/ui/Footer";
-import { OllieCompanion } from "@/components/ui/OllieCompanion";
+import { SiteChrome } from "@/components/one/Sections";
+import { PaperPlane } from "@/components/ui/PaperPlane";
 import { closing, journey, seo, site, ui } from "@/content";
 import { themeScript } from "@/lib/site";
 import "./globals.css";
@@ -63,10 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {ui.skip}
         </a>
+        <SiteChrome />
         {children}
         <Footer />
         <Dock />
-        <OllieCompanion />
+        <PaperPlane />
         <CommandPalette />
         <Enhancements />
       </body>

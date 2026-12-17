@@ -1,10 +1,8 @@
-import { ArrowUpRight, AudioLines, Briefcase, ChevronDown, GraduationCap, Hotel, Rocket, UserSearch, type LucideIcon } from "lucide-react";
-import Image from "next/image";
-import { companyLogos, experience as ex, journey, journeyPage as jp, ui, work } from "@/content";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { experience as ex, journey, journeyPage as jp, ui, work } from "@/content";
+import { CompanyIcon } from "./CompanyIcon";
 
 
-/** A neutral icon for a company with no logo on file. Companies with a logo show it, in its own colours. */
-const ICONS: Record<string, LucideIcon> = { mic: AudioLines, rocket: Rocket, hotel: Hotel, cap: GraduationCap, search: UserSearch, briefcase: Briefcase };
 const site = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 /** A small link to the company's site, shown only where the site is known. */
@@ -25,27 +23,15 @@ export function ExperienceList({ className = "" }: { className?: string }) {
     <ul className={`card exp-list divide-y divide-hairline overflow-hidden p-0! ${className}`}>
       {work.map((w) => {
         const roles = journey.roles.filter((r) => r.org === w.org);
-        const Icon = ICONS[w.icon] ?? Briefcase;
-        const logo = companyLogos[w.org];
         const multi = roles.length > 1;
         const head = (
           <>
-            {logo ? (
-              <span className={`exp-mark logo-tile h-10 w-10 ${logo.full ? "" : "logo-tile-pad"}`} aria-hidden="true">
-                <Image src={logo.src} alt="" width={80} height={80} className="h-full w-full object-contain" />
-              </span>
-            ) : w.mark ? (
-              <span className="exp-mark mono-tile h-10 w-10" aria-hidden="true">
-                {w.mark}
-              </span>
-            ) : (
-              <span className="exp-mark tone-icon h-10 w-10" aria-hidden="true">
-                <Icon />
-              </span>
-            )}
+            <span className="exp-mark">
+              <CompanyIcon org={w.org} />
+            </span>
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-[16px] font-semibold tracking-[-0.015em] text-text">{w.org}</span>
+                <span className="t-card text-text">{w.org}</span>
                 {multi && <span className="tone-pill tnum">{ex.rolesCount.replace("{n}", String(roles.length))}</span>}
               </span>
               <span className="exp-role mt-0.5 block t-small text-muted">{w.role}</span>
@@ -69,7 +55,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
             {multi ? (
               <details className="exp-details group">
                 {/* a link can't sit inside a summary, so the site link lives in the opened panel */}
-                <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 px-5 py-4 md:px-6">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-4 py-3">
                   {head}
                   {years}
                   <span className="exp-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-muted">
@@ -77,7 +63,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
                   </span>
                   <span className="sr-only">{ex.toggleLabel}</span>
                 </summary>
-                <div className="mb-5 ml-[60px] mr-5 sm:ml-[76px] md:ml-[80px]">
+                <div className="mb-4 ml-16 mr-4">
                   <ol className="ladder" aria-label={jp.rolesLabel}>
                     {roles.map((r) => (
                       <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
@@ -97,7 +83,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
                 </div>
               </details>
             ) : (
-              <div className="flex min-h-[72px] items-center gap-4 px-5 py-4 md:px-6">
+              <div className="flex min-h-16 items-center gap-4 px-4 py-3">
                 {head}
                 {w.url && (
                   <span className="shrink-0 max-md:hidden">

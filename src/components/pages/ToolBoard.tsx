@@ -8,7 +8,6 @@ import { iconFor } from "./BuiltParts";
 type Tool = { title: string; text: string; category: BuiltCategory; icon: typeof Kanban; href?: string; free?: boolean };
 
 const panelIcon: Record<string, typeof Kanban> = { board: Kanban, sourcing: Search, trial: ClipboardCheck, payroll: Wallet };
-const GRAD: Record<BuiltCategory, string> = { Recruiting: "grad-2", Sourcing: "grad-4", "People Ops": "grad-6", Automation: "grad-5" };
 
 const TOOLS: Tool[] = [
   ...bp.live.map((t) => ({ title: t.title, text: t.text, category: t.category, icon: iconFor[t.icon] ?? Search, href: t.href, free: true })),
@@ -43,7 +42,7 @@ function layout(width: number): { pos: Pos[]; height: number; cardW: number } {
 }
 
 /** All 22 tools as cards on a dotted table: drag them anywhere, tap one to read about it, filter by category. */
-export function ToolBoard() {
+export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [pos, setPos] = useState<Pos[]>([]);
@@ -51,7 +50,6 @@ export function ToolBoard() {
   const [cardW, setCardW] = useState(CARD_W);
   const [z, setZ] = useState<number[]>(() => TOOLS.map((_, i) => i));
   const [sel, setSel] = useState<number | null>(null);
-  const [cat, setCat] = useState<BuiltCategory | null>(null);
   const moved = useRef(false);
   const drag = useRef<{ i: number; sx: number; sy: number; ox: number; oy: number } | null>(null);
   const top = useRef(TOOLS.length);
@@ -143,7 +141,7 @@ export function ToolBoard() {
         };
 
   return (
-    <section aria-labelledby="board-title" className="mb-14">
+    <section id="board" aria-labelledby="board-title" className="mt-6">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="board-title" className="sec-title">
@@ -178,9 +176,9 @@ export function ToolBoard() {
                 aria-pressed={sel === i}
                 aria-label={`${t.title}, ${t.category}`}
                 className={`board-card ${sel === i ? "is-selected" : ""} ${dim ? "is-dim" : ""}`}
-                style={{ transform: `translate(${pos[i].x}px, ${pos[i].y}px) rotate(${pos[i].r}deg)`, zIndex: z[i], width: cardW }}
+                style={{ transform: `translate(${pos[i].x}px, ${pos[i].y}px)`, zIndex: z[i], width: cardW }}
               >
-                <span className={`board-card-top ${GRAD[t.category]}`}>
+                <span className="board-card-top">
                   <span className="board-card-icon">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -195,7 +193,7 @@ export function ToolBoard() {
         <div className="board-detail" aria-live="polite" style={at} hidden={!chosen}>
           {chosen ? (
             <>
-              <span className={`board-card-icon ${GRAD[chosen.category]}`} aria-hidden="true">
+              <span className="board-card-icon" aria-hidden="true">
                 <chosen.icon className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
@@ -218,33 +216,23 @@ export function ToolBoard() {
           ) : null}
         </div>
 
-        <div className="board-tabs" role="toolbar" aria-label={bp.filterLabel}>
-          <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)} className="board-tab">
-            {bp.all} <span className="tnum opacity-60">{TOOLS.length}</span>
-          </button>
-          {bp.categories.map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(cat === c ? null : c)} className="board-tab">
-              {c} <span className="tnum opacity-60">{counts[c]}</span>
-            </button>
-          ))}
-        </div>
       </div>
 
     </section>
   );
 }
 
-/** A yellow pencil lying on the table. Decorative. */
+/** A plain grey pencil lying on the table. Decorative. */
 function Pencil() {
   return (
     <svg className="board-pencil" viewBox="0 0 200 40" aria-hidden="true">
       <g transform="rotate(-14 100 20)">
-        <rect x="30" y="12" width="130" height="16" rx="2" fill="#f5c542" />
-        <rect x="30" y="12" width="130" height="5" fill="#ffd966" />
-        <rect x="30" y="23" width="130" height="5" fill="#e0a92a" />
+        <rect x="30" y="12" width="130" height="16" rx="2" fill="#d4d4d8" />
+        <rect x="30" y="12" width="130" height="5" fill="#e4e4e7" />
+        <rect x="30" y="23" width="130" height="5" fill="#a1a1aa" />
         <rect x="160" y="12" width="14" height="16" fill="#c9ccd1" />
-        <rect x="174" y="12" width="14" height="16" rx="3" fill="#f08a8a" />
-        <path d="M30 12 L8 20 L30 28 Z" fill="#f1d3a8" />
+        <rect x="174" y="12" width="14" height="16" rx="3" fill="#d2361f" />
+        <path d="M30 12 L8 20 L30 28 Z" fill="#ececee" />
         <path d="M8 20 L15 17.5 L15 22.5 Z" fill="#3b3b3b" />
       </g>
     </svg>

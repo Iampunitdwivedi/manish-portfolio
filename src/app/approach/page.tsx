@@ -31,7 +31,6 @@ import { approachPage as ap } from "@/content";
 
 export const metadata: Metadata = { title: ap.crumb, description: ap.lead, alternates: { canonical: "/approach" } };
 
-const tone = (c: string) => ({ "--c": c }) as React.CSSProperties;
 type Look = { icon: LucideIcon; c: string };
 const NEUTRAL: Look = { icon: Sparkles, c: "#8b919c" };
 
@@ -78,7 +77,7 @@ export default function ApproachPage() {
     <main id="main" tabIndex={-1} data-mood="plum" className="outline-none">
       <PageHeader crumb={ap.crumb} title={ap.title} lead={ap.lead} />
 
-      <section aria-label={ap.statsLabel} className="container-x pb-2">
+      <section aria-label={ap.statsLabel} className="container-x page-chips">
         <ul className="scroll-fade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {stats.map((s) => (
             <li key={s.href} className="shrink-0">
@@ -93,42 +92,38 @@ export default function ApproachPage() {
         </ul>
       </section>
 
-      <section id="rules" aria-label={ap.title} className="container-x scroll-mt-24 py-12 md:py-18">
-        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+      <section id="rules" aria-label={ap.title} className="container-x scroll-mt-24">
+        <ol className="num-list">
           {ap.rules.map((r, i) => {
             const m = RULES[i] ?? NEUTRAL;
             return (
-              <li
-                key={r.title}
-                className={`reveal card tone-top tone-glow flex h-full flex-col ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}
-                style={{ ...tone(m.c), "--i": i } as React.CSSProperties}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <ToneTile icon={m.icon} c={m.c} size="lg" />
-                  <span className="tone-number tnum" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+              <li key={r.title} className="reveal num-row">
+                <span className="num-n tnum" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <ToneTile icon={m.icon} c={m.c} />
+                <div className="min-w-0">
+                  <h2 className="t-card text-text">{r.title}</h2>
+                  <p className="mt-1 t-small text-muted">{r.text}</p>
                 </div>
-                <h2 className="mt-5 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-text">{r.title}</h2>
-                <p className="mt-2 t-small text-muted">{r.text}</p>
               </li>
             );
           })}
         </ol>
       </section>
 
-      <section aria-labelledby="bots" className="container-x scroll-mt-24 py-12 md:py-18">
+      <section aria-labelledby="bots" className="container-x scroll-mt-24">
         <BlockTitle id="bots" title={ap.botsTitle} lead={ap.botsLead} />
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {ap.bots.map((b, i) => {
             const m = BOTS[i] ?? NEUTRAL;
             return (
-              <li key={b.title} className="reveal card tone-top flex h-full flex-col p-5!" style={{ ...tone(m.c), "--i": i % 3 } as React.CSSProperties}>
+              <li key={b.title} className="reveal card flex h-full flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <ToneTile icon={m.icon} c={m.c} />
                   <span className="tone-pill">{b.category}</span>
                 </div>
-                <h3 className="mt-4 text-[16px] font-semibold tracking-[-0.015em] text-text">{b.title}</h3>
+                <h3 className="mt-4 t-card text-text">{b.title}</h3>
                 <p className="mt-1 t-small text-muted">{b.text}</p>
               </li>
             );
@@ -136,17 +131,20 @@ export default function ApproachPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="how" className="container-x scroll-mt-24 py-12 md:py-18">
+      <section aria-labelledby="how" className="container-x scroll-mt-24">
         <BlockTitle id="how" title={ap.howTitle} lead={ap.howLead} />
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="num-list mt-6">
           {ap.how.map((h, i) => {
             const m = HOW[i] ?? NEUTRAL;
             return (
-              <li key={h.title} className="reveal flex items-start gap-3 rounded-xl border border-hairline bg-surface p-4" style={{ ...tone(m.c), "--i": i % 3 } as React.CSSProperties}>
-                <ToneTile icon={m.icon} c={m.c} size="sm" />
+              <li key={h.title} className="reveal num-row">
+                <span className="num-n tnum" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <ToneTile icon={m.icon} c={m.c} />
                 <div className="min-w-0">
-                  <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-text">{h.title}</h3>
-                  <p className="mt-0.5 t-small text-muted">{h.text}</p>
+                  <h3 className="t-card text-text">{h.title}</h3>
+                  <p className="mt-1 t-small text-muted">{h.text}</p>
                 </div>
               </li>
             );

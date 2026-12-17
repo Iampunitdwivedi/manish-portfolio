@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { closing, onePage } from "@/content";
+import { flyPlane } from "../ui/PaperPlane";
 
 /** Press C anywhere on the home page to copy my email; a small toast says it worked. Skips typing and the menu's g-keys. */
 export function ContactKeys() {
@@ -22,6 +23,7 @@ export function ContactKeys() {
       try {
         await navigator.clipboard.writeText(closing.email);
         setShown(true);
+        flyPlane(document.querySelector("#contact-title"));
         window.clearTimeout(timer);
         timer = window.setTimeout(() => setShown(false), 1800);
       } catch {}
