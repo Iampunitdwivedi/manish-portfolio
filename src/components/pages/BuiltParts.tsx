@@ -75,7 +75,11 @@ function CatTag({ cat }: { cat: BuiltCategory }) {
 /** Category tiles that filter the page, a free-to-try pair, featured tools with product panels, then every other tool grouped by category. */
 export function BuiltBrowser() {
   const [cat, setCat] = useState<BuiltCategory | null>(null);
-  const [board, setBoard] = useState(true);
+  // null = not chosen yet: CSS shows the board from 640px and keeps it tucked away on phones (no layout jump)
+  const [board, setBoard] = useState<boolean | null>(null);
+  const [wide, setWide] = useState(true);
+  useEffect(() => setWide(window.matchMedia("(min-width: 640px)").matches), []);
+  const open = board ?? wide;
   // cards re-mounted by a filter change skip the scroll reveal and show at once
   useEffect(() => {
     if (cat !== null) document.querySelectorAll(".panel-in:not(.in), .reveal:not(.in)").forEach((el) => el.classList.add("in"));
@@ -130,11 +134,24 @@ export function BuiltBrowser() {
       </div>
 
       {/* the draggable board stays tucked away until asked for; it follows the same filter */}
-      <button type="button" onClick={() => setBoard((b) => !b)} aria-expanded={board} aria-controls="board" className="btn-ghost press mt-4 h-11 px-4 text-[15px]">
+      <button type="button" onClick={() => setBoard(!open)} aria-expanded={open} aria-controls="board" className="btn-ghost press mt-4 h-11 px-4 text-[15px]">
         <Shapes className="h-4 w-4" aria-hidden="true" />
-        {board ? bp.board.hide : bp.board.play}
+        {board === null ? (
+          <>
+            <span className="lbl-wide">{bp.board.hide}</span>
+            <span className="lbl-phone">{bp.board.play}</span>
+          </>
+        ) : open ? (
+          bp.board.hide
+        ) : (
+          bp.board.play
+        )}
       </button>
-      {board && <ToolBoard cat={cat} />}
+      {board !== false && (
+        <div className={board === null ? "board-auto" : ""}>
+          <ToolBoard cat={cat} />
+        </div>
+      )}
 
       {live.length > 0 && (
         <section aria-labelledby="live" className="mt-12">
