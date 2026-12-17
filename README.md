@@ -18,7 +18,7 @@ Hiring, people ops and the tools I build for my team, in one calm site.
 
 ## Design
 
-One site, built from the home page: a single reading column, quiet colour and very little motion, so anyone can skim any page in seconds.
+One site, built from the home page: a single reading column that is easy to skim, with pastel pictures, coloured icons, cartoons and small, friendly animations on top.
 
 ### At a glance
 
@@ -26,19 +26,20 @@ One site, built from the home page: a single reading column, quiet colour and ve
 |---|---|
 | **Layout** | Every page uses one 640px column (about 592px of content) between dashed side lines, with the same rails, dividers, dock and footer. Inner grids are one or two columns. |
 | **Type** | Newsreader 36px page titles and 20px section headings. Geist 15px medium card titles, 16px body (1.6 line height) and 14px secondary text. Geist Mono for small labels only. Nothing under 12px, headings in sentence case. |
-| **Colour** | Background `#FCFCFC`, text `#111113`, secondary `#5F5F68`, one accent `#D2361F`. Green only for the "Open to a chat" dot. One soft off-white tile behind visuals; no gradients or glows. |
+| **Colour** | Background `#FCFCFC`, text `#111113`, secondary `#5F5F68`, accent `#D2361F`. Pastel tiles sit behind pictures, and each icon wears its own colour on a soft tint. |
 | **Spacing** | An 8px scale: 48px above and below every section, 24px between a heading and its content. |
-| **Cards** | 1px light border, 12px radius, 16px padding, no resting shadow, equal heights in a row. |
-| **Motion** | Content fades in once with an 8px rise over 300ms. Nothing loops except Pebble's breathing. Reduced motion turns everything off. |
+| **Cards** | 1px light border and 12px radius, equal heights in a row, and a small lift on hover. |
+| **Motion** | Content fades in once with an 8px rise. The status pill cycles, the candidate board moves a card every few seconds, company logos glide past, icons tilt and emoji wiggle on hover, and Pebble breathes. Reduced motion turns everything off. |
 | **Access** | Tap targets of at least 40px, WCAG AA text in both themes, and no sideways scroll at 375px. |
 
 ### Little touches
 
 - 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms. In the closing "Say hello", a light dashed trail draws itself once.
-- 🪨 **Pebble and Ollie.** Two mascots, one place each. See [Mascots](#mascots).
+- 🧑‍🎨 **My cartoon everywhere.** It flips over on Home and sits as a tilted sticker with a handwritten note in every inner page header.
+- 🪨 **Pebble and Ollie.** See [Mascots](#mascots).
 - ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
-- 🔇 **Less noise.** At most one handwritten note and one "Open to a chat" per screen. Sideways rows end in a partial card with arrows, never a cut word.
+- ✍️ **Handwriting.** "tap me!", "scroll sideways", a thank-you on each quote, a taped sticky note and my signature. Sideways rows end in a partial card with arrows, never a cut word.
 - 🅼 **Site mark.** The "M" squircle in the accent is the favicon, home-screen icon and share-image mark.
 
 ### Pages
@@ -47,7 +48,7 @@ One site, built from the home page: a single reading column, quiet colour and ve
 |---|---|
 | [Home](#home-page) | Who I am, the work, proof, notes, stack and "Let's build your team?" |
 | [`/journey`](#journey-page) | Companies, a filterable changelog, off-sites, teams, countries and education |
-| [`/built`](#built-page) | Every tool I've built, with an optional drag-around board |
+| [`/built`](#built-page) | Every tool I've built, on a drag-around board and a clean list |
 | [`/approach`](#approach-page) | Five rules I hire by, the automations behind them and how I work |
 | [`/praise`](#praise-page) | Awards, recommendations, earlier wins and certifications |
 | `/hello` | Email first (press C to copy), then LinkedIn, GitHub and Off the clock |
@@ -95,19 +96,19 @@ Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the styl
 
 ## Home page
 
-The base for every page: one column between dashed guide lines, Newsreader titles over Geist body text, neutral tiles and no glow.
+The base for every page: one column between dashed guide lines, Newsreader titles over Geist body text, pastel picture tiles and coloured icons.
 
 - **Dock.** The site's navigation floats at the bottom centre: Home, Journey, Built, Approach, Praise and Say hello. Below 1280px it also holds search (⌘K) and the theme switch, and below 768px it shows the current page and a **Menu** that opens upwards.
-- **Status pill.** A thin pill at the top that reads "Hiring for Fireflies.ai". It stays still and slides away once you scroll, so it never covers text.
+- **Status pill.** A thin pill at the top cycles through what I am doing now, and slides away once you scroll, so it never covers text.
 - **Side rails (1280px up, every page).** Left: "Open to a chat", what I'm doing now, the quick facts, Gurugram with its coordinates and my local time. Right: theme, search and Follow me links (LinkedIn, GitHub, email).
 - **Hero.** My cartoon on a card that tilts gently on hover (tap to turn it over and find Ollie), my name, what I do with the Fireflies.ai logo inline, one line of background, and how to reach me.
-- **Work.** A sideways row of six cards, each with a live preview on a soft off-white tile, with arrows and a partial next card. **See all 22 tools** links to Built.
+- **Work.** A sideways row of six pastel picture cards, each with a live preview of the tool, arrows and a handwritten "scroll sideways". **See all 22 tools** links to Built.
 - **Experience.** Company icon, company, role, a dotted leader and the years, newest first. On phones the role sits under the company.
-- **Proof.** The three numbers with their sources, the Kind words row with arrows (a handwritten thank-you appears on the card under your pointer), and the company logos in one still, wrapped row.
+- **Proof.** The three numbers with their sources, the Kind words row with coloured initials and a handwritten thank-you on each card, and the company logos gliding past on a slow strip that pauses under your pointer.
 - **Notes.** The five latest things I built or shipped, from the Journey changelog.
-- **Stack.** Build (Claude, Devin), Ship (Vercel, GitHub, Next.js, React, TypeScript) and Run (Slack, Gem, Wellfound, Calamari), each on the same neutral tile. Edit `onePage.stack` in `src/content.ts`.
-- **Ollie and Off the clock.** Ollie (every tap shows the next of his 12 moods) and my interests as small neutral chips.
-- **Closing.** "Let's build your [cartoon] team? ↳ Say hello" in Newsreader 32px, a dashed paper-plane trail, my email with a copy button, the press-**C** hint and my signature.
+- **Stack.** Build (Claude, Devin), Ship (Vercel, GitHub, Next.js, React, TypeScript) and Run (Slack, Gem, Wellfound, Calamari), each with its own coloured mark that tilts on hover. Edit `onePage.stack` in `src/content.ts`.
+- **Ollie and Off the clock.** On a dotted backdrop: Ollie (every tap shows the next of his 12 moods) and my interests as emoji chips that wiggle on hover.
+- **Closing.** A taped sticky note, a big "LET'S BUILD YOUR [cartoon] TEAM? ↳ SAY HELLO", a dashed paper-plane trail, my email with a copy button and my signature.
 - **Footer.** Pebble sitting on the dashed line, my avatar with my name and role, the links in two groups, and a bottom line with the year, city and live local time.
 
 **To change it:** all the words are `onePage` in `src/content.ts`; the six work cards are `onePage.work.items` (`shot` picks the preview). The sections and the shared chrome (`SiteChrome`) are in `src/components/one/Sections.tsx`; the photo card, Ollie card, status pill and rails are in `src/components/one/Client.tsx`; the arrow rows are in `src/components/one/Carousel.tsx`; and the dock is in `src/components/ui/Dock.tsx`.
@@ -140,7 +141,7 @@ The base for every page: one column between dashed guide lines, Newsreader title
 | Who | Where and what |
 |---|---|
 | **Pebble** | A small, smooth, rounded grey stone with two half-closed eyes, a tiny mouth and one leaf. Calm and patient. Sits once per page on the dashed line above the footer and never floats over content. It breathes slowly (a 4-second cycle) and blinks now and then. Hover it and its eyes open with a small nod. When the paper plane flies, Pebble watches it go. Drawing: `src/components/ui/Pebble.tsx` |
-| **Ollie the owl** | Lives only in the Ollie card on the home page (and behind my cartoon when you flip it). Every tap shows the next of his 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Drawing: `src/components/ui/Owl.tsx` |
+| **Ollie the owl** | Keeps you company in the corner on wide screens (stepping aside near the footer), lives in the Ollie card on Home and hides behind my cartoon when you flip it. Every tap shows the next of his 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Drawing: `src/components/ui/Owl.tsx` |
 
 My illustrated avatar is the face of the site: in the hero, the closing line and the footer. All mascot motion stops when "reduce motion" is on.
 
@@ -148,12 +149,12 @@ My illustrated avatar is the face of the site: in the hero, the closing line and
 
 **One container everywhere** (`src/components/ui/CompanyIcon.tsx`): 32px, white, a 1px light border and an 8px radius, with the official logo file centred at about 20px. A logo with its own background keeps it inside the same container. Companies with no logo on file get a neutral icon: a lock for EdTech (stealth) and a briefcase for Astra HR Services. Links go to fireflies.ai, pesto.tech, oyorooms.com and anzyglobal.com (Anzy Careers now trades as Anzy Global).
 
-**Home strip** ("Hired for and alongside teams at"): `journey.companies`, each with its official logo from `public/logos/`, in one still, wrapped row. To add one, put a square PNG or SVG in `public/logos/` and add a line to `companyLogos` in `src/content.ts`, keyed by the name exactly as written.
+**Home strip** ("Hired for and alongside teams at"): `journey.companies`, each with its official logo from `public/logos/`, on a slow strip that pauses under your pointer (a still, wrapped row with reduced motion). To add one, put a square PNG or SVG in `public/logos/` and add a line to `companyLogos` in `src/content.ts`, keyed by the name exactly as written.
 
 ## Built page
 
 - **One filter bar.** All tools plus Recruiting, Sourcing, People Ops and Automation, each with its count. It filters the list and the board.
-- **Play with the board.** A toggle opens the draggable board: all 22 tools as straight, neutral cards on a dotted table. Drag them anywhere (or focus one and use the arrow keys; Shift moves further). Tap or press Enter for a small card with what the tool does and, for the free tools, an Open link. **Tidy up** puts every card back. It loads only when opened. Code: `src/components/pages/ToolBoard.tsx`; words: `builtPage.board`.
+- **The board.** Open by default: all 22 tools as tilted pastel cards on a dotted table, with a sticky note and a pencil. Drag them anywhere (or focus one and use the arrow keys; Shift moves further). Tap or press Enter for a small card with what the tool does and, for the free tools, an Open link. **Tidy up** puts every card back, and **Hide the board** tucks it away. Code: `src/components/pages/ToolBoard.tsx`; words: `builtPage.board`.
 - **Free to try.** The two public tools, with Free and No sign-in tags and Try it and Code buttons.
 - **Featured.** Four product previews with made-up data, each with its category and title.
 - **Everything else.** A clean two-column list: one card per category with its name, one line and a count, then its tools.

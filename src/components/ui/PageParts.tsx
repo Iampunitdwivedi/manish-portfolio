@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { crumbs, upNext } from "@/content";
+import { crumbs, pageAvatar, upNext } from "@/content";
 
 /** Every subpage opens the same way: a quiet breadcrumb, one large headline and one line, on the plain canvas. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
     <header className="col page-head">
-      <div className={art ? "grid items-center gap-8 md:grid-cols-12" : ""}>
-        <div className={art ? "md:col-span-8" : ""}>
+      <div className="page-head-row">
+        <div className="min-w-0">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 t-small text-muted">
               <li>
@@ -24,7 +25,12 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
           <h1 className="t-h2 mt-6">{title}</h1>
           <p className="body mt-3">{lead}</p>
         </div>
-        {art && <div className="reveal mx-auto w-full max-w-[220px] md:col-span-4 md:max-w-[240px]">{art}</div>}
+        {art ?? (
+          <div className="page-avatar" aria-hidden="true">
+            <Image src="/avatar-face.jpg" alt="" width={144} height={144} loading="eager" className="page-avatar-img" />
+            <span className="hand-note page-avatar-note">{pageAvatar.notes[crumb] ?? pageAvatar.fallback}</span>
+          </div>
+        )}
       </div>
     </header>
   );

@@ -541,6 +541,12 @@ export const closing = {
   ],
 };
 
+/** My cartoon in the corner of each inner page, with a handwritten note. Keyed by the page crumb. */
+export const pageAvatar = {
+  notes: { Journey: "ten years in!", Built: "I made these!", Approach: "how I hire", Praise: "so kind ♥", "Say hello": "say hi!", "Not found": "oops!" } as Record<string, string>,
+  fallback: "hi there!",
+};
+
 /** Pebble, the site mascot that sits above the footer. */
 export const pebble = { label: "Pebble, a small grey stone with a leaf, sitting calmly", title: "Pebble" };
 

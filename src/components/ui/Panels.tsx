@@ -64,8 +64,6 @@ export function CandidateBoard({ live = false }: { live?: boolean }) {
         setCols(next);
         setMoved(who);
         setActivity((a) => [{ who, text: `${b.movedLabel} ${b.columns[from + 1]}`, when: b.justNow }, ...a].slice(0, 3));
-        // one move the first time it is seen, then it rests: nothing on the site loops
-        window.clearInterval(id);
         return;
       }
     }, TICK);

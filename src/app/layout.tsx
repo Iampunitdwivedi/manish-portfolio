@@ -5,6 +5,7 @@ import { Enhancements } from "@/components/ui/Enhancements";
 import { Dock } from "@/components/ui/Dock";
 import { Footer } from "@/components/ui/Footer";
 import { SiteChrome } from "@/components/one/Sections";
+import { OllieCompanion } from "@/components/ui/OllieCompanion";
 import { PaperPlane } from "@/components/ui/PaperPlane";
 import { closing, journey, seo, site, ui } from "@/content";
 import { themeScript } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <Dock />
+        <OllieCompanion />
         <PaperPlane />
         <CommandPalette />
         <Enhancements />

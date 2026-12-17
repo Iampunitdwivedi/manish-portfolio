@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, ChefHat, CornerDownRight, Dumbbell, Footprints, Globe2, Mail, Music, Sparkles, Users, Volleyball, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CornerDownRight, Mail, Sparkles, Users, Wrench, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { closing, companyLogos, homeHero, journeyPage, kindWords, life, onePage as o, proof, site, ui, work } from "@/content";
@@ -116,12 +116,12 @@ export function OneWork() {
       <Head id="work" label={o.work.label} more={{ label: o.work.seeAll.label, href: o.work.seeAll.href }} />
       <p className="body -mt-2 mb-6">{o.work.idea}</p>
       <Carousel label={o.work.label} hint={o.hand.work} className="work-row">
-        {o.work.items.map((w) => {
+        {o.work.items.map((w, i) => {
           const Draw = SHOTS[w.shot];
           const out = external(w.href);
           const inner = (
             <>
-              <span className="work-tile">
+              <span className={`work-tile grad-${(i % 6) + 1}`}>
                 <span className="work-window">
                   <Shot>
                     <Draw />
@@ -177,6 +177,7 @@ export function OneExperience() {
   );
 }
 
+const INITIAL_BG = ["grad-1", "grad-4", "grad-5"];
 const initials = (name: string) =>
   name
     .split(" ")
@@ -204,12 +205,12 @@ export function OneProof() {
         <Head id="kind" label={o.kind.label} more={o.kind.more} />
       </div>
       <Carousel label={kindWords.label} className="quote-row">
-        {kindWords.items.map((q) => (
+        {kindWords.items.map((q, i) => (
           <li key={q.name} className="quote-card">
             <figure className="flex h-full flex-col">
               <blockquote className="flex-1 text-[15px] leading-relaxed text-text">“{q.text}”</blockquote>
               <figcaption className="mt-4 flex items-center gap-2.5">
-                <span className="initials" aria-hidden="true">
+                <span className={`initials ${INITIAL_BG[i % 3]}`} aria-hidden="true">
                   {initials(q.name)}
                 </span>
                 <span className="min-w-0 text-[13px] leading-tight">
@@ -238,11 +239,11 @@ export function OneNotes() {
     <section id="notes" aria-labelledby="notes-title" className="col sec">
       <Head id="notes" label={o.notes.label} more={o.notes.more} />
       <ol className="space-y-1">
-        {notes.map((n) => {
+        {notes.map((n, i) => {
           const Icon = NOTE_ICON[n.kind] ?? Wrench;
           return (
             <li key={n.title} className="note-row">
-              <span className="note-icon" aria-hidden="true">
+              <span className={`note-icon grad-${(i % 6) + 1}`} aria-hidden="true">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">
@@ -260,6 +261,21 @@ export function OneNotes() {
   );
 }
 
+/** A small mark for each tool: a glyph on its own colour. */
+const TOOL_MARK: Record<string, { glyph: string; bg: string; fg?: string }> = {
+  Claude: { glyph: "✳", bg: "#d97757" },
+  Devin: { glyph: "D", bg: "#1f6feb" },
+  Vercel: { glyph: "▲", bg: "#111113" },
+  GitHub: { glyph: "GH", bg: "#24292f" },
+  "Next.js": { glyph: "N", bg: "#000000" },
+  React: { glyph: "⚛", bg: "#20232a", fg: "#61dafb" },
+  TypeScript: { glyph: "TS", bg: "#3178c6" },
+  Slack: { glyph: "#", bg: "#4a154b" },
+  Gem: { glyph: "◆", bg: "#7c5cff" },
+  Wellfound: { glyph: "W", bg: "#ec4a4a" },
+  Calamari: { glyph: "C", bg: "#0e9f6e" },
+};
+
 export function OneStack() {
   return (
     <section id="stack" aria-labelledby="stack-title" className="col sec">
@@ -271,11 +287,11 @@ export function OneStack() {
             <h3 className="corner-label mb-2">{g.title}</h3>
             <ul className="space-y-2">
               {g.items.map((t) => {
+                const m = TOOL_MARK[t.name];
                 return (
-                  <li key={t.name} className="flex items-center gap-3">
-                    {/* no official logo files are bundled, so every tool gets the same neutral tile */}
-                    <span className="tool-mark" aria-hidden="true">
-                      {t.name[0]}
+                  <li key={t.name} className="stack-item flex items-center gap-3">
+                    <span className="tool-mark" style={{ background: m?.bg, color: m?.fg ?? "#fff", fontSize: m && m.glyph.length === 1 ? 16 : undefined }} aria-hidden="true">
+                      {m?.glyph ?? t.name[0]}
                     </span>
                     <span className="min-w-0 leading-tight">
                       <span className="block text-[15px] font-medium text-text">{t.name}</span>
@@ -292,30 +308,27 @@ export function OneStack() {
   );
 }
 
-export const LIFE_ICON: Record<string, LucideIcon> = { run: Footprints, bolt: Dumbbell, ball: Volleyball, music: Music, chef: ChefHat, book: BookOpen, globe: Globe2 };
+const LIFE_EMOJI: Record<string, string> = { run: "🏃", bolt: "💪", ball: "🏀", music: "🎸", chef: "🍳", book: "📚", globe: "🌍" };
 
 export function OneCorner() {
   return (
-    <section aria-label={o.corner.life.label} className="col sec">
+    <section aria-label={o.corner.life.label} className="col sec dot-grid">
       <div className="grid gap-3 sm:grid-cols-2">
         <OllieCard />
         <div className="corner-card">
-          <span className="corner-art" aria-hidden="true">
-            <Footprints className="h-7 w-7" />
-            <Music className="h-7 w-7" />
+          <span className="corner-art grad-5 text-[30px]" aria-hidden="true">
+            <span className="wiggle -rotate-6">🏃</span>
+            <span className="wiggle wiggle-2 rotate-6">🎸</span>
           </span>
           <span className="min-w-0">
             <span className="corner-label">{o.corner.life.label}</span>
             <span className="block text-[15px] font-medium text-text">{o.corner.life.title}</span>
             <ul className="mt-1.5 flex flex-wrap gap-1">
-              {life.items.map((l) => {
-                const Icon = LIFE_ICON[l.icon] ?? Sparkles;
-                return (
-                  <li key={l.label} className="life-chip">
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" /> {l.label}
-                  </li>
-                );
-              })}
+              {life.items.map((l) => (
+                <li key={l.label} className="life-chip">
+                  <span aria-hidden="true">{LIFE_EMOJI[l.icon] ?? "•"}</span> {l.label}
+                </li>
+              ))}
             </ul>
           </span>
         </div>
@@ -328,6 +341,9 @@ export function OneContact() {
   const [a, b, c] = o.closing.lines;
   return (
     <section id="contact" aria-labelledby="contact-title" className="col sec">
+      <p className="sticky-note" aria-hidden="true">
+        {o.hand.sticky}
+      </p>
       <h2 id="contact-title" className="big-cta">
         <span className="block">{a}</span>
         <span className="flex items-center gap-3">
@@ -351,9 +367,9 @@ export function OneContact() {
         </a>
         <CopyEmail />
       </div>
-      <p className="mt-2 flex items-center gap-2 text-[14px] text-muted">
-        <kbd className="keycap">C</kbd> {o.hand.sticky}
-      </p>
+      <span className="sr-only">
+        <kbd>C</kbd> {o.contact.copyHint}
+      </span>
       <p className="signature" aria-hidden="true">
         {o.hand.signature}
       </p>
