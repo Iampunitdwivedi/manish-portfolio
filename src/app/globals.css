@@ -2071,14 +2071,6 @@ button.corner-card:hover {
   background: rgba(0, 0, 0, 0.35);
   color: #f4f4f5;
 }
-.board-free {
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 1px 7px;
-  font-size: 10px;
-  font-weight: 600;
-  color: #166534;
-}
 .dark .board-free {
   background: rgba(0, 0, 0, 0.4);
   color: #86efac;
@@ -2320,85 +2312,6 @@ main > section.container-x.page-chips::before {
   padding-top: 0;
 }
 
-/* ---- type ---- */
-.t-hero,
-.t-h2,
-.hero-name {
-  font-family: var(--font-serif);
-  font-size: 36px;
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-@media (min-width: 768px) {
-  .t-hero,
-  .t-h2,
-  .hero-name {
-    font-size: 36px;
-  }
-}
-.t-section,
-.sec-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-@media (min-width: 768px) {
-  .t-section {
-    font-size: 20px;
-  }
-}
-.t-card {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.005em;
-}
-.body {
-  font-size: 16px;
-  line-height: 1.6;
-}
-.t-small {
-  font-size: 14px;
-}
-.t-label {
-  font-size: 13px;
-}
-/* Geist Mono only for small labels */
-.tone-label,
-.corner-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-/* ---- one card ---- */
-.card {
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  padding: 16px;
-  box-shadow: none;
-}
-@media (min-width: 768px) {
-  .card {
-    padding: 16px;
-  }
-}
-.lift:hover {
-  box-shadow: none;
-  border-color: var(--hairline-strong);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lift:hover {
-    transform: none;
-  }
-}
 .mini-card {
   display: flex;
   height: 100%;
@@ -2409,14 +2322,6 @@ main > section.container-x.page-chips::before {
   background: var(--surface);
   padding: 8px 12px;
 }
-.icon-chip,
-.tone-icon,
-.praise-icon,
-.app-icon {
-  box-shadow: none;
-  border-color: var(--hairline);
-}
-
 /* ---- company icons: one 32px white container, logo at ~20px ---- */
 .co-icon {
   display: inline-flex;
@@ -2490,121 +2395,6 @@ main > section.container-x.page-chips::before {
   }
 }
 
-/* ---- neutral tiles: no pastel gradients anywhere; one soft off-white tile behind visuals ---- */
-.grad-1,
-.grad-2,
-.grad-3,
-.grad-4,
-.grad-5,
-.grad-6 {
-  background: var(--sunk) !important;
-}
-.work-tile,
-.corner-art,
-.board-card-top,
-.board-card-icon {
-  background: var(--sunk);
-}
-.work-tile {
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px var(--hairline);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .work-card:hover .work-tile {
-    transform: none;
-    box-shadow: inset 0 0 0 1px var(--hairline-strong);
-  }
-}
-.work-window {
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-.work-chip {
-  box-shadow: 0 0 0 1px var(--hairline);
-  backdrop-filter: none;
-}
-.note-icon,
-.initials {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow: none;
-  color: var(--text);
-}
-.dark .note-icon,
-.dark .initials {
-  color: var(--text);
-}
-.initials {
-  width: 32px;
-  height: 32px;
-  font-size: 12px;
-}
-.tool-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline);
-  background: var(--sunk);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 400;
-  box-shadow: none;
-}
-.corner-card {
-  border-radius: 12px;
-  padding: 16px;
-  height: 100%;
-}
-.corner-art {
-  gap: 4px;
-  color: var(--muted);
-}
-.life-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  padding: 4px 12px;
-  font-size: 13px;
-  color: var(--text);
-}
-.corner-card .life-chip {
-  min-height: 0;
-  padding: 2px 8px;
-  font-size: 12px;
-}
-.stat-grid {
-  border-style: solid;
-  border-color: var(--hairline);
-  border-radius: 12px;
-}
-.stat {
-  padding: 16px;
-}
-.stat + .stat {
-  border-left-style: solid;
-  border-color: var(--hairline);
-}
-.stat-value {
-  font-size: 32px;
-}
-.quote-card {
-  border-radius: 12px;
-  height: 100%;
-}
-.quote-row {
-  grid-auto-columns: minmax(248px, 1fr);
-  align-items: stretch;
-}
-@media (min-width: 640px) {
-  .quote-row {
-    grid-auto-columns: calc((100% - 12px) / 2.2);
-  }
-}
-
 /* ---- carousels: a clean partial next card, visible arrows, fade instead of a cut word ---- */
 .carousel {
   position: relative;
@@ -2675,16 +2465,6 @@ main > section.container-x.page-chips::before {
   transform: translate(-50%, -48px);
   pointer-events: none;
 }
-.now-dot {
-  background: var(--ember);
-}
-.now-text {
-  animation: none !important;
-}
-.avail-dot::after {
-  display: none;
-  animation: none;
-}
 /* the right rail carries theme and search on wide screens, so the dock shows page links only */
 @media (min-width: 1280px) {
   .dock-sep,
@@ -2695,64 +2475,6 @@ main > section.container-x.page-chips::before {
 }
 body {
   padding-bottom: 0;
-}
-
-/* ---- handwriting: one note per screen, in the one accent ---- */
-.hand-note,
-.dark .hand-note,
-.hand-thanks,
-.dark .hand-thanks {
-  color: var(--ember);
-}
-.marker,
-.dark .marker {
-  background: none;
-  text-decoration: underline;
-  text-decoration-color: var(--ember);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-}
-/* the thank-you notes show one at a time, on the card under the pointer or focus */
-.hand-thanks {
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease);
-}
-.quote-card:hover .hand-thanks,
-.quote-card:focus-within .hand-thanks {
-  opacity: 1;
-}
-.signature {
-  margin-top: 24px;
-  font-size: 40px;
-}
-
-/* ---- the closing line: same words and avatar, Newsreader 32px, sentence case ---- */
-.big-cta,
-.big-cta-link {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-transform: none;
-}
-.big-cta {
-  color: var(--muted);
-}
-.big-cta-img {
-  width: 56px;
-  height: 36px;
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px var(--hairline);
-  transform: none;
-}
-.big-cta-link {
-  min-height: 48px;
-  color: var(--text);
-}
-.big-cta-arrow {
-  width: 24px;
-  height: 24px;
 }
 
 /* ---- the photo card: a gentle tilt on hover, the tap still turns it over ---- */
@@ -3040,10 +2762,6 @@ body {
     padding-inline: 0;
   }
 }
-.board-card {
-  box-shadow: none;
-  border-color: var(--hairline);
-}
 .board-card.is-selected {
   border-color: var(--text);
 }
@@ -3092,16 +2810,213 @@ body {
   font-size: 12px;
 }
 
-/* nothing loops except Pebble's breathing */
-.owl-eyes {
-  animation: none !important;
+
+/* ===========================================================================
+   PLAYFUL LAYER. The shared one-site layout stays; colour, characters and
+   motion come back on top of it: pastel tiles, coloured icons, handwriting,
+   a cartoon in every page header and small, friendly animations.
+   =========================================================================== */
+
+/* coloured icon tiles: each icon in its own colour on a soft tint of it */
+.tone-icon,
+.praise-icon {
+  border-color: color-mix(in srgb, var(--c, var(--muted)) 28%, transparent);
+  background: color-mix(in srgb, var(--c, var(--muted)) 12%, var(--surface));
+  color: var(--c, var(--text));
+  box-shadow: none;
+  transition: transform var(--dur-base) var(--ease);
 }
-.marquee-track {
-  animation: none !important;
+.dark .tone-icon,
+.dark .praise-icon {
+  background: color-mix(in srgb, var(--c, var(--muted)) 20%, var(--surface));
+  color: color-mix(in srgb, var(--c, var(--text)) 70%, #fff);
 }
-/* the board's sticky note: off-white paper, not yellow */
-.board-sticky {
-  background: var(--surface);
-  color: var(--ember);
-  box-shadow: 0 0 0 1px var(--hairline-strong);
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .tone-icon,
+  .mini-card:hover .tone-icon,
+  .num-row:hover .tone-icon,
+  .card:hover .praise-icon {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+/* cards lift a little on hover again */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-card,
+  .num-row,
+  .quote-card,
+  .note-row,
+  .stack-item {
+    transition: transform var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
+  }
+  .mini-card:hover,
+  .quote-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hairline-strong);
+  }
+  .num-row:hover {
+    background: var(--sunk);
+  }
+  .stack-item:hover .tool-mark {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .note-row:hover .note-icon {
+    transform: rotate(-8deg);
+  }
+}
+.tool-mark,
+.note-icon {
+  transition: transform var(--dur-base) var(--ease);
+}
+
+/* the sideways rows: equal-height quote cards, a handwritten hint */
+.quote-card {
+  height: 100%;
+}
+.quote-row {
+  align-items: stretch;
+  grid-auto-columns: minmax(248px, 1fr);
+}
+@media (min-width: 640px) {
+  .quote-row {
+    grid-auto-columns: calc((100% - 12px) / 2.2);
+  }
+}
+.carousel-hint {
+  font-family: var(--font-hand), cursive;
+  font-size: 20px;
+  line-height: 1;
+  color: #c2410c;
+  transform: rotate(-3deg);
+}
+.dark .carousel-hint {
+  color: #ff8a65;
+}
+.carousel-hint::after {
+  content: " →";
+}
+
+/* a cartoon sticker in every inner page header, with a handwritten note */
+.page-head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+}
+.page-avatar {
+  position: relative;
+  margin-top: 40px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(5deg);
+}
+@media (min-width: 640px) {
+  .page-avatar {
+    width: 84px;
+    height: 84px;
+    margin-right: 8px;
+  }
+}
+.page-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  border: 3px solid var(--surface);
+  object-fit: cover;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.45), 0 0 0 1px var(--hairline);
+}
+.page-avatar-note {
+  left: auto;
+  right: 4px;
+  top: calc(100% + 8px);
+  transform: rotate(-6deg);
+  font-size: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-avatar {
+    transition: transform 400ms var(--ease);
+    animation: sticker-in 600ms var(--ease) both;
+  }
+  .page-avatar:hover {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  @keyframes sticker-in {
+    from {
+      opacity: 0;
+      transform: rotate(18deg) scale(0.7);
+    }
+  }
+}
+
+/* emoji that wiggle on hover */
+@media (prefers-reduced-motion: no-preference) {
+  .corner-card:hover .wiggle {
+    animation: wiggle 600ms var(--ease);
+  }
+  .corner-card:hover .wiggle-2 {
+    animation-delay: 80ms;
+  }
+  @keyframes wiggle {
+    25% {
+      transform: rotate(-14deg) translateY(-3px);
+    }
+    60% {
+      transform: rotate(10deg);
+    }
+  }
+}
+.wiggle {
+  display: inline-block;
+}
+
+/* the right rail: even rows, icons, one rhythm */
+.rail {
+  font-size: 13px;
+}
+.rail-right {
+  width: 184px;
+  text-align: left;
+}
+.rail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rail-row {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 0 0 0 10px;
+  color: var(--muted);
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+.rail-row:hover {
+  background: var(--sunk);
+  color: var(--text);
+}
+.rail-row > button {
+  width: 40px;
+  height: 40px;
+}
+.rail-row .keycap {
+  margin-right: 6px;
+}
+.rail-link {
+  padding-right: 13px;
+  color: var(--text);
+}
+.rail-label {
+  margin: 10px 0 2px;
+  border-top: 1px dashed var(--hairline-strong);
+  padding: 12px 10px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-left {
+  width: 184px;
+  line-height: 2;
 }

@@ -9,6 +9,7 @@ type Tool = { title: string; text: string; category: BuiltCategory; icon: typeof
 
 const panelIcon: Record<string, typeof Kanban> = { board: Kanban, sourcing: Search, trial: ClipboardCheck, payroll: Wallet };
 
+const GRAD: Record<BuiltCategory, string> = { Recruiting: "grad-2", Sourcing: "grad-4", "People Ops": "grad-6", Automation: "grad-5" };
 const TOOLS: Tool[] = [
   ...bp.live.map((t) => ({ title: t.title, text: t.text, category: t.category, icon: iconFor[t.icon] ?? Search, href: t.href, free: true })),
   ...bp.featured.map((t) => ({ title: t.title, text: t.text, category: t.category, icon: panelIcon[t.panel] ?? ChartLine })),
@@ -176,9 +177,9 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
                 aria-pressed={sel === i}
                 aria-label={`${t.title}, ${t.category}`}
                 className={`board-card ${sel === i ? "is-selected" : ""} ${dim ? "is-dim" : ""}`}
-                style={{ transform: `translate(${pos[i].x}px, ${pos[i].y}px)`, zIndex: z[i], width: cardW }}
+                style={{ transform: `translate(${pos[i].x}px, ${pos[i].y}px) rotate(${pos[i].r}deg)`, zIndex: z[i], width: cardW }}
               >
-                <span className="board-card-top">
+                <span className={`board-card-top ${GRAD[t.category]}`}>
                   <span className="board-card-icon">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -193,7 +194,7 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
         <div className="board-detail" aria-live="polite" style={at} hidden={!chosen}>
           {chosen ? (
             <>
-              <span className="board-card-icon" aria-hidden="true">
+              <span className={`board-card-icon ${GRAD[chosen.category]}`} aria-hidden="true">
                 <chosen.icon className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
@@ -222,17 +223,17 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
   );
 }
 
-/** A plain grey pencil lying on the table. Decorative. */
+/** A yellow pencil lying on the table. Decorative. */
 function Pencil() {
   return (
     <svg className="board-pencil" viewBox="0 0 200 40" aria-hidden="true">
       <g transform="rotate(-14 100 20)">
-        <rect x="30" y="12" width="130" height="16" rx="2" fill="#d4d4d8" />
-        <rect x="30" y="12" width="130" height="5" fill="#e4e4e7" />
-        <rect x="30" y="23" width="130" height="5" fill="#a1a1aa" />
+        <rect x="30" y="12" width="130" height="16" rx="2" fill="#f5c542" />
+        <rect x="30" y="12" width="130" height="5" fill="#ffd966" />
+        <rect x="30" y="23" width="130" height="5" fill="#e0a92a" />
         <rect x="160" y="12" width="14" height="16" fill="#c9ccd1" />
-        <rect x="174" y="12" width="14" height="16" rx="3" fill="#d2361f" />
-        <path d="M30 12 L8 20 L30 28 Z" fill="#ececee" />
+        <rect x="174" y="12" width="14" height="16" rx="3" fill="#f08a8a" />
+        <path d="M30 12 L8 20 L30 28 Z" fill="#f1d3a8" />
         <path d="M8 20 L15 17.5 L15 22.5 Z" fill="#3b3b3b" />
       </g>
     </svg>

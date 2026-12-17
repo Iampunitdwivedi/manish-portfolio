@@ -98,7 +98,7 @@ function CatTag({ cat }: { cat: BuiltCategory }) {
 /** Category tiles that filter the page, a free-to-try pair, featured tools with product panels, then every other tool grouped by category. */
 export function BuiltBrowser() {
   const [cat, setCat] = useState<BuiltCategory | null>(null);
-  const [board, setBoard] = useState(false);
+  const [board, setBoard] = useState(true);
   // cards re-mounted by a filter change skip the scroll reveal and show at once
   useEffect(() => {
     if (cat !== null) document.querySelectorAll(".panel-in:not(.in), .reveal:not(.in)").forEach((el) => el.classList.add("in"));

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { onePage as o } from "@/content";
@@ -8,9 +9,15 @@ import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
-/** The thin status pill at the top. It stays still and slides away once the reader scrolls, so it never covers text. */
+/** The thin status pill at the top: cycles through what I am doing now, and slides away once the reader scrolls. */
 export function NowPill() {
   const [hidden, setHidden] = useState(false);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setI((n) => (n + 1) % o.now.length), 3200);
+    return () => window.clearInterval(t);
+  }, []);
   useEffect(() => {
     const on = () => setHidden(window.scrollY > 24);
     on();
@@ -20,7 +27,9 @@ export function NowPill() {
   return (
     <div className={`status-pill ${hidden ? "is-hidden" : ""}`} aria-hidden="true">
       <span className="now-dot" />
-      <span className="now-text">{o.now[0]}</span>
+      <span key={i} className="now-text">
+        {o.now[i]}
+      </span>
     </div>
   );
 }
@@ -77,7 +86,7 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
             {o.rails.status}
           </p>
           <ul className="mt-4 space-y-1">
-            {[...o.now.slice(1).filter((n) => n !== o.rails.status), ...facts].map((f) => (
+            {facts.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
@@ -92,26 +101,33 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
         </div>
       </aside>
       <aside className="rail rail-right" aria-label={o.rails.follow}>
-        <div className="flex flex-col items-end">
-          <div className="flex items-center gap-1">
+        <div className="rail-panel">
+          <div className="rail-row">
             <span>{o.rails.theme}</span>
             <ThemeToggle />
           </div>
-          <button type="button" onClick={openPalette} className="inline-flex h-11 items-center gap-2 hover:text-text">
-            {o.rails.search}
+          <button type="button" onClick={openPalette} className="rail-row">
+            <span>{o.rails.search}</span>
             <kbd className="keycap" suppressHydrationWarning>
               {mac ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
-          <p className="mt-4 border-t border-dashed border-hairline-strong pt-4">{o.rails.follow}</p>
-          <ul className="flex flex-col items-end">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-text hover:underline">
-                  {l.label} ↗
-                </a>
-              </li>
-            ))}
+          <p className="rail-label">{o.rails.follow}</p>
+          <ul>
+            {links.map((l) => {
+              const Icon = /linkedin/i.test(l.href) ? Linkedin : /github/i.test(l.href) ? Github : Mail;
+              return (
+                <li key={l.href}>
+                  <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="rail-row rail-link">
+                    <span className="inline-flex items-center gap-2">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {l.label}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </aside>

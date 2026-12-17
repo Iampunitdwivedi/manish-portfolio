@@ -71,7 +71,7 @@ export default function HelloPage() {
             const m = LIFE[i.icon] ?? NEUTRAL;
             return (
               <li key={i.label} className="life-chip">
-                <m.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                <m.icon className="h-3.5 w-3.5" style={{ color: m.c }} aria-hidden="true" />
                 {i.label}
               </li>
             );
