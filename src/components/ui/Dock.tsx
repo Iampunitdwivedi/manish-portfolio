@@ -1,11 +1,11 @@
 "use client";
 
-import { ChevronUp, Search } from "lucide-react";
+import { ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { onePage as o, pageLinks, ui } from "@/content";
-import { ThemeToggle } from "./ThemeToggle";
+import { DockSettings } from "./Settings";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
 
@@ -81,13 +81,7 @@ export function Dock() {
           ))}
         </ul>
         <span className="dock-sep" aria-hidden="true" />
-        <button type="button" onClick={openPalette} aria-keyshortcuts="Meta+K Control+K" title={ui.paletteTitle} className="dock-icon">
-          <Search className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">{ui.paletteLabel}</span>
-        </button>
-        <span className="dock-theme">
-          <ThemeToggle />
-        </span>
+        <DockSettings />
       </div>
     </nav>
   );

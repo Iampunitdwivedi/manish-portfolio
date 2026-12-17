@@ -6,6 +6,7 @@ import { Dock } from "@/components/ui/Dock";
 import { Footer } from "@/components/ui/Footer";
 import { SiteChrome } from "@/components/one/Sections";
 import { PaperPlane } from "@/components/ui/PaperPlane";
+import { Snow, SoundFx } from "@/components/ui/Settings";
 import { closing, journey, seo, site, ui } from "@/content";
 import { themeScript } from "@/lib/site";
 import "./globals.css";
@@ -69,6 +70,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Dock />
         <PaperPlane />
+        <Snow />
+        <SoundFx />
         <CommandPalette />
         <Enhancements />
       </body>

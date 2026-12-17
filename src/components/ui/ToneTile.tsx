@@ -1,13 +1,16 @@
 import type { LucideIcon } from "lucide-react";
 
-/** A neutral 32px icon tile. The colour passed in is kept as a hook only; nothing on the site is colour-coded. */
+/** A friendly palette: a tile without its own colour gets one from here, picked from the icon's name so it never changes. */
+const PALETTE = ["#2f6fec", "#0d9488", "#8b5cf6", "#e0901a", "#db2777", "#16a34a", "#0284c7", "#d2361f"];
+const pick = (name: string) => PALETTE[[...name].reduce((n, ch) => n + ch.charCodeAt(0), 0) % PALETTE.length];
+
+/** A 32px icon tile: the icon in its colour on a soft tint of it. */
 export function ToneTile({ icon: Icon, c, size = "md" }: { icon: LucideIcon; c: string; size?: "xs" | "sm" | "md" | "lg" }) {
-  // one size everywhere (32px), except the tiny legend tile
   const box = size === "xs" ? "h-6 w-6" : "h-8 w-8";
-  const glyph = size === "xs" ? "h-3.5 w-3.5" : "h-4 w-4";
+  const colour = c || pick(Icon.displayName ?? Icon.name ?? "icon");
   return (
-    <span className={`tone-icon ${box}`} style={{ "--c": c } as React.CSSProperties} aria-hidden="true">
-      <Icon className={glyph} strokeWidth={1.75} />
+    <span className={`tone-icon ${box}`} style={{ "--c": colour } as React.CSSProperties} aria-hidden="true">
+      <Icon strokeWidth={1.75} />
     </span>
   );
 }

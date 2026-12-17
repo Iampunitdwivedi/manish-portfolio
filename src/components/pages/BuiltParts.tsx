@@ -47,6 +47,8 @@ export { iconFor };
 
 /** Each category has one icon. */
 const CATS: Record<BuiltCategory, typeof Kanban> = { Recruiting: Briefcase, Sourcing: Search, "People Ops": Users, Automation: Zap };
+/** Each category has one colour; its tools wear it. */
+const CAT_C: Record<BuiltCategory, string> = { Recruiting: "#2f6fec", Sourcing: "#0d9488", "People Ops": "#8b5cf6", Automation: "#e0901a" };
 /** Featured tools have no icon field; each takes the icon of what its preview shows. */
 const PANEL_ICON: Record<PanelKey, typeof Kanban> = { board: Kanban, sourcing: ListFilter, trial: ClipboardCheck, payroll: Wallet };
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, "-");
@@ -66,7 +68,7 @@ function ToolRow({ t }: { t: Tool }) {
   return (
     <li className="tool-row">
       <div className="row row-top">
-        <span className="tone-icon h-8 w-8" aria-hidden="true">
+        <span className="tone-icon h-8 w-8" style={{ "--c": CAT_C[t.category] } as React.CSSProperties} aria-hidden="true">
           <t.icon className="h-4 w-4" strokeWidth={1.75} />
         </span>
         <span className="min-w-0 flex-1">
@@ -149,7 +151,9 @@ export function BuiltBrowser() {
         return (
           <section key={g} id={slug(g)} aria-labelledby={`${slug(g)}-title`} className="tool-group">
             <h2 id={`${slug(g)}-title`} className="sec-title flex items-center gap-2">
-              <Icon className="h-4 w-4 text-muted" aria-hidden="true" />
+              <span className="tone-icon h-8 w-8" style={{ "--c": CAT_C[g] } as React.CSSProperties} aria-hidden="true">
+                <Icon className="h-4 w-4" strokeWidth={1.75} />
+              </span>
               {g}
             </h2>
             <p className="sec-lead">{bp.categoryNotes[g]}</p>

@@ -360,7 +360,7 @@ export const onePage = {
   },
   dock: { home: "Home", menu: "Menu" },
   /** Settings in the right rail (and the dock below 1280px). Both start off. */
-  settings: { label: "Settings", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
+  settings: { label: "Settings", commands: "Commands", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
   /** The second sticker in the hero: the full cartoon. */
   stickers: {
     fullLabel: "The full cartoon of me. Drag it to peel it off; tap it to turn it over.",
@@ -553,9 +553,6 @@ export const pageAvatar = {
   notes: { Journey: "ten years in!", Built: "I made these!", Approach: "how I hire", Praise: "so kind ♥", "Say hello": "say hi!", "Not found": "oops!" } as Record<string, string>,
   fallback: "hi there!",
 };
-
-/** Pebble, the calm stone mascot that sits once per page above the footer. */
-export const pebble = { label: "Pebble, a small grey stone with sleepy eyes and a leaf", title: "Pebble" };
 
 /** Arrows on the sideways rows (work and kind words). */
 export const carousel = { prev: "Previous", next: "Next" };

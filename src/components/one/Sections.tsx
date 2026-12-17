@@ -78,11 +78,11 @@ export function OneWork() {
     <section id="work" aria-labelledby="work-title" className="col sec">
       <Head id="work" label={o.work.label} more={{ label: o.work.seeAll.label, href: o.work.seeAll.href }} />
       <ul className="work-grid">
-        {items.map((w) => {
+        {items.map((w, i) => {
           const Draw = SHOTS[w.shot];
           const inner = (
             <>
-              <span className="work-tile">
+              <span className={`work-tile grad-${i + 1}`}>
                 <span className="work-window">
                   <Shot>
                     <Draw />
@@ -166,9 +166,9 @@ export function OneProof() {
         <Head id="kind" label={o.kind.label} more={o.kind.more} />
       </div>
       <ul className="rows">
-        {kindWords.items.slice(0, 3).map((q) => (
+        {kindWords.items.slice(0, 3).map((q, i) => (
           <li key={q.name} className="row row-top">
-            <span className="initials" aria-hidden="true">
+            <span className={`initials grad-${[1, 4, 5][i]}`} aria-hidden="true">
               {initials(q.name)}
             </span>
             <figure className="min-w-0 flex-1">
