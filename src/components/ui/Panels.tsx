@@ -184,3 +184,48 @@ export function PayrollPanel() {
     </Window>
   );
 }
+
+/** 5. X-Ray Finder: one query, the networks it covers. */
+export function XRayPanel() {
+  const x = panels.xray;
+  return (
+    <Window title={x.title}>
+      <div className="space-y-4 p-4" aria-hidden="true">
+        <div>
+          <p className="pb-2 text-[12px] font-medium text-muted">{x.queryLabel}</p>
+          <p className="rounded-lg border border-hairline bg-surface p-3 font-mono text-[12px] leading-relaxed text-text">{x.query}</p>
+        </div>
+        <div>
+          <p className="pb-2 text-[12px] font-medium text-muted">{x.networksLabel}</p>
+          <ul className="flex flex-wrap gap-2">
+            {x.networks.map((n) => (
+              <li key={n} className="rounded-full border border-hairline bg-surface px-3 py-1 text-[12px] text-text">
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Window>
+  );
+}
+
+/** 6. Boolean Search Stringer: one role, a string per place to search. */
+export function BooleanPanel() {
+  const x = panels.boolean;
+  return (
+    <Window title={x.title}>
+      <div className="p-4" aria-hidden="true">
+        <p className="rounded-lg border border-hairline bg-surface px-3 py-2 text-[13px] text-text">{x.role}</p>
+        <ul className="mt-3 space-y-2">
+          {x.strings.map((s) => (
+            <li key={s.target} className="rounded-lg border border-hairline bg-surface p-3">
+              <p className="text-[12px] font-medium text-text">{s.target}</p>
+              <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Window>
+  );
+}
