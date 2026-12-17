@@ -438,6 +438,8 @@ export const footer = {
     },
   ],
   backToTop: "Back to top",
+  /** The bottom line names the city instead of repeating the name shown above it. */
+  place: "Gurugram, India",
   searchHint: "to search",
 };
 

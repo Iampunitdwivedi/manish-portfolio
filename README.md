@@ -13,8 +13,8 @@ White space, plain type, one accent and quiet motion, so an executive can skim a
 - **Spacing.** An 8px scale. Sections sit 72px apart on desktop and 48px on phones, with almost no divider lines.
 - **Surfaces.** One card style: white (or near-black) fill, a 1px light border and a 12px radius. A shadow appears only on hover, on things you can click.
 - **Icons.** One set (Lucide), one stroke width, the glyph always half its tile, in near-black (white in dark mode) on a white tile with a thin border.
-- **Footer.** My name and role on the left, the links in two labelled groups (Explore: Journey, Built, Approach, Praise; Connect: Say hello, LinkedIn, GitHub) so it never repeats the top bar, then a bottom line with the copyright, a ⌘K hint and Back to top.
-- **Site mark.** The "M" squircle uses the accent token, so it is the same coral-red as links in each theme. The favicon, home-screen icon and share image use `#d2361f` with a white M.
+- **Footer.** Ollie with my name and role on the left (the name appears once; the top bar already has the avatar), the links in two labelled groups (Explore: Journey, Built, Approach, Praise; Connect: Say hello, LinkedIn, GitHub) so it never repeats the top bar, then a bottom line with the year and city, a ⌘K hint and Back to top.
+- **Site mark.** The "M" squircle is the favicon, home-screen icon and share-image mark, in the accent `#d2361f` with a white M. It no longer appears on the page itself.
 - **Dark and light.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button. Each link is an easy 48px tap.
@@ -63,7 +63,7 @@ All colours are tokens at the top of `src/app/globals.css`, one set for dark and
 | `--hairline` | white 9% | ink 9% | Borders |
 | `--text` | `#f4f4f5` | `#111113` | Body text |
 | `--muted` | `#a1a1aa` | `#5f5f68` | The one grey for secondary text (passes AA) |
-| `--ember` | `#ff6a55` | `#d2361f` | The one accent: the hero's second line, links, focus rings and the site mark |
+| `--ember` | `#ff6a55` | `#d2361f` | The one accent: the hero's second line, links and focus rings |
 | `--ok` | `#4ade80` | `#16a34a` | Status only |
 
 Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the stylesheet on purpose, so nothing turns colourful again by accident.
@@ -106,7 +106,7 @@ The site has one mascot, **Ollie the owl**:
 | Where | What Ollie does |
 |---|---|
 | Corner companion (1280px and wider) | Sits in the empty margin beside the content, so it never covers text or links. Appears once the hero scrolls away. Its mood follows the section in view; a click gives a reaction in a small bubble. Hover it and press × to minimise it to a small button; the site remembers that choice |
-| Footer (below 1280px) | Where there is no free margin, Ollie sits on the footer's bottom line beside Back to top, with the same click reactions |
+| Footer (every width) | Ollie is the footer's mark, beside my name and role, with the same click reactions shown under the role. The corner Ollie steps aside while the footer is on screen, so there are never two |
 
 Ollie has 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. All mascot motion stops when "reduce motion" is on.
 

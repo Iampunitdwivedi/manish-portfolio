@@ -31,7 +31,7 @@ function useOllie() {
 }
 
 /**
- * The corner companion: Ollie the owl, on screens 1280px and wider, where it sits in the empty margin beside
+ * The corner companion: Ollie the owl, on screens 1280px and wider (hidden while the footer, which has its own Ollie, is on screen), where it sits in the empty margin beside
  * the content and never covers text or links. Its mood follows the section in view or the page; a click gets
  * a reaction. It can be minimised to a small button, and that choice is remembered.
  * On the home page it appears once the hero has scrolled away.
@@ -39,7 +39,17 @@ function useOllie() {
 export function OllieCompanion() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [visible, setVisible] = useState(!onHome);
+  const [scrolled, setVisible] = useState(!onHome);
+  const [footerInView, setFooterInView] = useState(false);
+  // the footer has its own Ollie, so the corner one steps aside while the footer is on screen
+  const visible = scrolled && !footerInView;
+  useEffect(() => {
+    const f = document.querySelector("footer");
+    if (!f) return;
+    const io = new IntersectionObserver(([e]) => setFooterInView(e.isIntersecting));
+    io.observe(f);
+    return () => io.disconnect();
+  }, [pathname]);
   const [min, setMin] = useState(false);
   const { mood, setMood, line, react } = useOllie();
 
@@ -134,17 +144,21 @@ export function OllieCompanion() {
 
 }
 
-/** Below 1280px there is no free margin, so Ollie sits in the footer instead: same reactions, nothing covered. */
-export function FooterOllie() {
+/** Ollie as the footer's mark, beside the name and role, at every width. A click gets a reaction, shown under the role. */
+export function FooterOllie({ name, tagline }: { name: string; tagline: string }) {
   const { mood, line, react } = useOllie();
   return (
-    <span className="flex items-center gap-2 xl:hidden">
-      <button type="button" onClick={react} aria-label={ollie.buttonLabel} className="inline-flex h-11 w-11 items-end justify-center">
-        <Owl mood={asOwl(mood)} className="h-10 w-10" follow={false} />
+    <div className="flex items-start gap-3">
+      <button type="button" onClick={react} aria-label={ollie.buttonLabel} className="inline-flex h-12 w-12 shrink-0 items-end justify-center">
+        <Owl mood={asOwl(mood)} className="h-12 w-12" follow={false} />
       </button>
-      <span role="status" className="t-small text-muted">
-        {line ?? ""}
-      </span>
-    </span>
+      <div className="pt-1">
+        <p className="text-[15px] font-semibold tracking-[-0.01em] text-text">{name}</p>
+        <p className="t-small text-muted">{tagline}</p>
+        <p role="status" className="mt-1 min-h-[1.55em] t-small text-text">
+          {line ?? ""}
+        </p>
+      </div>
+    </div>
   );
 }

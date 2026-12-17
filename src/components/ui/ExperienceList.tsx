@@ -48,7 +48,7 @@ export function ExperienceList({ className = "" }: { className?: string }) {
                 <span className="text-[16px] font-semibold tracking-[-0.015em] text-text">{w.org}</span>
                 {multi && <span className="tone-pill tnum">{ex.rolesCount.replace("{n}", String(roles.length))}</span>}
               </span>
-              <span className="mt-0.5 block t-small text-muted">{w.role}</span>
+              <span className="exp-role mt-0.5 block t-small text-muted">{w.role}</span>
               <span className="mt-0.5 block t-small text-muted tnum sm:hidden">{w.years}</span>
               {/* on phones the site link sits under the role (never inside a summary) */}
               {!multi && w.url && (
