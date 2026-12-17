@@ -158,7 +158,7 @@ export const recognition = {
   certifications: [
     { icon: "users", title: "Data-Driven Diversity Recruiting", issuer: "SeekOut", date: "2021", mark: "S", color: "#7a3fd1" },
     { icon: "megaphone", title: "Employer Branding Certification", issuer: "hirist", date: "2021", mark: "h", color: "#f05a28" },
-    { icon: "handshake", title: "Frictionless Sales Certified", issuer: "HubSpot", date: "2020", mark: "H", color: "#ff5c35" },
+    { icon: "target", title: "Frictionless Sales Certified", issuer: "HubSpot", date: "2020", mark: "H", color: "#ff5c35" },
     { icon: "chart", title: "Google Analytics for Beginners", issuer: "Google", date: "2020", mark: "G", color: "#4285f4" },
     { icon: "code", title: "Tech Recruiter Certification Program", issuer: "hirist", date: "2020", mark: "h", color: "#f05a28" },
     { icon: "badge", title: "Tech Recruitment Certified Professional", issuer: "SkillPanel", date: "2020", mark: "SP", color: "#7c3aed" },
@@ -467,8 +467,10 @@ export const proof = {
   label: "Proof",
   title: "Measured, not claimed.",
   lead: "Three rates from Fireflies.ai, each with its source.",
+  /** Offer acceptance year by year (LinkedIn), shown once as a small chart under the numbers. */
+  history: { label: "Offer acceptance by year", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
   items: [
-    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Up from 66% in 2021, then 83% in 2022, 83% in 2024 and 87% in 2025. Source: LinkedIn." },
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn." },
     { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
     { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
   ],
@@ -823,7 +825,6 @@ export const approachPage = {
     { title: "Feedback to every candidate, even the no.", text: "An open role costs less than a bad hire, and less than a bad reputation." },
     { title: "The process flexes. The bar doesn't.", text: "Every market brings different norms; the standard stays the same." },
   ],
-  rulesTitle: "The rules",
   botsTitle: "Automation in practice",
   botsLead: "Rule three, day to day. The bots draft and I approve, so nothing sends on its own.",
   botsLink: { label: "See every automation on Built", href: "/built#automation" },
@@ -852,7 +853,7 @@ export const approachPage = {
 
 export const praisePage = {
   crumb: "Praise",
-  title: "Awards and kind words.",
+  title: "Recognition.",
   lead: "Awards, certifications and recommendations from people I've hired.",
   awardsTitle: "Awards",
   awardsLead: "Five Fireflies.ai awards in five years.",

@@ -162,6 +162,20 @@ export function OneProof() {
         ))}
       </ul>
 
+      {/* offer acceptance, year by year: one small bar chart, said once */}
+      <figure className="history">
+        <figcaption className="row-sub">{proof.history.label}</figcaption>
+        <ol className="history-bars">
+          {proof.history.points.map((pt) => (
+            <li key={pt.year}>
+              <span className="history-value tnum">{pt.value}%</span>
+              <span className="history-bar" style={{ height: `${(pt.value - 40) * 1.4}px` }} aria-hidden="true" />
+              <span className="history-year tnum">{pt.year}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+
       <div className="mt-12">
         <Head id="kind" label={o.kind.label} more={o.kind.more} />
       </div>

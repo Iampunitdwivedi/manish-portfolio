@@ -1,6 +1,9 @@
 "use client";
 
 import {
+  Hourglass,
+  LayoutDashboard,
+  TextSearch,
   ChevronDown,
   Shapes,
   Wallet,
@@ -12,7 +15,6 @@ import {
   Briefcase,
   CalendarDays,
   ChartLine,
-  ClipboardCheck,
   Compass,
   FileText,
   Flame,
@@ -20,7 +22,6 @@ import {
   Inbox,
   Kanban,
   LayoutGrid,
-  ListFilter,
   MessageSquare,
   Network,
   Scale,
@@ -50,7 +51,7 @@ const CATS: Record<BuiltCategory, typeof Kanban> = { Recruiting: Briefcase, Sour
 /** Each category has one colour; its tools wear it. */
 const CAT_C: Record<BuiltCategory, string> = { Recruiting: "#2f6fec", Sourcing: "#0d9488", "People Ops": "#8b5cf6", Automation: "#e0901a" };
 /** Featured tools have no icon field; each takes the icon of what its preview shows. */
-const PANEL_ICON: Record<PanelKey, typeof Kanban> = { board: Kanban, sourcing: ListFilter, trial: ClipboardCheck, payroll: Wallet };
+const PANEL_ICON: Record<PanelKey, typeof Kanban> = { board: LayoutDashboard, sourcing: TextSearch, trial: Hourglass, payroll: Wallet };
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, "-");
 
 type Tool = { title: string; text: string; category: BuiltCategory; icon: typeof Kanban; href?: string; repo?: string; panel?: PanelKey };
