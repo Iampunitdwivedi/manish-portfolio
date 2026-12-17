@@ -23,4 +23,4 @@ export function setTheme(t: "dark" | "light") {
 }
 
 /** Runs before first paint, so there is never a flash of the wrong theme. Light first: a stored choice wins, otherwise light. */
-export const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}d.classList.add(t)})()`;
+export const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}d.classList.add(t);var p=(location.pathname.split('/')[1]||'');d.dataset.page=['journey','built','approach','praise','hello'].indexOf(p)>-1?p:(p===''?'home':'other')})()`;

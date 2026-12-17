@@ -1,32 +1,28 @@
-import { AudioLines, Briefcase, Building, Code, GraduationCap, Users, type LucideIcon } from "lucide-react";
-import Image from "next/image";
-import { companyLogos, work } from "@/content";
+import { AudioLines, Briefcase, Building, Car, Code, CreditCard, FlaskConical, GraduationCap, Package, Shirt, ShoppingCart, Users, Utensils, type LucideIcon } from "lucide-react";
+import { SIX } from "@/lib/palette";
 
-/** Where a company has no logo file, an outline icon in its own colour stands in. */
-const ICON: Record<string, LucideIcon> = {
-  "Fireflies.ai": AudioLines,
-  "Pesto Tech": Code,
-  OYO: Building,
-  "EdTech (stealth)": GraduationCap,
-  "Anzy Careers": Users,
-  "Astra HR Services": Briefcase,
+/** One white Lucide icon on a solid colour tile per company. No logos. */
+const ICON: Record<string, [LucideIcon, number]> = {
+  "Fireflies.ai": [AudioLines, 0],
+  "Pesto Tech": [Code, 2],
+  OYO: [Building, 4],
+  "EdTech (stealth)": [GraduationCap, 3],
+  "Anzy Careers": [Users, 1],
+  "Astra HR Services": [Briefcase, 5],
+  Amazon: [Package, 3],
+  Flipkart: [ShoppingCart, 5],
+  Uber: [Car, 1],
+  Swiggy: [Utensils, 0],
+  "Walmart Labs": [FlaskConical, 2],
+  Myntra: [Shirt, 4],
+  Visa: [CreditCard, 5],
 };
 
-/** One 32px white tile for every company: the real logo where we have it, otherwise a coloured outline icon. */
 export function CompanyIcon({ org }: { org: string }) {
-  const logo = companyLogos[org];
-  if (logo) {
-    return (
-      <span className="co-icon co-logo" aria-hidden="true">
-        <Image src={logo.src} alt="" width={40} height={40} className="co-img" />
-      </span>
-    );
-  }
-  const Icon = ICON[org] ?? Briefcase;
-  const c = work.find((w) => w.org === org)?.color ?? "#5f5f68";
+  const [Icon, i] = ICON[org] ?? [Briefcase, 5];
   return (
-    <span className="co-icon co-tint" style={{ "--c": c } as React.CSSProperties} aria-hidden="true">
-      <Icon className="co-glyph" strokeWidth={1.75} />
+    <span className="co-icon co-solid" style={{ "--c": SIX[i] } as React.CSSProperties} aria-hidden="true">
+      <Icon className="co-glyph" strokeWidth={2} />
     </span>
   );
 }
