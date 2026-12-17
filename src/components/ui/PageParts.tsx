@@ -5,7 +5,7 @@ import { crumbs, upNext } from "@/content";
 /** Every subpage opens the same way: a quiet breadcrumb, one large headline and one line, on the plain canvas. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
-    <header className="container-x pb-8 pt-12 md:pb-10 md:pt-16">
+    <header className="col page-head">
       <div className={art ? "grid items-center gap-8 md:grid-cols-12" : ""}>
         <div className={art ? "md:col-span-8" : ""}>
           <nav aria-label="Breadcrumb">
@@ -21,8 +21,8 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
               </li>
             </ol>
           </nav>
-          <h1 className="t-h2 mt-5 max-w-[20ch]">{title}</h1>
-          <p className="measure mt-3 text-[17px] text-muted">{lead}</p>
+          <h1 className="t-h2 mt-6">{title}</h1>
+          <p className="body mt-3">{lead}</p>
         </div>
         {art && <div className="reveal mx-auto w-full max-w-[220px] md:col-span-4 md:max-w-[240px]">{art}</div>}
       </div>
@@ -50,11 +50,11 @@ export function UpNext({ from }: { from: string }) {
   const n = upNext.map[from];
   if (!n) return null;
   return (
-    <div className="container-x pb-16 md:pb-24">
+    <div className="container-x up-next">
       <Link href={n.href} className="reveal card lift group flex items-center justify-between gap-6">
         <span>
           <span className="t-label block">{upNext.label}</span>
-          <span className="t-card mt-2 block">{n.title}</span>
+          <span className="t-card mt-1 block">{n.title}</span>
           <span className="mt-1 block t-small text-muted">{n.text}</span>
         </span>
         <span className="icon-chip">

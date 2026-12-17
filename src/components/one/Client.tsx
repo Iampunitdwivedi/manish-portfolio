@@ -8,22 +8,19 @@ import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** The thin status pill at the top of the page; cycles every few seconds, still under reduced motion. */
+/** The thin status pill at the top. It stays still and slides away once the reader scrolls, so it never covers text. */
 export function NowPill() {
-  const [i, setI] = useState(0);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    if (reduced()) return;
-    const t = window.setInterval(() => setI((n) => (n + 1) % o.now.length), 3200);
-    return () => window.clearInterval(t);
+    const on = () => setHidden(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <div className="status-pill" aria-hidden="true">
+    <div className={`status-pill ${hidden ? "is-hidden" : ""}`} aria-hidden="true">
       <span className="now-dot" />
-      <span key={i} className="now-text">
-        {o.now[i]}
-      </span>
+      <span className="now-text">{o.now[0]}</span>
     </div>
   );
 }
@@ -52,7 +49,7 @@ export function OllieCard() {
   const next = () => setM((cur) => MOODS[(MOODS.indexOf(cur) + 1) % MOODS.length]);
   return (
     <button type="button" onClick={next} className="corner-card group text-left" aria-label={`${o.corner.ollie.title}. ${o.corner.ollie.hint}`}>
-      <span className="corner-art grad-3">
+      <span className="corner-art">
         <Owl mood={m} follow={false} className="h-20 w-20 transition-transform duration-200 group-hover:-rotate-6" />
       </span>
       <span className="min-w-0">
@@ -67,7 +64,7 @@ export function OllieCard() {
   );
 }
 
-/** Wide screens only: status and place on the left, theme, search and links on the right. */
+/** Wide screens only (1280px up), on every page: status, now and place on the left; theme, search and links on the right. */
 export function Rails({ links, facts }: { links: { label: string; href: string }[]; facts: string[] }) {
   const [mac, setMac] = useState(true);
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
@@ -80,7 +77,7 @@ export function Rails({ links, facts }: { links: { label: string; href: string }
             {o.rails.status}
           </p>
           <ul className="mt-4 space-y-1">
-            {facts.map((f) => (
+            {[...o.now.slice(1).filter((n) => n !== o.rails.status), ...facts].map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>

@@ -12,7 +12,7 @@ export function Enhancements() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.in), .draw:not(.in)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.in), .draw:not(.in), main > .sec:not(.in)"));
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;
