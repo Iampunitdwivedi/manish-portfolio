@@ -27,7 +27,7 @@ const EDU = [GraduationCap, School];
 
 export default function JourneyPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-page="journey" className="outline-none">
       <PageHeader title={jp.title} lead={jp.lead} />
 
       <Section id="companies" title={jp.companiesTitle} lead={jp.companiesLead}>

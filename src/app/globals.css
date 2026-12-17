@@ -3871,3 +3871,83 @@ main > section.container-x .life-chip {
     display: block;
   }
 }
+
+/* ===========================================================================
+   COLOUR ICONS. Glossy gradient tiles with a white glyph, like a polished app
+   icon. Each page has its own palette, so every page looks a little different:
+   Journey cool blues and teals, Approach violets and pinks, Praise warm golds,
+   Say hello corals and roses; Built keeps one colour per category.
+   =========================================================================== */
+.tone-icon,
+.praise-icon,
+.dark .tone-icon,
+.dark .praise-icon {
+  border: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c, #6d5dfc) 72%, #fff), var(--c, #6d5dfc) 70%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 14px -8px var(--c, #6d5dfc);
+}
+.tone-icon svg,
+.praise-icon svg {
+  stroke-width: 2;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .row:hover .tone-icon,
+  .row:hover .praise-icon,
+  .row:hover .co-icon {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+.tone-icon,
+.praise-icon,
+.co-icon {
+  transition: transform var(--dur-base) var(--ease);
+}
+
+/* each page's palette, cycling down its rows */
+main[data-page="journey"] .rows > li:nth-child(5n + 1) .tone-icon { --c: #2563eb !important; }
+main[data-page="journey"] .rows > li:nth-child(5n + 2) .tone-icon { --c: #0891b2 !important; }
+main[data-page="journey"] .rows > li:nth-child(5n + 3) .tone-icon { --c: #0d9488 !important; }
+main[data-page="journey"] .rows > li:nth-child(5n + 4) .tone-icon { --c: #6366f1 !important; }
+main[data-page="journey"] .rows > li:nth-child(5n + 5) .tone-icon { --c: #0284c7 !important; }
+main[data-page="journey"] #countries .tone-icon { --c: #0d9488 !important; }
+
+main[data-page="approach"] .rows > li:nth-child(5n + 1) .tone-icon { --c: #7c3aed !important; }
+main[data-page="approach"] .rows > li:nth-child(5n + 2) .tone-icon { --c: #db2777 !important; }
+main[data-page="approach"] .rows > li:nth-child(5n + 3) .tone-icon { --c: #9333ea !important; }
+main[data-page="approach"] .rows > li:nth-child(5n + 4) .tone-icon { --c: #e11d48 !important; }
+main[data-page="approach"] .rows > li:nth-child(5n + 5) .tone-icon { --c: #6366f1 !important; }
+
+main[data-page="praise"] .rows > li:nth-child(4n + 1) .praise-icon { --c: #f59e0b !important; }
+main[data-page="praise"] .rows > li:nth-child(4n + 2) .praise-icon { --c: #f97316 !important; }
+main[data-page="praise"] .rows > li:nth-child(4n + 3) .praise-icon { --c: #eab308 !important; }
+main[data-page="praise"] .rows > li:nth-child(4n + 4) .praise-icon { --c: #ef4444 !important; }
+
+main[data-page="hello"] .rows > li:nth-child(4n + 1) .tone-icon { --c: #f43f5e !important; }
+main[data-page="hello"] .rows > li:nth-child(4n + 2) .tone-icon { --c: #fb7185 !important; }
+main[data-page="hello"] .rows > li:nth-child(4n + 3) .tone-icon { --c: #f97316 !important; }
+main[data-page="hello"] .rows > li:nth-child(4n + 4) .tone-icon { --c: #ec4899 !important; }
+main[data-page="hello"] #elsewhere .rows > li:nth-child(1) .tone-icon { --c: #0a66c2 !important; }
+main[data-page="hello"] #elsewhere .rows > li:nth-child(2) .tone-icon { --c: #24292f !important; }
+main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
+
+/* the outline icons for companies with no logo, in their own colour */
+.co-tint,
+.dark .co-tint {
+  border: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c) 70%);
+  color: #fff;
+}
+/* quote initials on soft pastel */
+.initials.grad-1,
+.initials.grad-4,
+.initials.grad-5 {
+  border: 0;
+}
+/* say it once: from 1280px the right rail has theme, search, sound and snow, so the dock drops its gear */
+@media (min-width: 1280px) {
+  .dock-sep,
+  .dock-gear {
+    display: none;
+  }
+}
