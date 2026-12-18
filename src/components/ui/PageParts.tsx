@@ -1,8 +1,13 @@
-/** Every inner page opens the same way: one title (Newsreader 36px) and one grey line. */
+import Image from "next/image";
+
+/** Every inner page opens like Home: my avatar card, then the title (Newsreader 36px) and one grey line. */
 export function PageHeader({ title, lead }: { crumb?: string; title: string; lead: string }) {
   return (
     <header className="col page-head">
-      <h1 className="t-h2">{title}</h1>
+      <span className="avatar-card">
+        <Image src="/avatar-face.jpg" alt="" width={192} height={192} loading="eager" className="h-full w-full object-cover" />
+      </span>
+      <h1 className="t-h2 mt-6">{title}</h1>
       <p className="body mt-3">{lead}</p>
     </header>
   );

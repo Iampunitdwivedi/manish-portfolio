@@ -4444,3 +4444,11 @@ main[data-page="built"] .rows > li:nth-child(6n + 5) .tone-icon { --c: #b0336a !
 main[data-page="built"] .rows > li:nth-child(6n + 6) .tone-icon { --c: #185fa5 !important; }
 /* the category headings on Built keep one warm accent */
 main[data-page="built"] .tool-group > h2 .tone-icon { --c: #d2361f !important; }
+/* the same plain warm background on every page: no coloured wash */
+body::before {
+  display: none;
+}
+/* inner page headers sit exactly where Home's hero does */
+.page-head .avatar-card {
+  display: block;
+}
