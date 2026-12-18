@@ -3,6 +3,7 @@
 import { ArrowUpRight, ChartLine, X, ClipboardCheck, Kanban, Search, Wallet } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { builtPage as bp, ui, type BuiltCategory } from "@/content";
+import { DragSticky } from "./DragSticky";
 import { iconFor } from "./toolIcons";
 
 type Tool = { title: string; text: string; category: BuiltCategory; icon: typeof Kanban; href?: string; free?: boolean };
@@ -158,9 +159,7 @@ export function ToolBoard({ cat }: { cat: BuiltCategory | null }) {
       </div>
 
       <div ref={boardRef} className="tool-board" style={height ? { height } : undefined} role="group" aria-label={bp.board.label}>
-        <p className="sticky-note board-sticky" aria-hidden="true">
-          {bp.board.sticky}
-        </p>
+        <DragSticky text={bp.board.sticky} />
         <Pencil />
         {pos.length > 0 &&
           TOOLS.map((t, i) => {

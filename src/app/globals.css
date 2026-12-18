@@ -4521,3 +4521,40 @@ body::before {
     transform: none;
   }
 }
+/* the changelog's kind filters: small buttons in the same row as the years */
+.kind-btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+.kind-btn:hover {
+  color: var(--text);
+  background: var(--sunk);
+}
+.kind-btn[aria-pressed="true"] {
+  background: var(--ember);
+  color: #fff;
+}
+.dark .kind-btn[aria-pressed="true"] {
+  color: #0b0b0c;
+}
+/* the board's sticky note can be dragged too */
+.drag-sticky {
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+.drag-sticky.is-dragging {
+  z-index: 50;
+  cursor: grabbing;
+  box-shadow: 0 22px 30px -14px rgba(0, 0, 0, 0.45);
+}
