@@ -4423,3 +4423,24 @@ body::before {
 .stat {
   gap: 6px;
 }
+
+/* ===========================================================================
+   ONE COLOUR. Every page uses Home's warm colour; icon tiles everywhere
+   (Built included) cycle through the six bright colours.
+   =========================================================================== */
+:root[data-page] {
+  --canvas: #fff5f1;
+  --ember: #d2361f;
+}
+:root.dark[data-page] {
+  --canvas: #160c0a;
+  --ember: #ff8a70;
+}
+main[data-page="built"] .rows > li:nth-child(6n + 1) .tone-icon { --c: #d2361f !important; }
+main[data-page="built"] .rows > li:nth-child(6n + 2) .tone-icon { --c: #534ab7 !important; }
+main[data-page="built"] .rows > li:nth-child(6n + 3) .tone-icon { --c: #0f6e56 !important; }
+main[data-page="built"] .rows > li:nth-child(6n + 4) .tone-icon { --c: #925700 !important; }
+main[data-page="built"] .rows > li:nth-child(6n + 5) .tone-icon { --c: #b0336a !important; }
+main[data-page="built"] .rows > li:nth-child(6n + 6) .tone-icon { --c: #185fa5 !important; }
+/* the category headings on Built keep one warm accent */
+main[data-page="built"] .tool-group > h2 .tone-icon { --c: #d2361f !important; }

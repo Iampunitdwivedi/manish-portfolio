@@ -14,7 +14,7 @@ export function CompanyIcon({ org }: { org: string }) {
   if (logo) {
     return (
       <span className="brand-tile" aria-hidden="true">
-        <Image src={logo.src} alt="" width={40} height={40} className="co-img" />
+        <Image src={logo.src} alt="" width={40} height={40} loading="eager" className="co-img" />
       </span>
     );
   }
