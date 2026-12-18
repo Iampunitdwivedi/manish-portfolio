@@ -3326,16 +3326,6 @@ main > section.container-x .life-chip {
     display: none;
   }
 }
-.snow {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  pointer-events: none;
-  display: none;
-}
-.snow.is-on {
-  display: block;
-}
 
 /* the Ollie corner: Ollie's card and a table with a pencil you can throw */
 .corner-row {
@@ -3852,10 +3842,12 @@ main > section.container-x .life-chip {
   margin: 4px 6px;
   background: rgba(255, 255, 255, 0.1);
 }
+/* the snow canvas only exists while Snow is on, so it is always shown when present */
 .snow {
   position: fixed;
   inset: 0;
   z-index: 55;
+  display: block;
   pointer-events: none;
 }
 .pref-state {
