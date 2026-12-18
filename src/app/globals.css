@@ -4318,3 +4318,108 @@ main[data-page="hello"] .big-email .tone-icon { --c: #185fa5 !important; }
   white-space: nowrap;
   font-size: clamp(18px, 5.4vw, 32px);
 }
+
+/* ===========================================================================
+   CONSISTENT. Two colour themes only: Home is warm; every other page shares one
+   cool, light combination. Real marks on white tiles, flags for places,
+   coloured avatars, and every row aligned to the top.
+   =========================================================================== */
+:root[data-page="home"] {
+  --canvas: #fff5f1;
+  --ember: #d2361f;
+}
+:root[data-page="journey"],
+:root[data-page="built"],
+:root[data-page="approach"],
+:root[data-page="praise"],
+:root[data-page="hello"],
+:root[data-page="other"] {
+  --canvas: #f5f4ff;
+  --ember: #534ab7;
+}
+:root.dark[data-page="journey"],
+:root.dark[data-page="built"],
+:root.dark[data-page="approach"],
+:root.dark[data-page="praise"],
+:root.dark[data-page="hello"],
+:root.dark[data-page="other"] {
+  --canvas: #0f0d1a;
+  --ember: #a9a2f0;
+}
+/* a light wash of a few colours behind every page, the same on each */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 0% 0%, rgb(255 200 180 / 0.25), transparent 70%),
+    radial-gradient(50% 40% at 100% 10%, rgb(190 180 255 / 0.25), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgb(170 230 210 / 0.2), transparent 70%);
+}
+.dark body::before {
+  opacity: 0.25;
+}
+
+/* real marks on one white 32px tile */
+.brand-tile {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgb(15 15 20 / 0.1);
+  background: #fff;
+  transition: transform var(--dur-base) var(--ease);
+}
+.brand-tile .co-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.flag-tile {
+  font-size: 20px;
+  line-height: 1;
+}
+.chip-co .brand-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .row:hover .brand-tile {
+    animation: tile-bounce 500ms var(--ease);
+  }
+}
+
+/* coloured avatars for initials */
+.initials.avatar-c,
+.dark .initials.avatar-c {
+  border: 0;
+  background: var(--c);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* one row layout everywhere: icon, text and date all start on the first line */
+.row,
+.row-details > summary.row {
+  align-items: flex-start;
+}
+.row-meta {
+  padding-top: 1px;
+  line-height: 1.4;
+}
+.row-chevron {
+  margin-top: 3px;
+}
+.row > .row-title {
+  align-self: center;
+}
+.stat {
+  gap: 6px;
+}
