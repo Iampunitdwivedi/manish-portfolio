@@ -9,8 +9,8 @@ const site = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 const rolesFor = (org: string) =>
   journey.roles.filter((r) => r.org === org || (org === "EdTech (stealth)" && r.org === "Own venture") || (org === "Anzy Careers" && r.org.includes("Anzy")));
 
-/** Every company as a simple row, newest first. Rows with role detail open to show each role, its years and
-    what I did there. Native details/summary: works without JavaScript. */
+/** Every company as the same row, newest first: logo, company, role, years and a chevron. Each opens to show its
+    roles, their years and what I did there. Native details/summary: works without JavaScript. */
 export function ExperienceList() {
   return (
     <ul className="rows">
@@ -28,7 +28,7 @@ export function ExperienceList() {
         );
         return (
           <li key={w.org + w.years}>
-            {roles.length > 1 ? (
+            {roles.length > 0 ? (
               <details className="row-details">
                 <summary className="row">
                   {head}
@@ -55,21 +55,10 @@ export function ExperienceList() {
                 </div>
               </details>
             ) : (
-              <div className="row row-top">
-                <CompanyIcon org={w.org} />
-                <span className="min-w-0 flex-1">
-                  <span className="row-title">{w.org}</span>
-                  <span className="row-sub">{roles[0]?.title ?? w.role}</span>
-                  {roles[0] && <span className="mt-1 block text-[14px] text-muted">{roles[0].text}</span>}
-                  {w.url && (
-                    <a href={w.url} target="_blank" rel="noopener noreferrer" className="row-link">
-                      {site(w.url)}
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span className="sr-only">{ui.newTab}</span>
-                    </a>
-                  )}
-                </span>
-                <span className="row-meta tnum">{w.years}</span>
+              <div className="row">
+                {head}
+                {/* no detail to open: keep the chevron's space so every date lines up */}
+                <span className="row-chevron h-4 w-4" aria-hidden="true" />
               </div>
             )}
           </li>
