@@ -456,7 +456,7 @@ export const homeHero = {
   factsLabel: "Quick facts",
   facts: [
     { key: "home", text: "At Fireflies.ai since 2020" },
-    { key: "teams", text: "11 teams built from scratch" },
+    { key: "teams", text: "15 teams built from scratch" },
     { key: "reach", text: "30+ countries hired in" },
   ],
 };
@@ -477,7 +477,7 @@ export const proof = {
   history: { label: "Offer acceptance by year", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
   items: [
     { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn." },
-    { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
+    { value: 98, suffix: "%", label: "Candidate rating", note: "Candidate experience survey, out of 5." },
     { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
   ],
 };
@@ -679,7 +679,7 @@ export const journeyPage = {
   ],
   teamsTitle: "Teams I built from scratch",
   teamsLead: "Each one starting with its first hire.",
-  teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
+  teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA", "Legal", "Security", "Automation", "Mobile"],
   countriesTitle: "Hired across 30+ countries, including",
   regionLabels: { apac: "Asia-Pacific", americas: "Americas", europe: "Europe", mea: "Middle East & Africa" } as Record<string, string>,
   educationTitle: "Education",

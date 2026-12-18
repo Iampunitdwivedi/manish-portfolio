@@ -21,21 +21,22 @@ export const KINDS: Record<JourneyKind, { icon: LucideIcon; c: string }> = {
 const changelog = jp.entries.filter((e) => e.kind !== "event" && e.kind !== "role");
 
 /** The changelog's key: each kind with its icon and how many entries it has. Sits at the end of the filter row. */
-function KindLegend() {
+/** The kinds in the changelog as small filter buttons: tap one to show only that kind, tap again to show all. */
+function KindFilter({ kind, setKind }: { kind: JourneyKind | null; setKind: (k: JourneyKind | null) => void }) {
   const kinds = (Object.keys(KINDS) as JourneyKind[]).filter((k) => changelog.some((e) => e.kind === k));
   return (
-    <ul aria-label={jp.legendLabel} className="flex shrink-0 items-center gap-3 pr-2">
+    <div role="group" aria-label={jp.legendLabel} className="flex shrink-0 items-center gap-1 pr-2">
       {kinds.map((k) => {
         const Icon = KINDS[k].icon;
         return (
-          <li key={k} className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] text-muted">
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)} className="kind-btn">
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {jp.kindLabels[k]}
             <span className="tnum">{changelog.filter((e) => e.kind === k).length}</span>
-          </li>
+          </button>
         );
       })}
-    </ul>
+    </div>
   );
 }
 
@@ -45,6 +46,7 @@ export function Changelog() {
   const entries = changelog;
   const years = Array.from(new Set(entries.map((e) => e.year)));
   const [year, setYear] = useState<string | null>(null);
+  const [kind, setKind] = useState<JourneyKind | null>(null);
   const [all, setAll] = useState(false);
   const matching = years.filter((y) => !year || y === year);
   const shown = year || all ? matching : matching.slice(0, 3);
@@ -69,12 +71,12 @@ export function Changelog() {
           ))}
         </div>
         <span className="filter-sep" aria-hidden="true" />
-        <KindLegend />
+        <KindFilter kind={kind} setKind={setKind} />
       </div>
 
-      <ol key={year ?? "all"} className="rows mt-4">
+      <ol key={(year ?? "all") + (kind ?? "")} className="rows mt-4">
         {entries
-          .filter((e) => shown.includes(e.year))
+          .filter((e) => shown.includes(e.year) && (!kind || e.kind === kind))
           .map((e) => (
             <li key={e.title} className="row row-top">
               <ToneTile icon={KINDS[e.kind].icon} c={KINDS[e.kind].c} />
