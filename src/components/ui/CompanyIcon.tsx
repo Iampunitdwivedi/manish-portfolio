@@ -2,7 +2,7 @@ import { Briefcase, GraduationCap, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { companyLogos } from "@/content";
 
-/** Companies with no logo file get an icon on a colour tile. */
+/** Companies with no logo file get an icon in their colour, on the same white tile as the logos. */
 const FALLBACK: Record<string, [LucideIcon, string]> = {
   "EdTech (stealth)": [GraduationCap, "#925700"],
   "Astra HR Services": [Briefcase, "#185fa5"],
@@ -20,7 +20,7 @@ export function CompanyIcon({ org }: { org: string }) {
   }
   const [Icon, c] = FALLBACK[org] ?? [Briefcase, "#5f5f68"];
   return (
-    <span className="co-icon co-solid" style={{ "--c": c } as React.CSSProperties} aria-hidden="true">
+    <span className="brand-tile" style={{ color: c }} aria-hidden="true">
       <Icon className="co-glyph" strokeWidth={2} />
     </span>
   );

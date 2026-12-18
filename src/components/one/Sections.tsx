@@ -6,6 +6,7 @@ import { colorAt } from "@/lib/palette";
 import { mailto } from "@/lib/site";
 import { CompanyIcon } from "../ui/CompanyIcon";
 import { CopyEmail } from "../ui/CopyEmail";
+import { Owl } from "../ui/Owl";
 import { CountUp } from "../ui/CountUp";
 import { CandidateBoard, SourcingPanel, XRayPanel } from "../ui/Panels";
 import { NowPill, Rails } from "./Client";
@@ -47,6 +48,9 @@ export function OneHero() {
       <div className="relative inline-block">
         <span className="avatar-card">
           <Image src="/avatar-face.jpg" alt={o.photo.alt} width={192} height={192} loading="eager" className="h-full w-full object-cover" />
+        </span>
+        <span className="hello-bubble" aria-hidden="true">
+          {o.hello}
         </span>
         <span className="avail-badge">
           <span className="avail-dot" aria-hidden="true" />
@@ -218,6 +222,9 @@ export function OneContact() {
   const [a, b, c] = o.closing.lines;
   return (
     <section id="contact" aria-labelledby="contact-title" className="col sec">
+      <span className="closing-ollie" aria-hidden="true">
+        <Owl mood="happy" className="h-16 w-16" />
+      </span>
       <h2 id="contact-title" className="closing-title">
         {a} {b}{" "}
         <Image src="/avatar-face.jpg" alt="" width={112} height={72} className="closing-img" /> {c}{" "}
