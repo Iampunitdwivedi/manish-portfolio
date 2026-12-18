@@ -363,6 +363,8 @@ export const onePage = {
   /** Four counts under the intro, taken from the content. */
   counts: { companies: "companies", teams: "teams built", countries: "countries", tools: "tools" },
   /** New sections further down Home. */
+  /** A small hello beside my avatar on Home. */
+  hello: "Hi, I'm Manish 👋",
   hired: { label: "Where I've hired", more: { label: "Full journey", href: "/journey#countries" } },
   settings: { label: "Settings", commands: "Commands", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
   /** The second sticker in the hero: the full cartoon. */
@@ -668,7 +670,7 @@ export const journeyPage = {
     { year: "2018", kind: "role", title: "Co-founder, EdTech (stealth)", org: "Own venture", text: "Built an early learning platform for students preparing for armed-forces entrance exams: product, content and community." },
     { year: "2016", kind: "role", title: "Technical Recruiter → Senior Recruitment Specialist", org: "Astra HR Services · Anzy Careers", text: "Hired engineers for Amazon, Flipkart, Uber, Swiggy, Walmart Labs and more. Built founding teams for startups and beat targets by up to 400%." },
   ] as { year: string; kind: JourneyKind; title: string; org: string; text: string }[],
-  offsitesTitle: "Off-sites, planned in-house",
+  offsitesTitle: "International off-sites, planned and run in-house",
   offsites: [
     { place: "Kuala Lumpur", country: "Malaysia", year: "2023", note: "The first company-wide in-person retreat." },
     { place: "Dalat", country: "Vietnam", year: "2024", note: "Visas sorted for a team spread across continents." },

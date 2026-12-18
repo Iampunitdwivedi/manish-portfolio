@@ -4452,3 +4452,66 @@ body::before {
 .page-head .avatar-card {
   display: block;
 }
+
+/* ===========================================================================
+   FRIENDLY EXTRAS. A reading-progress bar, a small hello from my avatar, and
+   Ollie waiting by the closing line. Gentle, once, and still with reduced motion.
+   =========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.hello-bubble {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 12px;
+  white-space: nowrap;
+  border-radius: 14px 14px 14px 4px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hello-bubble {
+    transform-origin: 0 100%;
+    animation: bubble-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+  }
+  @keyframes bubble-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6) translateY(6px);
+    }
+  }
+}
+.closing-ollie {
+  float: right;
+  margin: -8px 0 8px 12px;
+  transition: transform 300ms var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .closing-ollie:hover {
+    transform: rotate(-8deg) translateY(-3px);
+  }
+}
+#contact::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+/* fallback company icons: same white tile as the logos, icon in its colour */
+.brand-tile .co-glyph {
+  width: 18px;
+  height: 18px;
+}

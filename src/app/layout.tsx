@@ -6,6 +6,7 @@ import { Dock } from "@/components/ui/Dock";
 import { Footer } from "@/components/ui/Footer";
 import { SiteChrome } from "@/components/one/Sections";
 import { PageTheme } from "@/components/ui/PageTheme";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { PaperPlane } from "@/components/ui/PaperPlane";
 import { Snow, SoundFx } from "@/components/ui/Settings";
 import { closing, journey, seo, site, ui } from "@/content";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Dock />
         <PageTheme />
+        <ScrollProgress />
         <PaperPlane />
         <Snow />
         <SoundFx />
