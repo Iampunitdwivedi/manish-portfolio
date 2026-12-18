@@ -100,13 +100,13 @@ Short previews only; each links to the page that has the full story.
 
 - **Status pill.** "Hiring for Fireflies.ai" at the top; it slides away once you scroll.
 - **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search, Sound, Snow and Follow me links (LinkedIn, GitHub, email).
-- **Hero.** My cartoon, my name, what I do, one line of background, and four counts: 6 companies, 11 teams built, 30+ countries, 22 tools.
+- **Hero.** My cartoon, my name, what I do, one line of background, and four counts: 6 companies, 15 teams built, 30+ countries, 22 tools.
 - **Work.** Three tools as previews: a picture, the name and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
 - **Proof.** The three numbers with their sources in three even boxes, a small chart of offer acceptance by year (66% in 2021 to 94% in 2026), three quotes, and and nothing else.
 - **Teams at.** All ten companies as icon + name chips on a slow loop that pauses on hover.
 - **Where I've hired.** Two rows of country flags moving in opposite directions, with a link to Journey.
-- **Teams I built from scratch.** Eleven colourful chips that pop in one by one.
+- **Teams I built from scratch.** Fifteen colourful chips that pop in one by one.
 - **Off-sites.** Four small cards that lift on hover.
 - **Closing.** "Let's build your [cartoon] team? Say hello", my email with a copy button and the press-C hint.
 - **Footer.** One quiet line: ©, the ⌘K hint and Back to top. Pages are in the dock, and my profiles in the rail (or the phone menu).

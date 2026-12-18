@@ -456,7 +456,7 @@ export const homeHero = {
   factsLabel: "Quick facts",
   facts: [
     { key: "home", text: "At Fireflies.ai since 2020" },
-    { key: "teams", text: "11 teams built from scratch" },
+    { key: "teams", text: "15 teams built from scratch" },
     { key: "reach", text: "30+ countries hired in" },
   ],
 };
@@ -679,7 +679,7 @@ export const journeyPage = {
   ],
   teamsTitle: "Teams I built from scratch",
   teamsLead: "Each one starting with its first hire.",
-  teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
+  teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA", "Legal", "Security", "Automation", "Mobile"],
   countriesTitle: "Hired across 30+ countries, including",
   regionLabels: { apac: "Asia-Pacific", americas: "Americas", europe: "Europe", mea: "Middle East & Africa" } as Record<string, string>,
   educationTitle: "Education",

@@ -1,4 +1,4 @@
-import { Box, BriefcaseBusiness, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Box, BriefcaseBusiness, Scale, ShieldCheck, Smartphone, Workflow, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Changelog } from "@/components/pages/JourneyParts";
 import { CountryFlags, FlagTile } from "@/components/ui/CountryFlags";
@@ -22,6 +22,10 @@ const TEAM_ICONS: Record<string, LucideIcon> = {
   Support: LifeBuoy,
   "Business Ops": BriefcaseBusiness,
   "People & TA": Users,
+  Legal: Scale,
+  Security: ShieldCheck,
+  Automation: Workflow,
+  Mobile: Smartphone,
 };
 const EDU = [GraduationCap, School];
 
