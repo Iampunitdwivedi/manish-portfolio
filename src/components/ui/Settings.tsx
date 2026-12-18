@@ -16,8 +16,29 @@ const read = (): Prefs => {
     return { sound: false, snow: false };
   }
 };
+/** A short two-note chime, made on the fly, to confirm Sound is on. */
+const chime = () => {
+  try {
+    const ctx = new AudioContext();
+    [660, 880].forEach((f, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + i * 0.09;
+      osc.type = "sine";
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    });
+    window.setTimeout(() => ctx.close(), 600);
+  } catch {}
+};
 const toggle = (k: keyof Prefs) => {
   const p = { ...read(), [k]: !read()[k] };
+  if (k === "sound" && p.sound) chime();
   localStorage.setItem(KEY, JSON.stringify(p));
   window.dispatchEvent(new CustomEvent("prefs", { detail: p }));
 };
