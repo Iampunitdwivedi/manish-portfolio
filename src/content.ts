@@ -477,7 +477,7 @@ export const proof = {
   history: { label: "Offer acceptance by year", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
   items: [
     { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn." },
-    { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
+    { value: 98, suffix: "%", label: "Candidate rating", note: "Candidate experience survey, out of 5." },
     { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
   ],
 };
