@@ -150,7 +150,7 @@ export function OneExperience() {
               <span className="row-title">{w.org}</span>
               <span className="row-sub">{w.role}</span>
             </span>
-            <span className="row-meta tnum">{w.years.replace("Now", "Present")}</span>
+            <span className="row-meta tnum">{w.years}</span>
           </li>
         ))}
       </ul>

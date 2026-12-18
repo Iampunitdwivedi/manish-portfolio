@@ -4515,3 +4515,9 @@ body::before {
   width: 18px;
   height: 18px;
 }
+/* rows stay put on hover, so every row lines up exactly; only the icon gives a small bounce */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .row:hover {
+    transform: none;
+  }
+}
