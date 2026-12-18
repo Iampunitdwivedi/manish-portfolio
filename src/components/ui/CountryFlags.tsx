@@ -8,6 +8,7 @@ export const COUNTRIES: Record<string, [code: string, region: string]> = {
   Brazil: ["BR", "americas"], "United States": ["US", "americas"], Canada: ["CA", "americas"], Argentina: ["AR", "americas"], Uruguay: ["UY", "americas"],
   Portugal: ["PT", "europe"], France: ["FR", "europe"], Estonia: ["EE", "europe"], Finland: ["FI", "europe"], Germany: ["DE", "europe"],
   Hungary: ["HU", "europe"], Spain: ["ES", "europe"],
+  Mauritius: ["MU", "mea"], Thailand: ["TH", "apac"],
   Nigeria: ["NG", "mea"], "South Africa": ["ZA", "mea"], Egypt: ["EG", "mea"], Turkey: ["TR", "mea"],
 };
 /** One icon and colour per region, in display order. */
@@ -49,5 +50,14 @@ export function CountryFlags() {
         </section>
       ))}
     </div>
+  );
+}
+
+/** A country's flag on the same 32px white tile as the company and tool marks. */
+export function FlagTile({ country }: { country: string }) {
+  return (
+    <span className="brand-tile flag-tile" aria-hidden="true">
+      {flag(COUNTRIES[country]?.[0])}
+    </span>
   );
 }
