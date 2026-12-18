@@ -1,9 +1,9 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { engine, journey, journeyPage as jp, onePage as o } from "@/content";
 import { colorAt } from "@/lib/palette";
 import { CompanyIcon } from "../ui/CompanyIcon";
-import { COUNTRIES, flag } from "../ui/CountryFlags";
+import { COUNTRIES, FlagTile, flag } from "../ui/CountryFlags";
 
 /** A row that scrolls sideways in a loop (two copies make it seamless), pausing under the pointer.
     With reduced motion it is a still, wrapped row and the copy is hidden. */
@@ -99,11 +99,9 @@ export function Offsites() {
         {jp.offsitesTitle}
       </h2>
       <ul className="offsite-grid">
-        {jp.offsites.map((s, i) => (
+        {jp.offsites.map((s) => (
           <li key={s.place} className="offsite-card">
-            <span className="co-icon co-solid" style={{ "--c": colorAt(i + 1) } as React.CSSProperties} aria-hidden="true">
-              <MapPin className="co-glyph" strokeWidth={2} />
-            </span>
+            <FlagTile country={s.country} />
             <span className="row-title mt-3">{s.place}</span>
             <span className="row-sub">
               {s.country.toLowerCase() !== s.place.toLowerCase() ? `${s.country} · ` : ""}

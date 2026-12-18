@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { praisePage as pp, recommendations } from "@/content";
+import { colorAt } from "@/lib/palette";
 
 const initials = (name: string) => {
   const parts = name.split(" ").filter((p) => p.length > 1);
@@ -18,13 +19,13 @@ export function QuoteWall() {
   return (
     <>
       <ul id="quote-list" className="rows rows-2">
-        {shown.map((q) => (
+        {shown.map((q, i) => (
           <li key={q.name} className="quote-row-item">
             <figure>
               <p className="tone-label mb-2">{pp.quoteThemes[q.theme]}</p>
               <blockquote className="text-[15px] leading-relaxed text-text">“{q.quote}”</blockquote>
               <figcaption className="mt-3 flex items-center gap-3">
-                <span className="initials" aria-hidden="true">
+                <span className="initials avatar-c" style={{ "--c": colorAt(i) } as React.CSSProperties} aria-hidden="true">
                   {initials(q.name)}
                 </span>
                 <span className="min-w-0 flex-1">

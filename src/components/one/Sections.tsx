@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { builtPage as bp, closing, journeyPage as jp, journeyPreview, kindWords, onePage as o, proof, site, ui, work } from "@/content";
+import { colorAt } from "@/lib/palette";
 import { mailto } from "@/lib/site";
 import { CompanyIcon } from "../ui/CompanyIcon";
 import { CopyEmail } from "../ui/CopyEmail";
@@ -172,7 +173,6 @@ export function OneProof() {
               <CountUp to={p.value} suffix={p.suffix} />
             </p>
             <h3 className="row-title">{p.label}</h3>
-            <p className="text-[14px] leading-snug text-muted">{p.note}</p>
           </li>
         ))}
       </ul>
@@ -197,7 +197,7 @@ export function OneProof() {
       <ul className="rows">
         {kindWords.items.slice(0, 3).map((q, i) => (
           <li key={q.name} className="row row-top">
-            <span className={`initials grad-${[1, 4, 5][i]}`} aria-hidden="true">
+            <span className="initials avatar-c" style={{ "--c": colorAt(i + 1) } as React.CSSProperties} aria-hidden="true">
               {initials(q.name)}
             </span>
             <figure className="min-w-0 flex-1">

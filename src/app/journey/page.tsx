@@ -1,7 +1,7 @@
-import { Box, BriefcaseBusiness, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, MapPin, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Box, BriefcaseBusiness, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Changelog } from "@/components/pages/JourneyParts";
-import { CountryFlags } from "@/components/ui/CountryFlags";
+import { CountryFlags, FlagTile } from "@/components/ui/CountryFlags";
 import { ExperienceList } from "@/components/ui/ExperienceList";
 import { PageHeader, Section } from "@/components/ui/PageParts";
 import { ToneTile } from "@/components/ui/ToneTile";
@@ -42,7 +42,7 @@ export default function JourneyPage() {
         <ul className="rows rows-2">
           {jp.offsites.map((o) => (
             <li key={o.place} className="row">
-              <ToneTile icon={MapPin} c="" />
+              <FlagTile country={o.country} />
               <span className="min-w-0 flex-1">
                 <span className="row-title">
                   {o.place}
