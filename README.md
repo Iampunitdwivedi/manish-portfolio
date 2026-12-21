@@ -149,7 +149,7 @@ Short previews only; each links to the page that has the full story.
 - **One filter bar.** All tools plus Recruiting, Sourcing, People Ops and Automation, with counts.
 - **One list.** Every tool once, grouped by category, with its icon and what it does. Free tools carry a **Free** tag and Try it and Code links; tools with a product preview open it with **Preview**.
 - **Play with the board.** An optional drag-around board of all 22 tools, behind a toggle.
-- **Built with.** The stack in three groups (Build, Ship, Run), each tool with what I use it for.
+- **Built with.** The stack in three groups (Build, Ship, Run), each tool with what I use it for. The GitHub row shows my public contribution count for the last year, which `scripts/github-count.mjs` reads from GitHub on every build (if GitHub can't be reached, the last saved count in `src/data/github.json` is used).
 
 **To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the stack is `onePage.stack`.
 

@@ -377,6 +377,8 @@ export const onePage = {
   stack: {
     label: "Stack",
     idea: "What I build, ship and run things with.",
+    /** The GitHub row's note. {n} is my public contribution count, read from GitHub at build time. */
+    github: { count: "{n} contributions", period: "in the last year", href: "https://github.com/shekhawatm" },
     groups: [
       { title: "Build", items: [{ name: "Claude", note: "Tools, dashboards, playbooks" }, { name: "Devin", note: "People Ops bot" }] },
       { title: "Ship", items: [{ name: "Vercel", note: "Hosting and deploys" }, { name: "GitHub", note: "Code" }, { name: "Next.js", note: "This site" }, { name: "React", note: "Free tools" }, { name: "TypeScript", note: "Everything typed" }] },

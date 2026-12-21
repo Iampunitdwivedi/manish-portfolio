@@ -4463,3 +4463,13 @@ body::before {
   cursor: grabbing;
   box-shadow: 0 22px 30px -14px rgba(0, 0, 0, 0.45);
 }
+
+/* GitHub contribution count in the Built with list */
+.gh-count {
+  font-weight: 600;
+  color: var(--ember);
+}
+.gh-count:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

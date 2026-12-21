@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run privacy && next build",
+    "build": "npm run privacy && npm run github && next build",
     "start": "npx serve out",
     "lint": "next lint",
-    "privacy": "node scripts/privacy-check.mjs"
+    "privacy": "node scripts/privacy-check.mjs",
+    "github": "node scripts/github-count.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",
