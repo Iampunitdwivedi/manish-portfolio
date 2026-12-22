@@ -146,9 +146,11 @@ Short previews only; each links to the page that has the full story.
 
 ## Built page
 
-- **One filter bar.** All tools plus Recruiting, Sourcing, People Ops and Automation, with counts.
-- **One list.** Every tool once, grouped by category, with its icon and what it does. Free tools carry a **Free** tag and Try it and Code links; tools with a product preview open it with **Preview**.
-- **Play with the board.** An optional drag-around board of all 22 tools, behind a toggle.
+Three levels, from most to least visual, so the page is quick to take in.
+
+- **See them run.** The four tools with a live preview, one at a time in the same gradient frame as Home. Tabs switch between them.
+- **Free to try.** The two public tools as two cards, each with Try it and Code links.
+- **Everything else.** The other 16 tools as names only, in four team cards with counts. Tap a name to see one short line. At the end, **Play with all 22 on a board** opens the optional drag-around board.
 - **Built with.** The stack in three groups (Build, Ship, Run), each tool with what I use it for.
 
 **To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the stack is `onePage.stack`.
