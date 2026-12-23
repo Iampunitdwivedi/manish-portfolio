@@ -31,7 +31,7 @@ export function CountryFlags() {
       {groups.map((g) => (
         <section key={g.key} aria-label={jp.regionLabels[g.key]} className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="tone-icon h-8 w-8" aria-hidden="true">
+            <span className="tone-icon h-9 w-9" aria-hidden="true">
               <g.icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <h3 className="row-title flex-1">{jp.regionLabels[g.key]}</h3>
@@ -53,7 +53,7 @@ export function CountryFlags() {
   );
 }
 
-/** A country's flag on the same 32px white tile as the company and tool marks. */
+/** A country's flag on the same 36px white tile as the company and tool marks. */
 export function FlagTile({ country }: { country: string }) {
   return (
     <span className="brand-tile flag-tile" aria-hidden="true">

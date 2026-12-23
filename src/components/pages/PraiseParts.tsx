@@ -111,7 +111,7 @@ export const THEMES: Record<string, { icon: string; c: string }> = {
 /** A tinted icon tile. The colour comes from `color`, else from the icon's own tone. */
 export function IconTile({ name, color, size = "md", className = "" }: { name: string; color?: string; i?: number; size?: "sm" | "md" | "lg"; className?: string }) {
   const Icon = ICONS[name as keyof typeof ICONS] ?? Medal;
-  const box = "h-8 w-8"; // one 32px tile everywhere
+  const box = "h-9 w-9"; // one 36px tile everywhere
   const c = color ?? TONES[name];
   return (
     <span className={`praise-icon ${box} ${className}`} style={c ? ({ "--c": c } as React.CSSProperties) : undefined} aria-hidden="true">

@@ -1,6 +1,6 @@
 /**
  * Section heading: a short title, then one small grey line under it. Left-aligned everywhere except hero and closing.
- * `label` stays in the content for the command menu; it is not shown here.
+ * `label` stays in the content for reference; it is not shown here.
  */
 export function SectionHeader({
   id,

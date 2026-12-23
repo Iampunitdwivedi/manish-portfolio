@@ -24,22 +24,21 @@ One page template for every page, so the site reads as one place, and each thing
 
 | | |
 |---|---|
-| **Layout** | A 640px column (about 592px of content) between dashed side lines, with the same side rails, dashed dividers, bottom bar and footer on every page. |
-| **Template** | Page title (Newsreader 36px), one grey line, then sections: a Newsreader 20px heading and simple rows in one or two columns. No boxed card grids, breadcrumbs or count chips. |
+| **Layout** | A 656px column (592px of content, 32px each side) between dashed side lines, with a dashed line between sections, all in one very faint colour (`--dash`, 6%), only space between list rows, and the same bottom bar and footer on every page. |
+| **Template** | Page title (Newsreader 34px), one grey line, then sections: a Newsreader 20px heading and simple rows in one or two columns. No boxed card grids, breadcrumbs or count chips. |
 | **Type** | Body Geist 16px (1.6 line height), secondary 14px, row titles 15px medium, Geist Mono only for small labels. |
-| **Colour** | One warm colour on every page: background `#FFF5F1`, main colour `#D2361F` (links, active tab, hover and top pill), with a soft wash of a few light colours behind. Cards stay white and text stays dark. Icon tiles cycle through six bright colours. |
-| **Icons** | Real marks on white 32px tiles: official company logo files from `public/logos/`, tool logos from the open simple-icons set (Claude, Vercel, GitHub, Next.js, React, TypeScript, Wellfound), and flags for places. Slack, Devin, Gem and Calamari, EdTech (stealth) and Astra HR Services use an icon on a tile in their colour. Other icons are white on solid colour tiles; quote initials sit on coloured avatars. |
-| **Spacing** | An 8px scale: 48px per section, 24px between a heading and its rows. |
-| **Motion** | Sections fade in and rise 8px; numbers count up once; icon tiles bounce on row hover; experience rows appear one after another; the avatar gives one small tilt on load; the candidate board moves a card at a time; pages fade softly. Only the company and country strips loop. Reduced motion keeps everything still. |
+| **Colour** | One warm colour on every page: background `#FFF5F1`, main colour `#D2361F` (links, active tab and hover), with a soft wash of a few light colours behind. Cards stay white and text stays dark. Icon tiles cycle through six bright colours. |
+| **Icons** | Real marks on white 36px tiles: official company logo files from `public/logos/`, tool logos from the open simple-icons set (Claude, Vercel, GitHub, Next.js, React, TypeScript, Wellfound), and flags for places. Slack, Devin, Gem and Calamari, EdTech (stealth) and Astra HR Services use an icon on a tile in their colour. Other icons are white on solid colour tiles; quote initials sit on coloured avatars. |
+| **Spacing** | An 8px scale: 48px per section, 32px from a heading on Home to the first row's text. |
+| **Motion** | Sections fade in and rise 8px; numbers count up once; icon tiles bounce on row hover; experience rows appear one after another; the avatar gives one small tilt on load; pages fade softly. Only the company and country strips loop. Reduced motion keeps everything still. |
 | **Access** | Tap targets of at least 40px, WCAG AA text in both themes, no sideways scroll at 375px. |
 
 ### Little touches
 
 - 🛩️ **The paper plane.** Click an email link or copy my email (the button or **C**) and a line-style plane flies a short curve from the button and fades in about 700ms.
-- ⚙️ **Dock settings.** The dock shows page links and a gear: Commands (⌘K), Theme, and optional Sound (soft clicks) and Snow, both off until switched on. The right rail has the same switches on wide screens.
+- ⚙️ **Dock settings.** The dock shows page links and a gear: Theme, and optional Sound (soft clicks) and Snow, both off until switched on. Wide screens (1280px up) have no gear, so Sound and Snow stay off there.
 - 🦉 **Ollie.** See [Mascots](#mascots).
-- ⌘ **Command menu.** ⌘K or Ctrl K jumps to any page, section or action. Type `g` then a letter: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- 🌗 **Light first, dark too.** The theme button or the ⌘K menu switches, and the choice is remembered.
+- 🌗 **Light first, dark too.** The theme button, across from my picture at the top of every page, switches, and the choice is remembered.
 - 🅼 **Site mark.** The "M" squircle in the accent is the favicon, home-screen icon and share-image mark.
 
 ### Pages
@@ -88,7 +87,7 @@ All colours are tokens at the top of `src/app/globals.css`, one set for dark and
 | `--text` | `#f4f4f5` | `#111113` | Body text |
 | `--muted` | `#a1a1aa` | `#5f5f68` | The one grey for secondary text (passes AA) |
 | `--ember` | `#ff6a55` | `#d2361f` | The one accent: links, focus rings and the paper plane |
-| `--ok` | `#4ade80` | `#16a34a` | The "Open to a chat" dot only |
+| `--ok` | `#4ade80` | `#16a34a` | Status dots in the tool previews only |
 
 Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the stylesheet on purpose, so nothing turns colourful again by accident.
 
@@ -98,20 +97,18 @@ Older colour hooks still in the markup (`--c`, `tone-*`) are ignored by the styl
 
 Short previews only; each links to the page that has the full story.
 
-- **Status pill.** "Hiring for Fireflies.ai" at the top; it slides away once you scroll.
-- **Side rails (1280px up, every page).** Left: "Open to a chat", Gurugram with its coordinates and my local time. Right: theme, search, Sound, Snow and Follow me links (LinkedIn, GitHub, email).
-- **Hero.** My cartoon, my name, what I do, one line of background, and four counts: 6 companies, 15 teams built, 30+ countries, 22 tools.
-- **Work.** Three tools as previews: a picture, the name and its category. **See all 22 tools** goes to Built.
+- **Hero.** My cartoon, my name, what I do, three numbers (94% offer acceptance, 98% candidate rating, 33% faster time-to-hire) on soft cards with only the % in the accent. Pointing at a card lights it under the cursor, counts the number up again and swaps the label for its source (`detail` in `proof.items`); on a phone, a tap does it.
+- **Work.** Three tools as rows: an icon, the name, one line and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
-- **Proof.** The three numbers with their sources in three even boxes, a small chart of offer acceptance by year (66% in 2021 to 94% in 2026), three quotes, and and nothing else.
+- **Proof.** A chart of offer acceptance by year (66% in 2021 to 94% in 2026) that leads with the change, "+28 points", on a true 0 to 100 scale with only the latest year in the accent. Pointing at a year (or tapping it) moves the accent there, marks the 2021 level and shows that year's change in the headline. Then three recommendations as cards in the same style: the first large and full width, the other two side by side, quotes in the serif with the name and role below.
 - **Teams at.** All ten companies as icon + name chips on a slow loop that pauses on hover.
 - **Where I've hired.** Two rows of country flags moving in opposite directions, with a link to Journey.
 - **Teams I built from scratch.** Fifteen colourful chips that pop in one by one.
 - **Off-sites.** Four small cards that lift on hover.
-- **Closing.** "Let's build your [cartoon] team? Say hello", my email with a copy button and the press-C hint.
-- **Footer.** One quiet line: ©, the ⌘K hint and Back to top. Pages are in the dock, and my profiles in the rail (or the phone menu).
+- **Closing.** One card: "Let's build your team.", a line, one Email me button and my address, which copies on click or with C. Ollie sits on the card's top edge.
+- **Footer.** One quiet line: © and Back to top. Pages are in the dock, and my profiles on Say hello (or in the phone menu).
 
-**To change it:** the words are `onePage` in `src/content.ts`; the sections are in `src/components/one/Sections.tsx`, and the status pill and rails in `src/components/one/Client.tsx`.
+**To change it:** the words are `onePage` in `src/content.ts`; the sections are in `src/components/one/Sections.tsx`.
 
 ## Journey page
 
@@ -138,11 +135,11 @@ Short previews only; each links to the page that has the full story.
 
 | Who | Where and what |
 |---|---|
-| **Ollie the owl** | Lives only in the Off the clock card on Say hello. Every tap shows the next of his 12 moods. Drawing: `src/components/ui/Owl.tsx` |
+| **Ollie the owl** | Sits on the closing card on Home, and in the Off the clock card on Say hello. Every tap shows the next of his 12 moods. Drawing: `src/components/ui/Owl.tsx` |
 
 ## Companies
 
-**Real logos.** Each company shows its official logo file from `public/logos/` in a 32px white tile (`src/components/ui/CompanyIcon.tsx`); EdTech (stealth) and Astra HR Services have no logo, so they get an outline icon in their colour. The "Hired for and alongside teams at" line on Home is plain text names from `journey.companies`.
+**Real logos.** Each company shows its official logo file from `public/logos/` in a 36px white tile (`src/components/ui/CompanyIcon.tsx`); EdTech (stealth) and Astra HR Services have no logo, so they get an outline icon in their colour. The "Hired for and alongside teams at" line on Home is plain text names from `journey.companies`.
 
 ## Built page
 

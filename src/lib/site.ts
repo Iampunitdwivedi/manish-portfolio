@@ -3,7 +3,6 @@ import { closing, site } from "@/content";
 export const mailto = `mailto:${closing.email}`;
 export const siteUrl = site.url;
 
-export const linkFor = (id: string) => closing.links.find((l) => l.id === id)?.href ?? mailto;
 
 /** Theme: a class on <html>, "dark" or "light". Stored choice first, then the system. */
 export const THEME_KEY = "theme";

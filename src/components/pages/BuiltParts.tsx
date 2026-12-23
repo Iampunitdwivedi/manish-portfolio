@@ -69,7 +69,7 @@ function ToolRow({ t }: { t: Tool }) {
   return (
     <li className="tool-row">
       <div className="row row-top">
-        <span className="tone-icon h-8 w-8" style={{ "--c": CAT_C[t.category] } as React.CSSProperties} aria-hidden="true">
+        <span className="tone-icon h-9 w-9" style={{ "--c": CAT_C[t.category] } as React.CSSProperties} aria-hidden="true">
           <t.icon className="h-4 w-4" strokeWidth={1.75} />
         </span>
         <span className="min-w-0 flex-1">
@@ -77,7 +77,7 @@ function ToolRow({ t }: { t: Tool }) {
             <span className="row-title">{t.title}</span>
             {t.href && <span className="tag">{bp.freeBadge}</span>}
           </span>
-          <span className="mt-0.5 block text-[14px] text-muted">{t.text}</span>
+          <span className="mt-1 block text-[14px] text-muted">{t.text}</span>
           {(t.href || Panel) && (
             <span className="mt-2 flex flex-wrap gap-x-4">
               {t.href && (
@@ -152,7 +152,7 @@ export function BuiltBrowser() {
         return (
           <section key={g} id={slug(g)} aria-labelledby={`${slug(g)}-title`} className="tool-group">
             <h2 id={`${slug(g)}-title`} className="sec-title flex items-center gap-2">
-              <span className="tone-icon h-8 w-8" style={{ "--c": CAT_C[g] } as React.CSSProperties} aria-hidden="true">
+              <span className="tone-icon h-9 w-9" style={{ "--c": CAT_C[g] } as React.CSSProperties} aria-hidden="true">
                 <Icon className="h-4 w-4" strokeWidth={1.75} />
               </span>
               {g}

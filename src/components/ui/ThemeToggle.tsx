@@ -21,10 +21,10 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(next)}
       aria-label={next === "light" ? ui.themeToLight : ui.themeToDark}
-      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:text-text"
+      className="theme-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:text-text"
     >
-      <Sun className="theme-sun h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-      <Moon className="theme-moon h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+      <Sun className="theme-sun h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
+      <Moon className="theme-moon h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
     </button>
   );
 }

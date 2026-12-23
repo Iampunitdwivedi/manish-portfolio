@@ -14,8 +14,6 @@ export const site = {
   location: "Gurugram, India · working with a fully remote, global team",
   url: "https://manish-portfolio-sepia.vercel.app",
   city: "Gurugram",
-  timeZone: "Asia/Kolkata",
-  availability: "open to a chat",
   description:
     "Manish Shekhawat is a talent and people leader with 10+ years of experience. He built the people function at Fireflies.ai from its first hire and now leads recruiting, People Ops and culture for its fully remote team.",
 };
@@ -270,12 +268,6 @@ export const needsConfirmation = [
 export const ui = {
   skip: "Skip to content",
   homeLabel: "Manish Shekhawat, home",
-  paletteLabel: "Search",
-  paletteTitle: "Jump to a page or section",
-  palettePlaceholder: "Jump to a page or section…",
-  paletteEmpty: "Nothing matches. Try “built” or “email”.",
-  paletteGroups: { pages: "Pages", sections: "On this page", actions: "Actions" },
-  paletteFooter: { move: "to move", open: "to open", close: "to close" },
   themeToLight: "Switch to light theme",
   themeToDark: "Switch to dark theme",
   menuOpen: "Open menu",
@@ -286,30 +278,19 @@ export const ui = {
   copyEmail: "Copy email address",
 };
 
-/** Top bar, in order. `key` is the shortcut after pressing g. */
 /** The top bar: four plain links to the home page's sections. */
 export const navItems = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
-/** The deeper pages, for the command menu (g then the key) and the footer. */
+/** The deeper pages, for the dock and the 404 page. */
 export const pageLinks = [
-  { label: "Journey", href: "/journey", key: "j" },
-  { label: "Built", href: "/built", key: "b" },
-  { label: "Approach", href: "/approach", key: "a" },
-  { label: "Praise", href: "/praise", key: "p" },
-  { label: "Say hello", href: "/hello", key: "s" },
-];
-
-/** Home sections, for the command menu. */
-export const homeSections = [
-  { id: "top", label: "Home", key: "h", hint: "Back to the top" },
-  { id: "work", label: "Work", key: "w", hint: "Six tools my team runs on" },
-  { id: "proof", label: "Proof", key: "i", hint: "Three numbers, kind words and companies" },
-  { id: "about", label: "Experience", key: "o", hint: "Six companies, newest first" },
-  { id: "stack", label: "Stack", key: "t", hint: "Claude, Devin, Vercel and the rest" },
-  { id: "contact", label: "Contact", key: "c", hint: "Email, LinkedIn, GitHub" },
+  { label: "Journey", href: "/journey" },
+  { label: "Built", href: "/built" },
+  { label: "Approach", href: "/approach" },
+  { label: "Praise", href: "/praise" },
+  { label: "Say hello", href: "/hello" },
 ];
 
 /**
@@ -317,20 +298,6 @@ export const homeSections = [
  * description. Numbers, quotes and milestones are pulled from the rest of this file, so they stay in sync.
  */
 export const onePage = {
-  /** The thin status pill at the top of the home page; it cycles through these. */
-  now: ["Hiring for Fireflies.ai"],
-  /** Side rails on wide screens (1280px up). */
-  rails: {
-    status: "Open to a chat",
-    basedIn: "Based in",
-    place: "Gurugram, India",
-    coords: "28.46° N · 77.03° E",
-    localTime: "Local time",
-    theme: "Theme",
-    search: "Search",
-    follow: "Follow me",
-    email: "Email",
-  },
   /** The photo card in the hero: my cartoon on the front, Ollie on the back. */
   photo: {
     alt: "Cartoon of Manish, smiling with his arms open",
@@ -342,7 +309,9 @@ export const onePage = {
     at: "at",
     since: "since 2020. I build",
     key: "hiring engines",
-    rest: ": lean, global teams from the first hire, with AI agents doing the busywork.",
+    rest: ": lean, global teams from the",
+    key2: "first hire",
+    end: ", with AI agents doing the busywork.",
     reach: "Want to work together? Reach me by",
     email: "email",
     or: "or on",
@@ -354,19 +323,27 @@ export const onePage = {
     life: { label: "Off the clock", title: "Runner, cook, musician" },
   },
   closing: {
-    lines: ["Let's build", "your", "team?"],
-    cta: "Say hello",
-    note: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
+    title: "Let’s build your team.",
+    cta: "Email me",
+    note: "Building a lean, global team, or rethinking how you hire? I’m always up for a conversation.",
+  },
+  /** One line per Journey topic on Home, each linking to its section there. */
+  beyond: {
+    label: "Beyond the hires",
+    more: { label: "Full journey", href: "/journey" },
+    countries: { label: "countries hired in", href: "/journey#countries" },
+    teams: { label: "teams built from scratch", href: "/journey#teams" },
+    offsites: { label: "international off-sites, run in-house", href: "/journey#offsites" },
+    andMore: "and {n} more",
   },
   dock: { home: "Home", menu: "Menu" },
-  /** Settings in the right rail (and the dock below 1280px). Both start off. */
+  /** The dock's settings menu, below 1280px. Sound and Snow start off. */
   /** Four counts under the intro, taken from the content. */
   counts: { companies: "companies", teams: "teams built", countries: "countries", tools: "tools" },
   /** New sections further down Home. */
   /** A small hello beside my avatar on Home. */
-  hello: "Hi, I'm Manish 👋",
   hired: { label: "Where I've hired", more: { label: "Full journey", href: "/journey#countries" } },
-  settings: { label: "Settings", commands: "Commands", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
+  settings: { theme: "Theme", label: "Settings", sound: "Sound", snow: "Snow", on: "On", off: "Off" },
   /** The second sticker in the hero: the full cartoon. */
   stickers: {
     fullLabel: "The full cartoon of me. Drag it to peel it off; tap it to turn it over.",
@@ -400,11 +377,11 @@ export const onePage = {
   work: {
     label: "Work",
     idea: "Tools my team runs on, built with Claude and Devin, shipped on Vercel.",
-    /** Six image-led cards. `shot` picks the preview drawn in the card; `href` is where the card goes. */
+    /** Home shows the first three as rows. `shot` picks the row's icon; `href` is where the row goes. */
     items: [
-      { shot: "board", title: "Live candidate board", outcome: "A real-time board hiring managers check instead of asking for updates.", href: "/built" },
-      { shot: "xray", title: "X-Ray Finder", outcome: "One precise Google X-ray search across LinkedIn, GitHub, Dribbble and 13 more networks. Free.", href: "https://xray-finder.vercel.app" },
-      { shot: "sourcing", title: "Search-string builder", outcome: "A job description in, ready-to-use search strings for every network out.", href: "/built" },
+      { shot: "board", title: "Live candidate board", outcome: "Live hiring status, no need to ask.", href: "/built" },
+      { shot: "xray", title: "X-Ray Finder", outcome: "One search across 16 networks. Free.", href: "https://xray-finder.vercel.app" },
+      { shot: "sourcing", title: "Search-string builder", outcome: "Job description in, search strings out.", href: "/built" },
       { shot: "boolean", title: "Boolean Search Stringer", outcome: "Every Boolean string for a role at once, ready to open in Google, LinkedIn and GitHub. Free.", href: "https://boolean-search-stringer.vercel.app" },
       { shot: "trial", title: "Trial tracker", outcome: "Every new-hire trial and its reviews, in one live view.", href: "/built" },
       { shot: "payroll", title: "Live payroll tracker", outcome: "Flags pay, contract and invoice issues before payday.", href: "/built" },
@@ -422,7 +399,6 @@ export const onePage = {
     label: "About",
     idea: "10+ years of hiring, one craft.",
     paragraphs: [
-      "From closing senior engineers for India's top tech companies to building a global people function from its first hire.",
       "At Fireflies.ai I lead recruiting, People Ops and culture for a fully remote team. I add tools before headcount, so most of what my team uses is built with AI agents like Claude and Devin.",
     ],
     /** The one small personal detail. */
@@ -447,7 +423,6 @@ export const onePage = {
 };
 
 export const homeHero = {
-  status: "Open to a chat",
   timeSuffix: "in India",
   headline: ["I build", "hiring engines."],
   sub: "Head of Recruiting & Culture at Fireflies.ai. 10+ years building lean, global teams from the first hire.",
@@ -473,12 +448,13 @@ export const proof = {
   label: "Proof",
   title: "Measured, not claimed.",
   lead: "Three rates from Fireflies.ai, each with its source.",
-  /** Offer acceptance year by year (LinkedIn), shown once as a small chart under the numbers. */
-  history: { label: "Offer acceptance by year", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
+  /** Offer acceptance year by year (LinkedIn). The chart leads with the change from the first year to the last, worked out from `points`. */
+  history: { label: "Offer acceptance since", startLabel: "Where it started, in", fromLabel: "From", toLabel: "to", unit: "points", source: "Source: LinkedIn", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
+  /** `detail` replaces the label while someone points at the card, so keep it as short as the label. */
   items: [
-    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn." },
-    { value: 98, suffix: "%", label: "Candidate rating", note: "Candidate experience survey, out of 5." },
-    { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn.", detail: "LinkedIn, 2026 so far" },
+    { value: 98, suffix: "%", label: "Candidate rating", note: "Candidate experience survey, out of 5.", detail: "Rated 4.5+ out of 5" },
+    { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end.", detail: "With a new process" },
   ],
 };
 
@@ -511,10 +487,6 @@ export const builtPreview = {
       { who: "HW", text: "moved to Offer", when: "1h" },
       { who: "EB", text: "moved to Interview", when: "3h" },
     ],
-    /** The live board on Home: one card moves a stage every few seconds. */
-    movedLabel: "moved to",
-    justNow: "now",
-    liveLabel: "Live demo: one card moves a stage every few seconds. Hover to pause.",
   },
   tools: [
     { title: "Search-string builder", text: "A job description in, search strings out.", icon: "search" },
@@ -594,16 +566,7 @@ export const footer = {
   place: "Gurugram, India",
   /** After the live clock in the footer. */
   timeSuffix: "IST",
-  searchHint: "to search",
 };
-
-export const paletteActions = [
-  { id: "email", label: "Email me", hint: "shekhawatm57@gmail.com" },
-  { id: "copy", label: "Copy email address", hint: "To your clipboard" },
-  { id: "linkedin", label: "Open LinkedIn", hint: "manishshekhawatradar" },
-  { id: "github", label: "Open GitHub", hint: "shekhawatm" },
-  { id: "theme", label: "Switch theme", hint: "Dark or light" },
-];
 
 export const seo = {
   title: "Manish Shekhawat · Head of Recruiting & Culture, Fireflies.ai",
@@ -761,13 +724,6 @@ export const builtPage = {
 
 /** Fake, generic data for the product panels. */
 export const panels = {
-  xray: {
-    title: "X-Ray Finder",
-    queryLabel: "Google X-ray",
-    query: "site:linkedin.com/in (\"backend engineer\") (go OR rust) -jobs",
-    networksLabel: "Networks",
-    networks: ["LinkedIn", "GitHub", "Dribbble", "+13 more"],
-  },
   boolean: {
     title: "Boolean Search Stringer",
     role: "Senior Backend Engineer",
@@ -945,7 +901,6 @@ export const ollie = {
     { mood: "happy", line: "Hoo-hoo!" },
     { mood: "excited", line: "Ooh, a click!" },
     { mood: "love", line: "People like working with him." },
-    { mood: "wink", line: "Psst… try ⌘K." },
     { mood: "love", line: "Aww, thank you." },
     { mood: "shocked", line: "Whoa!" },
     { mood: "sleepy", line: "Five more minutes…" },

@@ -1,9 +1,8 @@
 "use client";
 
-import { Moon, Search, Settings2, Snowflake, Sun, Volume2, VolumeX } from "lucide-react";
+import { Moon, Settings2, Snowflake, Sun, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { onePage as o } from "@/content";
-import { openPalette } from "./Dock";
 
 /* ------------------------------------------------------------------ preferences: sound and snow, both off at first */
 
@@ -42,18 +41,28 @@ const toggle = (k: keyof Prefs) => {
   localStorage.setItem(KEY, JSON.stringify(p));
   window.dispatchEvent(new CustomEvent("prefs", { detail: p }));
 };
+const OFF: Prefs = { sound: false, snow: false };
+/** Both stay off from 1280px up, where the dock has no gear to switch them off with. */
 export function usePrefs() {
-  const [p, setP] = useState<Prefs>({ sound: false, snow: false });
+  const [p, setP] = useState<Prefs>(OFF);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   useEffect(() => {
     setP(read());
     const on = (e: Event) => setP((e as CustomEvent<Prefs>).detail);
     window.addEventListener("prefs", on);
     return () => window.removeEventListener("prefs", on);
   }, []);
-  return p;
+  return wide ? OFF : p;
 }
 
-/* ------------------------------------------------------------------ theme, shared by both menus */
+/* ------------------------------------------------------------------ theme */
 
 function useTheme() {
   const [dark, setDark] = useState(false);
@@ -74,7 +83,7 @@ function useTheme() {
   return [dark, flip] as const;
 }
 
-/** The dock's gear: Commands, Theme, Sound and Snow in one small dark menu. */
+/** The dock's gear: Theme, Sound and Snow in one small dark menu. */
 export function DockSettings() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -98,23 +107,8 @@ export function DockSettings() {
       </button>
       {open && (
         <div className="settings-menu" role="group" aria-label={o.settings.label}>
-          <button
-            type="button"
-            className="settings-row"
-            onClick={() => {
-              setOpen(false);
-              openPalette();
-            }}
-          >
-            <span className="inline-flex items-center gap-2">
-              <Search className="h-4 w-4" aria-hidden="true" />
-              {o.settings.commands}
-            </span>
-            <kbd className="keycap">⌘K</kbd>
-          </button>
-          <div className="settings-sep" aria-hidden="true" />
           <button type="button" className="settings-row" onClick={flip}>
-            <span>{o.rails.theme}</span>
+            <span>{o.settings.theme}</span>
             <span className="state">{dark ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}</span>
           </button>
           <button type="button" role="switch" aria-checked={p.sound} className="settings-row" onClick={() => toggle("sound")}>
@@ -134,29 +128,6 @@ export function DockSettings() {
         </div>
       )}
     </div>
-  );
-}
-
-/** Sound and Snow rows for the right rail. */
-export function RailPrefs() {
-  const p = usePrefs();
-  return (
-    <>
-      <button type="button" role="switch" aria-checked={p.sound} onClick={() => toggle("sound")} className="rail-row">
-        <span>{o.settings.sound}</span>
-        <span className="pref-state">
-          {p.sound ? o.settings.on : o.settings.off}
-          {p.sound ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
-        </span>
-      </button>
-      <button type="button" role="switch" aria-checked={p.snow} onClick={() => toggle("snow")} className="rail-row">
-        <span>{o.settings.snow}</span>
-        <span className="pref-state">
-          {p.snow ? o.settings.on : o.settings.off}
-          <Snowflake className="h-4 w-4" aria-hidden="true" />
-        </span>
-      </button>
-    </>
   );
 }
 

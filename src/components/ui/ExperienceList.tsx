@@ -30,7 +30,7 @@ export function ExperienceList() {
           <li key={w.org + w.years}>
             {roles.length > 0 ? (
               <details className="row-details">
-                <summary className="row">
+                <summary className="row row-mid">
                   {head}
                   <ChevronDown className="row-chevron h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">{ex.toggleLabel}</span>
@@ -55,7 +55,7 @@ export function ExperienceList() {
                 </div>
               </details>
             ) : (
-              <div className="row">
+              <div className="row row-mid">
                 {head}
                 {/* no detail to open: keep the chevron's space so every date lines up */}
                 <span className="row-chevron h-4 w-4" aria-hidden="true" />

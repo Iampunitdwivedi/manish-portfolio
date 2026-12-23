@@ -5,6 +5,7 @@ import { useState } from "react";
 import { closing, ui } from "@/content";
 import { flyPlane } from "./PaperPlane";
 
+/** My address as a button: click anywhere on it, or press C, to copy. */
 export function CopyEmail() {
   const [done, setDone] = useState(false);
   const copy = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -19,13 +20,12 @@ export function CopyEmail() {
     }
   };
   return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={done ? ui.copied : ui.copyEmail}
-      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface text-muted transition-colors duration-200 hover:text-text"
-    >
-      {done ? <Check className="h-4 w-4 text-ember" strokeWidth={1.5} aria-hidden="true" /> : <Copy className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+    <button type="button" onClick={copy} aria-label={done ? ui.copied : `${ui.copyEmail}: ${closing.email}`} aria-keyshortcuts="C" className="copy-email">
+      <span className="copy-email-text">{done ? ui.copied : closing.email}</span>
+      <kbd className="keycap" aria-hidden="true">
+        C
+      </kbd>
+      {done ? <Check className="h-4 w-4 shrink-0 text-ember" aria-hidden="true" /> : <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />}
       <span className="sr-only" aria-live="polite">
         {done ? ui.copied : ""}
       </span>

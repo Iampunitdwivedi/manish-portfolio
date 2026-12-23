@@ -7,13 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { closing, onePage as o, pageLinks, ui } from "@/content";
 import { DockSettings } from "./Settings";
 
-export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
-
 const items = [{ label: o.dock.home, href: "/" }, ...pageLinks.map((p) => ({ label: p.label, href: p.href }))];
 
 /**
  * The site's navigation: a small dark dock floating at the bottom centre. From 768px it lists every page, then
- * search and the theme switch. Below that it shows Home and a Menu that opens the pages upwards.
+ * the settings gear. Below that it shows Home and a Menu that opens the pages upwards.
  */
 export function Dock() {
   const pathname = usePathname();

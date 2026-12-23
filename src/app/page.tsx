@@ -1,7 +1,7 @@
-import { Offsites, TeamsAtStrip, TeamsBuilt, WhereHired } from "@/components/one/HomeExtras";
+import { Beyond, TeamsAtStrip } from "@/components/one/HomeExtras";
 import { OneContact, OneExperience, OneHero, OneProof, OneWork } from "@/components/one/Sections";
 
-/** Home: short previews only. Who I am, three tools, experience, three numbers and three quotes, and how to reach me. */
+/** Home: short previews only. Who I am with three numbers, the tools, experience, the offer chart and three quotes, the journey in three lines, and how to reach me. */
 export default function Home() {
   return (
     <main id="main" tabIndex={-1} className="relative outline-none">
@@ -10,9 +10,7 @@ export default function Home() {
       <OneExperience />
       <OneProof />
       <TeamsAtStrip />
-      <WhereHired />
-      <TeamsBuilt />
-      <Offsites />
+      <Beyond />
       <OneContact />
     </main>
   );

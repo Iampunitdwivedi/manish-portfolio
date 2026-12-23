@@ -1,38 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { onePage as o } from "@/content";
-import { LocalTime } from "../ui/LocalTime";
-import { openPalette } from "../ui/Dock";
 import { MOODS, Owl, type Mood } from "../ui/Owl";
-import { RailPrefs } from "../ui/Settings";
-import { ThemeToggle } from "../ui/ThemeToggle";
-
-/** The thin status pill at the top: cycles through what I am doing now, and slides away once the reader scrolls. */
-export function NowPill() {
-  const [hidden, setHidden] = useState(false);
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setI((n) => (n + 1) % o.now.length), 3200);
-    return () => window.clearInterval(t);
-  }, []);
-  useEffect(() => {
-    const on = () => setHidden(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  return (
-    <div className={`status-pill ${hidden ? "is-hidden" : ""}`} aria-hidden="true">
-      <span className="now-dot" />
-      <span key={i} className="now-text">
-        {o.now[i]}
-      </span>
-    </div>
-  );
-}
 
 /** A card with Ollie: each tap picks a new mood. */
 export function OllieCard() {
@@ -52,70 +22,5 @@ export function OllieCard() {
         <span className="mt-1 block text-[12px] text-muted">{o.corner.ollie.hint} →</span>
       </span>
     </button>
-  );
-}
-
-/** Wide screens only (1280px up), on every page: status, now and place on the left; theme, search and links on the right. */
-export function Rails({ links, facts }: { links: { label: string; href: string }[]; facts: string[] }) {
-  const [mac, setMac] = useState(true);
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
-  return (
-    <>
-      <aside className="rail rail-left" aria-label={o.rails.status}>
-        <div>
-          <p className="flex items-center gap-2 text-text">
-            <span className="avail-dot" aria-hidden="true" />
-            {o.rails.status}
-          </p>
-          {facts.length > 0 && (
-            <ul className="mt-4 space-y-1">
-              {facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div>
-          <p>{o.rails.basedIn}</p>
-          <p className="text-text">{o.rails.place}</p>
-          <p className="tnum">{o.rails.coords}</p>
-          <p className="mt-2 tnum">
-            {o.rails.localTime} <span className="text-text"><LocalTime /></span>
-          </p>
-        </div>
-      </aside>
-      <aside className="rail rail-right" aria-label={o.rails.follow}>
-        <div className="rail-panel">
-          <div className="rail-row">
-            <span>{o.rails.theme}</span>
-            <ThemeToggle />
-          </div>
-          <button type="button" onClick={openPalette} className="rail-row">
-            <span>{o.rails.search}</span>
-            <kbd className="keycap" suppressHydrationWarning>
-              {mac ? "⌘K" : "Ctrl K"}
-            </kbd>
-          </button>
-          <RailPrefs />
-          <p className="rail-label">{o.rails.follow}</p>
-          <ul>
-            {links.map((l) => {
-              const Icon = /linkedin/i.test(l.href) ? Linkedin : /github/i.test(l.href) ? Github : Mail;
-              return (
-                <li key={l.href}>
-                  <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="rail-row rail-link">
-                    <span className="inline-flex items-center gap-2">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      {l.label}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </aside>
-    </>
   );
 }

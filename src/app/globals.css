@@ -17,6 +17,7 @@
   --raised: #18181b;
   --hairline: rgb(255 255 255 / 0.09);
   --hairline-strong: rgb(255 255 255 / 0.16);
+  --dash: rgb(255 255 255 / 0.06); /* every dashed line: the sides, between sections, the footer */
   --text: #f4f4f5;
   --muted: #a1a1aa; /* the one grey for secondary text: 7.9:1 on the canvas */
   --faint: #52525b; /* lines only, never text */
@@ -48,6 +49,11 @@
   --dur-slow: 350ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* row tiles: icons, company logos, flags and initials share one size */
+  --tile: 36px;
+  --tile-glyph: 20px;
+  --tile-logo: 22px;
+
   /* 8px spacing scale */
   --s1: 8px;
   --s2: 16px;
@@ -71,6 +77,7 @@
     --raised: #ffffff;
     --hairline: rgb(15 15 20 / 0.09);
     --hairline-strong: rgb(15 15 20 / 0.16);
+    --dash: rgb(15 15 20 / 0.06);
     --text: #111113;
     --muted: #5f5f68;
     --faint: #c4c4c9;
@@ -100,6 +107,7 @@
   --raised: #ffffff;
   --hairline: rgb(15 15 20 / 0.09);
   --hairline-strong: rgb(15 15 20 / 0.16);
+  --dash: rgb(15 15 20 / 0.06);
   --text: #111113;
   --muted: #5f5f68;
   --faint: #c4c4c9;
@@ -203,13 +211,13 @@ svg.lucide {
 /* ---------- Layout ---------- */
 .container-x {
   width: 100%;
-  max-width: 1128px; /* 1080 content + 2 x 24 gutters */
+  max-width: 1128px; /* narrowed to the 656px column further down */
   margin-inline: auto;
   padding-inline: 16px;
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .container-x {
-    padding-inline: 24px;
+    padding-inline: 32px;
   }
 }
 .section {
@@ -336,8 +344,7 @@ svg.lucide {
    still set in markup are ignored on purpose; only logos carry colour. */
 .icon-chip,
 .tone-icon,
-.praise-icon,
-.app-icon {
+.praise-icon {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -354,16 +361,10 @@ svg.lucide {
 }
 .icon-chip svg,
 .tone-icon svg,
-.praise-icon svg,
-.app-icon svg.lucide {
+.praise-icon svg {
   /* the glyph is half the tile, so every tile size reads the same */
   width: 50%;
   height: 50%;
-}
-.app-icon-glyph {
-  position: relative;
-  width: 56%;
-  height: 56%;
 }
 /* A company with no logo: its initials on a neutral tile. */
 .app-tile {
@@ -565,20 +566,6 @@ svg.lucide {
   background: var(--sunk);
   color: var(--muted);
   box-shadow: inset 0 0 0 1px var(--hairline-strong);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stage-card.is-new {
-    animation: board-in 400ms var(--ease) both;
-  }
-  @keyframes board-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
-}
-.stage-card.is-new {
-  border-color: var(--ember-ring);
 }
 
 /* Home: the three quick facts as one line of text, split by small dots. */
@@ -1043,13 +1030,13 @@ a.card:active,
    --------------------------------------------------------------------------- */
 .col {
   width: 100%;
-  max-width: 640px; /* 592 + 2 x 24 */
+  max-width: 656px; /* 592 + 2 x 32 */
   margin-inline: auto;
   padding-inline: 16px;
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .col {
-    padding-inline: 24px;
+    padding-inline: 32px;
   }
 }
 .fs-l {
@@ -1111,46 +1098,7 @@ a.card:active,
 .a-link:hover {
   text-decoration-color: currentColor;
 }
-/* Work cards: a picture of the tool on a soft tile, then the title and one line. */
-.work-card {
-  position: relative; /* keeps the hidden "opens in a new tab" text inside the card */
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius);
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  overflow: hidden;
-  transition: border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
-}
-.work-card:hover {
-  border-color: var(--hairline-strong);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .work-card:hover {
-    transform: translateY(-2px);
-  }
-  .work-card:hover .work-shot-inner {
-    transform: scale(var(--s, 0.55)) translateY(-4px);
-  }
-}
-.work-shot {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--sunk);
-  border-bottom: 1px solid var(--hairline);
-}
-/* the tool is drawn at 600px wide, then scaled to the card; see Shot.tsx */
-.work-shot-inner {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 600px;
-  transform: scale(var(--s, 0.55));
-  transform-origin: top left;
-  transition: transform 300ms var(--ease);
 
-}
 /* a small toast, bottom centre */
 .toast {
   position: fixed;
@@ -1169,27 +1117,15 @@ a.card:active,
 
 /* ---------------------------------------------------------------------------
    NOTEBOOK HOME. A 592px column between dashed guides, small serif titles over
-   15px text, pastel picture tiles, side rails on wide screens and a bottom dock.
+   15px text, pastel picture tiles, and a bottom dock.
    --------------------------------------------------------------------------- */
 .sec {
   position: relative;
   padding-block: 36px;
 }
-.sec + .sec::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  border-top: 1px dashed var(--hairline-strong);
-}
 @media (min-width: 768px) {
   .sec {
     padding-block: 44px;
-  }
-  .sec + .sec::before {
-    left: 24px;
-    right: 24px;
   }
 }
 .sec-title {
@@ -1264,9 +1200,9 @@ a.card:active,
 .guides {
   position: absolute;
   inset: 0 auto 0 50%;
-  width: min(100%, 640px);
+  width: min(100%, 656px);
   transform: translateX(-50%);
-  border-inline: 1px dashed var(--hairline-strong);
+  border-inline: 1px dashed var(--dash);
   pointer-events: none;
   z-index: 0;
 }
@@ -1278,90 +1214,6 @@ a.card:active,
 main > .col {
   position: relative;
   z-index: 1;
-}
-
-/* the status pill at the top */
-.status-pill {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  z-index: 35;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 12px 0 10px;
-  border-radius: 999px;
-  background: #18181b;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.now-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #ff8a65;
-  box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.25);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .now-text {
-    animation: now-in 400ms var(--ease) both;
-  }
-}
-@keyframes now-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-    filter: blur(2px);
-  }
-}
-
-/* availability */
-.avail-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--ok);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .avail-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--ok);
-    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-}
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-.avail-badge {
-  position: absolute;
-  left: 70px;
-  bottom: -8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  border-radius: 8px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text);
-  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.2);
 }
 
 /* the photo card: my cartoon, tilted; a tap turns it over to Ollie */
@@ -1453,51 +1305,6 @@ main > .col {
   flex: 0 0 272px;
   scroll-snap-align: start;
 }
-
-.work-row .work-card {
-  display: block;
-  border: 0;
-  background: none;
-  overflow: visible;
-  border-radius: 0;
-}
-.work-row .work-card:hover {
-  transform: none;
-}
-.work-tile {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 14px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
-  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .work-card:hover .work-tile {
-    transform: translateY(-3px) rotate(-0.6deg);
-    box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
-  }
-}
-.work-window {
-  position: absolute;
-  inset: 18px 18px auto 18px;
-  height: calc(100% - 8px);
-  overflow: hidden;
-  border-radius: 10px 10px 0 0;
-  background: var(--surface);
-  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.35);
-}
-.work-window .work-shot {
-  aspect-ratio: auto;
-  height: 100%;
-  border: 0;
-  background: var(--surface);
-}
-.work-window .work-shot-inner {
-  top: 10px;
-  left: 10px;
-}
 .work-chip {
   position: absolute;
   left: 10px;
@@ -1549,21 +1356,21 @@ main > .col {
 .leader {
   flex: 1;
   min-width: 16px;
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
 }
 
 /* proof */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 1px dashed var(--hairline-strong);
+  border: 1px dashed var(--dash);
   border-radius: 14px;
 }
 .stat {
   padding: 14px;
 }
 .stat + .stat {
-  border-left: 1px dashed var(--hairline-strong);
+  border-left: 1px dashed var(--dash);
 }
 .stat-value {
   font-family: var(--font-serif);
@@ -1577,7 +1384,7 @@ main > .col {
   }
   .stat + .stat {
     border-left: 0;
-    border-top: 1px dashed var(--hairline-strong);
+    border-top: 1px dashed var(--dash);
   }
 }
 .quote-row {
@@ -1722,33 +1529,6 @@ button.corner-card:hover {
   transform: translateX(6px);
 }
 
-/* side rails, 1280px up */
-.rail {
-  position: fixed;
-  top: 72px;
-  bottom: 96px;
-  z-index: 20;
-  display: none;
-  width: 200px;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.rail-left {
-  left: 32px;
-}
-.rail-right {
-  right: 32px;
-  text-align: right;
-}
-@media (min-width: 1280px) {
-  .rail {
-    display: flex;
-  }
-}
-
 /* the dock: the site's navigation, bottom centre */
 .dock {
   position: fixed;
@@ -1844,7 +1624,7 @@ button.corner-card:hover {
   left: 50%;
   width: min(100% - 32px, 592px);
   transform: translateX(-50%);
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
 }
 
 /* phone-only and wide-only pieces (classes here beat utilities, so the breakpoints live in CSS) */
@@ -1858,18 +1638,8 @@ button.corner-card:hover {
     display: none;
   }
 }
-@media (min-width: 1280px) {
-  .avail-badge {
-    display: none;
-  }
-}
 .sec.sec-hero {
-  padding-top: 84px;
-}
-@media (min-width: 768px) {
-  .sec.sec-hero {
-    padding-top: 104px;
-  }
+  padding-top: 32px;
 }
 .chip-logo {
   display: inline-block;
@@ -2212,9 +1982,9 @@ button.corner-card:hover {
 }
 
 /* ===========================================================================
-   CALM LAYER. One site, built from the home page: a 640px column between
+   CALM LAYER. One site, built from the home page: a 656px column between
    dashed guides on every page, one type scale (36 / 20 / 15 / 16 / 14, nothing
-   under 12), one accent (#D2361F), green only for the chat dot, one card
+   under 12), one accent (#D2361F), green only for status dots in the previews, one card
    (1px border, 12px radius, 16px padding, no resting shadow), 48px around every
    section and 24px between a heading and its content. Rules here come last on
    purpose: they replace the older, louder values above.
@@ -2233,12 +2003,12 @@ button.corner-card:hover {
 
 /* ---- layout: every page uses the home column ---- */
 .container-x {
-  max-width: 640px;
+  max-width: 656px;
   padding-inline: 16px;
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .container-x {
-    padding-inline: 24px;
+    padding-inline: 32px;
   }
 }
 body {
@@ -2255,7 +2025,22 @@ main {
 .glow {
   display: none;
 }
-/* sections: 48px above and below, a dashed divider between them */
+/* sections: 48px above and below, a very faint dashed line between them */
+main > * + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  border-top: 1px dashed var(--dash);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  main > * + section::before {
+    left: 32px;
+    right: 32px;
+  }
+}
 .sec {
   padding-block: 48px;
 }
@@ -2268,21 +2053,6 @@ main > section.container-x {
   position: relative;
   padding-block: 48px;
 }
-main > section.container-x + section.container-x::before,
-main > .page-chips + section.container-x::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  border-top: 1px dashed var(--hairline-strong);
-}
-@media (min-width: 768px) {
-  main > section.container-x + section.container-x::before {
-    left: 24px;
-    right: 24px;
-  }
-}
 main > section.container-x.page-chips {
   padding-block: 0 48px;
 }
@@ -2290,32 +2060,13 @@ main > section.container-x.page-chips::before {
   display: none;
 }
 .page-head {
-  padding-top: 84px;
+  padding-top: 32px;
   padding-bottom: 32px;
-}
-@media (min-width: 768px) {
-  .page-head {
-    padding-top: 104px;
-  }
 }
 .up-next,
 .built-body {
   position: relative;
   padding-block: 48px;
-}
-.up-next::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  border-top: 1px dashed var(--hairline-strong);
-}
-@media (min-width: 768px) {
-  .up-next::before {
-    left: 24px;
-    right: 24px;
-  }
 }
 .built-body {
   padding-top: 0;
@@ -2465,16 +2216,8 @@ main > section.container-x.page-chips::before {
   cursor: default;
 }
 
-/* ---- chrome: pill, rails, dock ---- */
-.status-pill {
-  transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease);
-}
-.status-pill.is-hidden {
-  opacity: 0;
-  transform: translate(-50%, -48px);
-  pointer-events: none;
-}
-/* the right rail carries theme and search on wide screens, so the dock shows page links only */
+/* ---- chrome: dock ---- */
+/* on wide screens the dock shows page links only */
 @media (min-width: 1280px) {
   .dock-sep,
   .dock-bar > .dock-icon,
@@ -2661,7 +2404,7 @@ body {
   color: var(--muted);
 }
 
-/* ---- the palette, menus, focus: same fonts, colours, borders and radius ---- */
+/* ---- dialogs, menus, focus: same fonts, colours, borders and radius ---- */
 [role="dialog"] {
   border-radius: 12px !important;
 }
@@ -2669,7 +2412,6 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
 }
-
 
 /* ===========================================================================
    PLAYFUL LAYER. The shared one-site layout stays; colour, characters and
@@ -2829,57 +2571,6 @@ body {
   display: inline-block;
 }
 
-/* the right rail: even rows, icons, one rhythm */
-.rail {
-  font-size: 13px;
-}
-.rail-right {
-  width: 184px;
-  text-align: left;
-}
-.rail-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.rail-row {
-  display: flex;
-  height: 40px;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-radius: 8px;
-  padding: 0 0 0 10px;
-  color: var(--muted);
-  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
-}
-.rail-row:hover {
-  background: var(--sunk);
-  color: var(--text);
-}
-.rail-row > button {
-  width: 40px;
-  height: 40px;
-}
-.rail-row .keycap {
-  margin-right: 6px;
-}
-.rail-link {
-  padding-right: 13px;
-  color: var(--text);
-}
-.rail-label {
-  margin: 10px 0 2px;
-  border-top: 1px dashed var(--hairline-strong);
-  padding: 12px 10px 4px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.rail-left {
-  width: 184px;
-  line-height: 2;
-}
 /* the board's height before it is measured: two columns on phones, three from 616px (matches layout() in ToolBoard) */
 .tool-board {
   height: 1328px;
@@ -3063,17 +2754,6 @@ main > section.container-x .life-chip {
   }
 }
 
-/* page icons in the search menu: each page in its own colour */
-.app-icon {
-  border-color: color-mix(in srgb, var(--c) 30%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, var(--surface)), color-mix(in srgb, var(--c) 8%, var(--surface)));
-  color: var(--c);
-}
-.dark .app-icon {
-  background: color-mix(in srgb, var(--c) 22%, var(--surface));
-  color: color-mix(in srgb, var(--c) 75%, #fff);
-}
-
 /* ===========================================================================
    NO REPEATS. A light stat line instead of chip boxes, a one-row footer, and
    a full-body cartoon sticker whose note sits under it, never over the content.
@@ -3164,7 +2844,7 @@ main > section.container-x .life-chip {
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
   padding-block: 8px 112px;
   font-size: 13px;
   color: var(--muted);
@@ -3296,16 +2976,6 @@ main > section.container-x .life-chip {
 }
 
 /* settings: sound and snow */
-.pref-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 6px;
-  font-size: 12px;
-}
-.rail-row[aria-checked="true"] .pref-state {
-  color: var(--ember);
-}
 .dock-settings {
   position: relative;
 }
@@ -3342,7 +3012,7 @@ main > section.container-x .life-chip {
   min-height: 140px;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px dashed var(--hairline-strong);
+  border: 1px dashed var(--dash);
 }
 .throw-pencil {
   position: absolute;
@@ -3359,12 +3029,6 @@ main > section.container-x .life-chip {
   top: 12px;
   transform: rotate(-5deg);
 }
-/* the "Open to a chat" badge sits under the stickers, never on top of the back one */
-.sec-hero .avail-badge {
-  left: 8px;
-  bottom: -14px;
-  z-index: 4;
-}
 
 /* ===========================================================================
    TEMPLATE. One page template for every page: title (Newsreader 36px), one
@@ -3373,32 +3037,13 @@ main > section.container-x .life-chip {
    outline icons (18px) in identical 32px tiles. 48px per section.
    =========================================================================== */
 .page-head {
-  padding-top: 84px;
+  padding-top: 32px;
   padding-bottom: 48px;
-}
-@media (min-width: 768px) {
-  .page-head {
-    padding-top: 104px;
-  }
-}
-.page-head + .page-sec::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  border-top: 1px dashed var(--hairline-strong);
-}
-@media (min-width: 768px) {
-  .page-head + .page-sec::before {
-    left: 24px;
-    right: 24px;
-  }
 }
 .t-h2,
 .hero-name {
   font-family: var(--font-serif);
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -3426,7 +3071,7 @@ main > section.container-x .life-chip {
   color: var(--text);
 }
 
-/* rows */
+/* rows: space between them, no lines */
 .rows {
   display: grid;
 }
@@ -3438,7 +3083,6 @@ main > section.container-x .life-chip {
 }
 .rows > li {
   min-width: 0;
-  border-bottom: 1px solid var(--hairline);
 }
 .row {
   display: flex;
@@ -3466,6 +3110,9 @@ main > section.container-x .life-chip {
   font-size: 14px;
   line-height: 1.45;
   color: var(--muted);
+}
+.row-title + .row-sub {
+  margin-top: 4px;
 }
 .row-meta {
   flex-shrink: 0;
@@ -3501,7 +3148,7 @@ main > section.container-x .life-chip {
   transform: rotate(180deg);
 }
 .row-panel {
-  padding: 0 0 16px 44px;
+  padding: 0 0 16px calc(var(--tile) + 12px);
 }
 .num-n {
   width: 20px;
@@ -3529,10 +3176,10 @@ main > section.container-x .life-chip {
   margin-top: 48px;
 }
 .tool-preview {
-  margin: 0 0 16px 44px;
+  margin: 0 0 16px calc(var(--tile) + 12px);
 }
 
-/* every icon: grey outline, 18px, in one 32px tile */
+/* every icon: one glyph size in one tile size */
 .tone-icon,
 .praise-icon,
 .co-icon,
@@ -3540,8 +3187,8 @@ main > section.container-x .life-chip {
 .dark .tone-icon,
 .dark .praise-icon {
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: var(--tile);
+  height: var(--tile);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -3554,8 +3201,8 @@ main > section.container-x .life-chip {
 .tone-icon svg,
 .praise-icon svg,
 .co-glyph {
-  width: 18px;
-  height: 18px;
+  width: var(--tile-glyph);
+  height: var(--tile-glyph);
 }
 .initials {
   border-radius: 999px;
@@ -3570,13 +3217,7 @@ main > section.container-x .life-chip {
     transform: none;
   }
 }
-.app-icon,
-.dark .app-icon {
-  background: var(--surface);
-  border-color: var(--hairline);
-  color: var(--muted);
-}
-/* home: three tool previews, the avatar, the closing line */
+/* home: three tool previews, the avatar */
 .work-grid {
   display: grid;
   gap: 24px;
@@ -3585,18 +3226,6 @@ main > section.container-x .life-chip {
   .work-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-  }
-}
-.work-grid .work-card {
-  display: block;
-}
-.work-grid .work-tile {
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px var(--hairline);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .work-grid .work-card:hover .work-tile {
-    transform: translateY(-2px);
   }
 }
 .avatar-card {
@@ -3614,52 +3243,12 @@ main > section.container-x .life-chip {
     transform: rotate(3deg);
   }
 }
-.sec-hero .avail-badge {
-  left: 64px;
-  bottom: -10px;
-}
-.closing-title {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--muted);
-}
-.closing-img {
-  display: inline-block;
-  width: 56px;
-  height: 36px;
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: 50% 30%;
-  vertical-align: -6px;
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-.closing-link {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: var(--ember);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.closing-link:hover {
-  color: var(--ember);
-}
 
 .footer-links ul {
   padding-top: 16px;
 }
 .row-top {
   align-items: flex-start;
-}
-.work-grid .work-card,
-.work-grid .work-card:hover {
-  border: 0;
-  border-radius: 0;
-  background: none;
-  padding: 0;
-  box-shadow: none;
 }
 .work-grid .row-title {
   display: flex;
@@ -3670,7 +3259,7 @@ main > section.container-x .life-chip {
 
 /* ===========================================================================
    QUIET. Real company logos and pastel tool previews carry the colour; every
-   other icon stays grey. A dark dock with a settings menu (Commands, Theme,
+   other icon stays grey. A dark dock with a settings menu (Theme,
    Sound, Snow). Reduced motion keeps everything still.
    =========================================================================== */
 .co-logo {
@@ -3700,10 +3289,10 @@ main > section.container-x .life-chip {
   display: none;
 }
 .footer-bottom {
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
 }
 .footer-links {
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
 }
 
 /* the dock: page links, then a gear that opens the settings menu */
@@ -3745,16 +3334,6 @@ main > section.container-x .life-chip {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
 }
-.settings-row .keycap {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
-}
-.settings-sep {
-  height: 1px;
-  margin: 4px 6px;
-  background: rgba(255, 255, 255, 0.1);
-}
 /* the snow canvas only exists while Snow is on, so it is always shown when present */
 .snow {
   position: fixed;
@@ -3762,13 +3341,6 @@ main > section.container-x .life-chip {
   z-index: 55;
   display: block;
   pointer-events: none;
-}
-.pref-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 6px;
-  font-size: 12px;
 }
 /* the gear stays in the dock at every width, after a separator */
 @media (min-width: 1280px) {
@@ -3849,7 +3421,7 @@ main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
 .initials.grad-5 {
   border: 0;
 }
-/* say it once: from 1280px the right rail has theme, search, sound and snow, so the dock drops its gear */
+/* from 1280px the dock has no gear: the theme button is at the top of every page, and Sound and Snow stay off */
 @media (min-width: 1280px) {
   .dock-sep,
   .dock-gear {
@@ -3870,55 +3442,8 @@ main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
   gap: 4px;
   grid-row: auto;
 }
-.history {
-  margin-top: 16px;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  padding: 16px;
-}
-.history-bars {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  align-items: end;
-  gap: 12px;
-  margin-top: 12px;
-}
-.history-bars li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.history-bar {
-  width: 100%;
-  max-width: 56px;
-  border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ember) 70%, #fff), var(--ember));
-  transform-origin: bottom;
-}
-.history-bars li:not(:last-child) .history-bar {
-  background: color-mix(in srgb, var(--ember) 22%, var(--surface));
-}
-.history-value {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-}
-.history-year {
-  font-size: 12px;
-  color: var(--muted);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.reveal-ready .sec:not(.in) .history-bar {
-    transform: scaleY(0);
-  }
-  .history-bar {
-    transition: transform 600ms var(--ease);
-  }
-}
 .site-footer .footer-bottom {
-  border-top: 1px dashed var(--hairline-strong);
+  border-top: 1px dashed var(--dash);
   padding-top: 16px;
 }
 
@@ -3943,17 +3468,6 @@ main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
 body {
   transition: background-color 500ms var(--ease);
 }
-.status-pill {
-  background: var(--ember);
-  color: #fff;
-  box-shadow: 0 6px 20px -8px var(--ember);
-}
-.dark .status-pill {
-  color: #0b0b0c;
-}
-.status-pill .now-dot {
-  background: currentColor;
-}
 .dock-link[aria-current="page"],
 .dock-menu-link[aria-current="page"] {
   background: var(--ember);
@@ -3963,18 +3477,12 @@ body {
 .dark .dock-menu-link[aria-current="page"] {
   color: #0b0b0c;
 }
-.footer-link:hover,
-.rail-row:hover,
-.rail-link:hover {
+.footer-link:hover {
   color: var(--ember);
 }
 .row-link,
-.u-link:hover,
-.closing-link:hover {
+.u-link:hover {
   color: var(--ember);
-}
-.closing-link {
-  text-decoration-color: var(--ember);
 }
 
 /* solid colour tiles, white glyphs, no gradients */
@@ -3991,16 +3499,16 @@ body {
 }
 .co-solid {
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: var(--tile);
+  height: var(--tile);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 8px;
 }
 .co-solid .co-glyph {
-  width: 18px;
-  height: 18px;
+  width: var(--tile-glyph);
+  height: var(--tile-glyph);
 }
 /* every page (Built keeps one colour per category) cycles its tiles through the six page colours */
 main:not([data-page="built"]) .rows > li:nth-child(6n + 1) :is(.tone-icon, .praise-icon) { --c: #d2361f !important; }
@@ -4267,11 +3775,11 @@ body::before {
   opacity: 0.25;
 }
 
-/* real marks on one white 32px tile */
+/* real marks on one white tile */
 .brand-tile {
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: var(--tile);
+  height: var(--tile);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -4281,14 +3789,19 @@ body::before {
   transition: transform var(--dur-base) var(--ease);
 }
 .brand-tile .co-img {
-  width: 20px;
-  height: 20px;
+  width: var(--tile-logo);
+  height: var(--tile-logo);
   object-fit: contain;
   border-radius: 4px;
 }
 .flag-tile {
-  font-size: 20px;
+  font-size: var(--tile-logo);
   line-height: 1;
+}
+/* the small round logos in the company strip keep their own size */
+.chip-co {
+  --tile-glyph: 18px;
+  --tile-logo: 20px;
 }
 .chip-co .brand-tile {
   width: 30px;
@@ -4310,17 +3823,13 @@ body::before {
   font-weight: 600;
 }
 
-/* one row layout everywhere: icon, text and date all start on the first line */
-.row,
-.row-details > summary.row {
+/* rows start on the first line, for text that wraps; short rows add .row-mid to centre */
+.row {
   align-items: flex-start;
 }
 .row-meta {
   padding-top: 1px;
   line-height: 1.4;
-}
-.row-chevron {
-  margin-top: 3px;
 }
 .row > .row-title {
   align-self: center;
@@ -4359,8 +3868,8 @@ body::before {
 }
 
 /* ===========================================================================
-   FRIENDLY EXTRAS. A reading-progress bar, a small hello from my avatar, and
-   Ollie waiting by the closing line. Gentle, once, and still with reduced motion.
+   FRIENDLY EXTRAS. A reading-progress bar, and
+   Ollie on the closing card. Gentle, once, and still with reduced motion.
    =========================================================================== */
 .scroll-progress {
   position: fixed;
@@ -4374,51 +3883,11 @@ body::before {
   transform-origin: left;
   pointer-events: none;
 }
-.hello-bubble {
-  position: absolute;
-  left: calc(100% + 14px);
-  top: 12px;
-  white-space: nowrap;
-  border-radius: 14px 14px 14px 4px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.3);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hello-bubble {
-    transform-origin: 0 100%;
-    animation: bubble-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
-  }
-  @keyframes bubble-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.6) translateY(6px);
-    }
-  }
-}
-.closing-ollie {
-  float: right;
-  margin: -8px 0 8px 12px;
-  transition: transform 300ms var(--ease);
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .closing-ollie:hover {
-    transform: rotate(-8deg) translateY(-3px);
-  }
-}
-#contact::after {
-  content: "";
-  display: block;
-  clear: both;
-}
 /* fallback company icons: same white tile as the logos, icon in its colour */
-.brand-tile .co-glyph {
-  width: 18px;
-  height: 18px;
+.brand-tile .co-glyph,
+.brand-tile .brand-mark {
+  width: var(--tile-glyph);
+  height: var(--tile-glyph);
 }
 /* rows stay put on hover, so every row lines up exactly; only the icon gives a small bounce */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -4462,4 +3931,588 @@ body::before {
   z-index: 50;
   cursor: grabbing;
   box-shadow: 0 22px 30px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* ===========================================================================
+   HOME REFRESH. The three proof numbers lead the hero with one solid email
+   button; the live board is the one readable preview and the next two tools are
+   rows; Journey shows up as three linked lines.
+   =========================================================================== */
+/* the top of every page: my picture on the left, the theme button at the column's right edge. The margin puts the
+   icon itself (not its 44px tap area) on that edge. */
+.head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.head-row .theme-btn {
+  margin: 0 -13px 0 0;
+}
+.hero-counts.hero-proof {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+/* the three numbers: large and in the text colour, with only the % in the accent. The card is a soft tint of the
+   page (white in light), lit from the top, so it needs almost no border. */
+.hero-proof li {
+  height: fit-content;
+  gap: 8px;
+  border-radius: 16px;
+  border-color: color-mix(in srgb, var(--text) 7%, transparent);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgb(60 20 10 / 0.03), 0 10px 24px -16px rgb(60 20 10 / 0.16);
+}
+.dark .hero-proof li {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--canvas)), color-mix(in srgb, var(--text) 3.5%, var(--canvas)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+.hero-proof .hero-count-n {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.hero-proof .count-suffix {
+  margin-left: 2px;
+  font-size: 0.6em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ember);
+}
+.hero-proof .row-sub {
+  margin: 0;
+  line-height: 1.35;
+}
+@media (max-width: 639px) {
+  .hero-counts.hero-proof {
+    gap: 8px;
+  }
+  .hero-proof li {
+    height: auto;
+    border-radius: 14px;
+    padding: 14px 12px;
+  }
+  .hero-proof .hero-count-n {
+    line-height: 1;
+  }
+  .hero-proof .row-sub {
+    font-size: 13px;
+  }
+}
+
+/* a card that lights up under the cursor: a soft glow and a lit edge follow it */
+.lit-card {
+  position: relative;
+  isolation: isolate;
+  cursor: default;
+}
+/* pointing at a number: its label slides out for its source, the others step back */
+.hero-proof li {
+  transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease);
+}
+.lit-card::before,
+.lit-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.lit-card::before {
+  background: radial-gradient(var(--glow, 180px) circle at var(--x, 50%) var(--y, 0px), color-mix(in srgb, var(--ember) 20%, transparent), transparent 75%);
+}
+.lit-card::after {
+  padding: 1px;
+  background: radial-gradient(calc(var(--glow, 180px) * 0.8) circle at var(--x, 50%) var(--y, 0px), var(--ember), transparent 80%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.lit-card.is-on::before,
+.lit-card.is-on::after {
+  opacity: 1;
+}
+.hero-proof.has-on li:not(.is-on) {
+  opacity: 0.55;
+}
+.stat-swap {
+  display: grid;
+  overflow: hidden;
+}
+.stat-swap > span {
+  grid-area: 1 / 1;
+  transition: opacity 200ms var(--ease), transform var(--dur-slow) var(--ease);
+}
+.stat-swap > span:last-child {
+  color: var(--text);
+  opacity: 0;
+}
+.is-on .stat-swap > span:first-child {
+  opacity: 0;
+}
+.is-on .stat-swap > span:last-child {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-proof li.is-on {
+    transform: translateY(-3px);
+  }
+  .stat-swap > span:last-child {
+    transform: translateY(100%);
+  }
+  .is-on .stat-swap > span:first-child {
+    transform: translateY(-100%);
+  }
+  .is-on .stat-swap > span:last-child {
+    transform: none;
+  }
+}
+
+/* kind words: quote cards in the chart's style, the first across the full width and larger */
+.kind {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.kind-card {
+  --glow: 240px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+  background: var(--surface);
+  padding: 20px;
+  box-shadow: 0 1px 2px rgb(60 20 10 / 0.03), 0 10px 24px -16px rgb(60 20 10 / 0.16);
+}
+.dark .kind-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--canvas)), color-mix(in srgb, var(--text) 3%, var(--canvas)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+.kind-card figure {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.kind-card blockquote {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-indent: -0.42em; /* the opening mark hangs in the padding, so the words line up with the avatar below */
+  text-wrap: pretty;
+}
+.kind-card:first-child {
+  --glow: 280px;
+  grid-column: 1 / -1;
+  padding: 24px;
+}
+.kind-card:first-child blockquote {
+  font-size: 26px;
+  line-height: 36px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.kind-mark {
+  color: var(--ember);
+}
+.kind-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kind-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+.kind-role {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.kind-role > span {
+  display: inline-block; /* a long role breaks before the company, never inside it */
+}
+@media (hover: hover) {
+  .kind-card:hover::before,
+  .kind-card:hover::after {
+    opacity: 1;
+  }
+}
+@media (max-width: 639px) {
+  .kind {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kind-card,
+  .kind-card:first-child {
+    padding: 16px;
+  }
+  .kind-card:first-child blockquote {
+    font-size: 22px;
+    line-height: 31px;
+  }
+}
+
+/* offer acceptance by year: the change first, in the number cards' style, then one bar a year on a true 0 to 100 scale.
+   Past years are a warm neutral; only the latest wears the accent. Slim bars, flush with the text at both ends, on one baseline. */
+.history {
+  --glow: 280px;
+  --plot: 168px;
+  --tone: color-mix(in srgb, var(--text) 72%, var(--ember));
+  margin-top: 24px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+  background: var(--surface);
+  padding: 24px;
+  box-shadow: 0 1px 2px rgb(60 20 10 / 0.03), 0 10px 24px -16px rgb(60 20 10 / 0.16);
+}
+.dark .history {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--canvas)), color-mix(in srgb, var(--text) 3%, var(--canvas)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+.history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.history .hero-count-n {
+  display: block;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.history .count-suffix {
+  font-size: 0.6em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ember);
+}
+.history-source {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 40px;
+  color: var(--muted);
+}
+.history-bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 64px));
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-top: 16px;
+}
+/* the baseline */
+.history-bars::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--plot) + 28px) 0 auto;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+.history-bars li {
+  min-width: 0;
+  text-align: center;
+}
+/* room for a full 100% bar and its value; the bars rise from behind the baseline */
+.history-plot {
+  display: flex;
+  height: calc(var(--plot) + 28px);
+  align-items: flex-end;
+  overflow: hidden;
+}
+.history-col {
+  display: block;
+  width: 100%;
+}
+.history-value {
+  display: block;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease);
+}
+.history-bar {
+  display: block;
+  height: calc(var(--v) / 100 * var(--plot));
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 24%, transparent), color-mix(in srgb, var(--tone) 9%, transparent));
+}
+.history-year {
+  display: block;
+  padding-top: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease);
+}
+/* the accent sits on the latest year, and moves to the year being pointed at */
+.history-bar {
+  position: relative;
+}
+.history-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--ember), color-mix(in srgb, var(--ember) 62%, var(--canvas)));
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.is-lit .history-bar::after {
+  opacity: 1;
+}
+.is-lit :is(.history-value, .history-year) {
+  color: var(--text);
+}
+.history-bars li {
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.history-bars.has-on li:not(.is-lit) {
+  opacity: 0.55;
+}
+/* the first year's level, drawn across while a year is pointed at, so the gain is what rises above it */
+.history-bars::after {
+  content: "";
+  position: absolute;
+  inset: calc(28px + (100 - var(--from)) / 100 * var(--plot)) 0 auto;
+  border-top: 1px dashed color-mix(in srgb, var(--text) 24%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.history-bars.has-on::after {
+  opacity: 1;
+}
+.history-label {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .history-col {
+    transition: transform 900ms var(--ease);
+    transition-delay: calc(var(--i) * 80ms);
+  }
+  html.reveal-ready .sec:not(.in) .history-col {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .history-label.is-new {
+    animation: label-in var(--dur-slow) var(--ease);
+  }
+}
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 639px) {
+  .history {
+    --plot: 136px;
+    padding: 16px;
+  }
+}
+
+/* the closing card: the same surface as the chart, with a little standing warmth in the corner under Ollie */
+.contact-card {
+  --glow: 280px;
+  --warm: radial-gradient(420px circle at 100% 0, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%);
+  margin-top: 24px; /* headroom for Ollie */
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+  background: var(--warm), var(--surface);
+  padding: 32px;
+  box-shadow: 0 1px 2px rgb(60 20 10 / 0.03), 0 10px 24px -16px rgb(60 20 10 / 0.16);
+}
+.dark .contact-card {
+  background: var(--warm), linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--canvas)), color-mix(in srgb, var(--text) 3%, var(--canvas)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+@media (hover: hover) {
+  .contact-card:hover::before,
+  .contact-card:hover::after {
+    opacity: 1;
+  }
+}
+.contact-ollie {
+  position: absolute;
+  right: 32px;
+  bottom: calc(100% - 3px);
+  line-height: 0;
+  transform-origin: bottom;
+  transition: transform 300ms var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .contact-card:hover .contact-ollie {
+    transform: rotate(-4deg);
+  }
+}
+.contact-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.contact-note {
+  max-width: 420px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.contact-btn {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.copy-email {
+  display: inline-flex;
+  height: 44px;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease), background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.copy-email:hover {
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.copy-email-text {
+  min-width: 188px; /* holds its width when it says Copied */
+  text-align: left;
+  color: var(--text);
+}
+@media (hover: none), (max-width: 639px) {
+  .copy-email .keycap {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .contact-card {
+    padding: 24px 16px 16px;
+  }
+  .contact-ollie {
+    right: 16px;
+  }
+  .contact-title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .contact-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+  .copy-email-text {
+    flex: 1;
+  }
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--ember);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition: transform var(--dur-base) var(--ease), filter var(--dur-base) var(--ease);
+}
+.dark .btn-cta {
+  color: #0b0b0c;
+}
+.btn-cta:hover {
+  filter: brightness(1.06);
+}
+.btn-cta:active {
+  transform: scale(0.98);
+}
+.btn-cta:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+.work-row-link {
+  width: 100%;
+}
+/* a home section's heading and its link: 32px down to the first row's text (20px here, 12px in the row) */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+/* the link keeps its 40px tap area without making the heading taller */
+.sec-head .row-link {
+  margin-block: -8px;
+}
+/* short rows: icon, text, label and arrow share one centre line */
+.work-row-link,
+.row-mid {
+  align-items: center;
+}
+.work-row-link .row-meta,
+.row-mid .row-meta {
+  padding-top: 0;
+}
+.work-row-link:hover .row-title {
+  color: var(--ember);
+}
+
+.beyond-n {
+  width: 48px;
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--ember);
+}
+@media (max-width: 639px) {
+  .work-row-link .row-meta {
+    display: none;
+  }
+}
+
+/* dark mode: the dock and its menu sit one step above the page, with a clear hairline */
+.dark .dock-bar,
+.dark .dock-menu,
+.dark .settings-menu {
+  background: rgba(44, 40, 42, 0.94);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* a wider edge fade, so a chip leaving the strip fades out before it reads as cut off */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee2 {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  }
 }

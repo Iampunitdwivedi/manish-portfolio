@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono, Newsreader } from "next/font/google";
-import { CommandPalette } from "@/components/ui/CommandPalette";
 import { Enhancements } from "@/components/ui/Enhancements";
 import { Dock } from "@/components/ui/Dock";
 import { Footer } from "@/components/ui/Footer";
@@ -76,7 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PaperPlane />
         <Snow />
         <SoundFx />
-        <CommandPalette />
         <Enhancements />
       </body>
     </html>

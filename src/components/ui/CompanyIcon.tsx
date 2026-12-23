@@ -8,7 +8,7 @@ const FALLBACK: Record<string, [LucideIcon, string]> = {
   "Astra HR Services": [Briefcase, "#185fa5"],
 };
 
-/** Every company's real logo on one 32px white tile (an icon tile where there is no logo file). */
+/** Every company's real logo on one 36px white tile (an icon tile where there is no logo file). */
 export function CompanyIcon({ org }: { org: string }) {
   const logo = companyLogos[org];
   if (logo) {

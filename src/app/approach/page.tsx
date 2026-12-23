@@ -23,7 +23,7 @@ function NumberedRows({ items, icons }: { items: { title: string; text: string }
           <ToneTile icon={icons[i] ?? Sparkles} c="" />
           <span className="min-w-0 flex-1">
             <span className="row-title">{r.title}</span>
-            <span className="mt-0.5 block text-[14px] text-muted">{r.text}</span>
+            <span className="mt-1 block text-[14px] text-muted">{r.text}</span>
           </span>
         </li>
       ))}
